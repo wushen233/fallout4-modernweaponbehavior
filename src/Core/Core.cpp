@@ -16,6 +16,7 @@
 #include "Core/OModSwitch.h"
 #include "Actions/FirstPerson.h"
 #include "Actions/WeaponActions.h"
+#include "Animation/AnimationReplacer.h"
 #include "Animation/DynamicLoop.h"
 #include "Magic/MagicAnnotations.h"
 #include "Arm/ArmAnimations.h"
@@ -39,6 +40,7 @@
 #include "Hooks/SubgraphAnimationHook.h"
 #include "Hooks/UpdateAnimationHook.h"
 #include "Melee/HoldBlock.h"
+#include "Panel/Panel.h"
 #include "Papyrus/Papyrus.h"
 #include "Reload/BoltChargeResync.h"
 #include "Reload/BulletInChamber.h"
@@ -48,7 +50,6 @@
 #include "Reload/SightedBoltCharge.h"
 #include "Reload/SightedReload.h"
 #include "Reload/TacticalReload.h"
-#include "Settings/ExclusionPanel.h"
 #include "Settings/Settings.h"
 #include "Sprint/Slide.h"
 #include "Sprint/SprintFire.h"
@@ -132,15 +133,20 @@ namespace Core
         Settings::Load();
         NameInjection::Install();
         Papyrus::Register();
-        ExclusionPanel::Register();
         AmmoFire::InstallEditorIDHook();
         MagicAnnotations::InstallEditorIDHooks();
         Hooks::InstallSubgraphAnimationHook();
     }
 
+    void PostPostLoad()
+    {
+        Panel::Install();
+    }
+
     void GameDataReady()
     {
         WeaponConfig::Load();
+        AnimationReplacer::Install();
         Reload::Initialize();
         TacticalReload::Initialize();
         BoltChargeResync::Initialize();
@@ -176,7 +182,6 @@ namespace Core
         Slide::Install();
         SprintSpeeds::Install();
         WeaponHUD::Install();
-        Settings::InstallMenuWatcher();
     }
 
     void PreLoadGame()

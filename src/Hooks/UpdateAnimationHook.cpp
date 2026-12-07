@@ -14,6 +14,8 @@
 
 #include "UpdateAnimationHook.h"
 #include "Core/OModSwitch.h"
+#include "Debug/DebugTrace.h"
+#include "Animation/AnimationReplacer.h"
 #include "Animation/DynamicLoop.h"
 #include "Magic/MagicAnnotations.h"
 #include "Arm/ArmSpace.h"
@@ -53,13 +55,14 @@ namespace
             DynamicLoop::Tick();
             ArmSpace::Diagnose(This);
             MagicAnnotations::OnUpdateAnimation(This);
+            AnimationReplacer::Tick(This);
             Original(This, Delta);
             Hooks::RefreshPlayerCharacters(This);
             Reload::Tick(Delta);
             OModSwitch::TickPendingAmmoReload();
             Sprint::Tick(This, Delta);
             SprintCamera::Tick(This);
-            BoltChargeResync::Tick(This);
+            BoltChargeResync::Tick(This, Delta);
             SightedReload::Tick(This, Delta);
             SightedBoltCharge::Tick(This, Delta);
             WeaponGraphSights::Tick(This);
@@ -79,6 +82,7 @@ namespace
             TacticalSprint::Tick(This, Delta);
             Slide::Tick(This, Delta);
             AimAfterLoad::Tick(This, Delta);
+            DebugTrace::Tick(This);
         }
 
         inline static REL::Relocation<decltype(Thunk)> Original;

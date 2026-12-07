@@ -76,6 +76,20 @@ namespace
 
     std::vector<OModHotkey> OModHotkeys;
 
+    class OModKeybindMenuWatcher : public RE::BSTEventSink<RE::MenuOpenCloseEvent>
+    {
+    public:
+        RE::BSEventNotifyControl ProcessEvent(
+            const RE::MenuOpenCloseEvent& Event,
+            RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override
+        {
+            if (!Event.opening && Event.menuName == "PauseMenu"sv)
+                Hooks::ReloadOModKeybinds();
+
+            return RE::BSEventNotifyControl::kContinue;
+        }
+    };
+
     struct PendingAmmoHotkey
     {
         std::uint32_t Keycode{ 0 };
@@ -449,6 +463,15 @@ namespace Hooks
     void InstallInputHandler()
     {
         ReloadOModKeybinds();
+
+        static OModKeybindMenuWatcher MenuWatcher;
+        if (const auto UI = RE::UI::GetSingleton())
+        {
+            UI->RegisterSink<RE::MenuOpenCloseEvent>(&MenuWatcher);
+            REX::INFO("OMod switch: MCM keybinds will reload when the pause menu closes");
+        }
+        else
+            REX::WARN("OMod switch: UI unavailable; MCM keybind changes will not reload until restart");
 
         const auto Controls = RE::PlayerControls::GetSingleton();
 

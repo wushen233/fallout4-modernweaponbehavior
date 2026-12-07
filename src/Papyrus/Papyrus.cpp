@@ -40,17 +40,14 @@ namespace
         return Accepted;
     }
 
-    bool Inspect(GlobalFunctionSelf)
+    bool InspectNative(GlobalFunctionSelf)
     {
-        return Send("MWB_Inspect");
+        return Papyrus::Inspect();
     }
 
-    bool AmmoCheck(GlobalFunctionSelf)
+    bool AmmoCheckNative(GlobalFunctionSelf)
     {
-        if (const auto Shown = AmmoCheckDisplay::ShowWithoutAnimation())
-            return *Shown;
-
-        return Send("MWB_AmmoCheck");
+        return Papyrus::AmmoCheck();
     }
 
     bool SpecialAttack(GlobalFunctionSelf)
@@ -78,12 +75,9 @@ namespace
         return DynamicLoop::Looping(Actor);
     }
 
-    bool SwitchFireMode(GlobalFunctionSelf)
+    bool SwitchFireModeNative(GlobalFunctionSelf)
     {
-        if (const auto Switched = FireMode::SwitchWithoutAnimation())
-            return *Switched;
-
-        return Send("MWB_SwitchFireModeStart");
+        return Papyrus::SwitchFireMode();
     }
 
     bool SwitchMuzzleOMod(GlobalFunctionSelf)
@@ -121,9 +115,9 @@ namespace
         return OModSwitch::CycleEquippedOMod(a_keyID.c_str());
     }
 
-    bool ToggleLowerWeapon(GlobalFunctionSelf)
+    bool ToggleLowerWeaponNative(GlobalFunctionSelf)
     {
-        return LowerWeapon::Toggle();
+        return Papyrus::ToggleLowerWeapon();
     }
 }
 
@@ -144,11 +138,11 @@ namespace Papyrus
             if (!VM)
                 return false;
 
-            VM->BindNativeMethod(ScriptName, "Inspect", Inspect);
-            VM->BindNativeMethod(ScriptName, "AmmoCheck", AmmoCheck);
+            VM->BindNativeMethod(ScriptName, "Inspect", InspectNative);
+            VM->BindNativeMethod(ScriptName, "AmmoCheck", AmmoCheckNative);
             VM->BindNativeMethod(ScriptName, "SpecialAttack", SpecialAttack);
             VM->BindNativeMethod(ScriptName, "StopArmAnimation", StopArmAnimation);
-            VM->BindNativeMethod(ScriptName, "SwitchFireMode", SwitchFireMode);
+            VM->BindNativeMethod(ScriptName, "SwitchFireMode", SwitchFireModeNative);
             VM->BindNativeMethod(ScriptName, "SwitchMuzzleOMod", SwitchMuzzleOMod);
             VM->BindNativeMethod(ScriptName, "SwitchSightOMod", SwitchSightOMod);
             VM->BindNativeMethod(ScriptName, "SwitchAmmunitionOMod", SwitchAmmunitionOMod);
@@ -156,7 +150,7 @@ namespace Papyrus
             VM->BindNativeMethod(ScriptName, "SwitchOModGroup", SwitchOModGroup);
             if (!OModSwitch::RegisterPapyrusFunctions(VM))
                 return false;
-            VM->BindNativeMethod(ScriptName, "ToggleLowerWeapon", ToggleLowerWeapon);
+            VM->BindNativeMethod(ScriptName, "ToggleLowerWeapon", ToggleLowerWeaponNative);
             VM->BindNativeMethod(ScriptName, "EndDynamicLoop", EndDynamicLoop);
             VM->BindNativeMethod(ScriptName, "ReleaseDynamicLoop", ReleaseDynamicLoop);
             VM->BindNativeMethod(ScriptName, "IsDynamicLoopActive", IsDynamicLoopActive);
@@ -164,5 +158,31 @@ namespace Papyrus
 
             return true;
         });
+    }
+
+    bool Inspect()
+    {
+        return Send("MWB_Inspect");
+    }
+
+    bool AmmoCheck()
+    {
+        if (const auto Shown = AmmoCheckDisplay::ShowWithoutAnimation())
+            return *Shown;
+
+        return Send("MWB_AmmoCheck");
+    }
+
+    bool SwitchFireMode()
+    {
+        if (const auto Switched = FireMode::SwitchWithoutAnimation())
+            return *Switched;
+
+        return Send("MWB_SwitchFireModeStart");
+    }
+
+    bool ToggleLowerWeapon()
+    {
+        return LowerWeapon::Toggle();
     }
 }

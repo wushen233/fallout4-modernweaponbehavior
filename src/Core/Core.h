@@ -26,6 +26,7 @@ namespace Core
     [[nodiscard]] bool HasDefaultTemplateAttachPoint(RE::TESObjectWEAP* a_weapon, RE::BGSKeyword* a_attachPoint);
 
     void F4SELoaded();
+    void PostPostLoad();
     void GameDataReady();
     void PreLoadGame();
     void PostLoadGame();
