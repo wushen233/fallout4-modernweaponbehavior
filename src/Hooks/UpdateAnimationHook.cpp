@@ -22,6 +22,7 @@
 #include "HUD/AmmoCheckDisplay.h"
 #include "HUD/WeaponHUD.h"
 #include "Melee/HoldBlock.h"
+#include "Movement/CrouchCollision.h"
 #include "ClipGeneratorHook.h"
 #include "Reload/BoltChargeResync.h"
 #include "Reload/DropUnspentAmmo.h"
@@ -81,6 +82,7 @@ namespace
             SprintFire::Tick(This, Delta);
             TacticalSprint::Tick(This, Delta);
             Slide::Tick(This, Delta);
+            CrouchCollision::Tick(This);
             AimAfterLoad::Tick(This, Delta);
             DebugTrace::Tick(This);
         }
