@@ -57,6 +57,7 @@ namespace Settings
         PipboyAmmoReloadAnimation,
         AutoSwitchAmmoWhenEmpty,
         AmmoSwitchWheelToggleMode,
+        CrouchCollision,
 
         Count
     };
@@ -165,4 +166,6 @@ namespace Settings
     [[nodiscard]] bool HoldBreathCenters();
 
     [[nodiscard]] bool ViewmodelZoomMatchesWorld();
+
+    [[nodiscard]] bool CrouchCollision();
 }

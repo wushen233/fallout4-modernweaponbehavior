@@ -27,6 +27,7 @@
 #include "Sprint/Slide.h"
 #include "Sprint/SprintFire.h"
 #include "Weapon/AimAfterLoad.h"
+#include "Weapon/EquipCut.h"
 #include "Weapon/FireLast.h"
 #include "Weapon/FireMode.h"
 #include "Weapon/FullEquip.h"
@@ -126,6 +127,7 @@ namespace
                 TacticalReload::Refused();
             }
 
+            EquipCut::BeforeAction(*SentEvent, [This](const RE::BSFixedString& Cut) { return Original(This, Cut); });
             SprintFire::OnEventSending(*SentEvent);
             FireLast::OnEventSending(*SentEvent);
             const auto DrawState = FullEquip::Begin(This, *SentEvent);

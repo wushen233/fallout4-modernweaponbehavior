@@ -19,6 +19,7 @@
 #include "Reload/LoopReload.h"
 #include "Reload/SightedReload.h"
 #include "Settings/Settings.h"
+#include "Weapon/EquipCut.h"
 #include "Weapon/ScopeSway.h"
 
 #include <F4SE/InputMap.h>
@@ -312,6 +313,8 @@ namespace
         {
             if (!Event)
                 return;
+
+            EquipCut::OnButton(*Event);
 
             const auto& UserEvent = Event->QUserEvent();
 

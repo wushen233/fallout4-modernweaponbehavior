@@ -58,6 +58,7 @@
 #include "Sprint/TacticalSprint.h"
 #include "Weapon/AimAfterLoad.h"
 #include "Weapon/AimDownSight.h"
+#include "Weapon/EquipCut.h"
 #include "Weapon/FireMode.h"
 #include "Weapon/FireModePose.h"
 #include "Weapon/ScopeSway.h"
@@ -155,6 +156,7 @@ namespace Core
         ArmAnimations::Initialize();
         WeaponActions::Initialize();
         FirstPerson::Initialize();
+        EquipCut::Initialize();
         AmmoCheckDisplay::Initialize();
         AmmoSwitchWheel::Initialize();
         FireMode::Initialize();

@@ -73,6 +73,7 @@ namespace
         { "AmmoSwitch", "bPipboyReloadAnimation", true, 0.0f, 0.0f, 1.0f },
         { "AmmoSwitch", "bAutoSwitchWhenEmpty", true, 0.0f, 0.0f, 1.0f },
         { "AmmoSwitch", "bToggleWheel", true, 0.0f, 0.0f, 1.0f },
+        { "CrouchCollision", "bEnabled", true, 0.0f, 0.0f, 1.0f },
     } };
 
     struct RetiredKey
@@ -466,5 +467,10 @@ namespace Settings
     bool AmmoSwitchWheelToggleMode()
     {
         return GetToggle(Option::AmmoSwitchWheelToggleMode);
+    }
+
+    bool CrouchCollision()
+    {
+        return GetToggle(Option::CrouchCollision);
     }
 }
