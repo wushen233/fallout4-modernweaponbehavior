@@ -54,6 +54,7 @@ namespace Settings
         HoldBreathCenters,
         ViewmodelZoomMatchesWorld,
         CrouchCollision,
+        WeaponHUDAlwaysVisible,
 
         Count
     };
@@ -103,6 +104,8 @@ namespace Settings
     [[nodiscard]] bool FireModeEveryGun();
 
     [[nodiscard]] bool WeaponHUD();
+
+    [[nodiscard]] bool WeaponHUDAlwaysVisible();
 
     [[nodiscard]] bool AmmoCheckEveryGun();
 

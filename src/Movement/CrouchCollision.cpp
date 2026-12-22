@@ -25,6 +25,7 @@ namespace
     constexpr float RayLift = 1.0f;
     constexpr float RaySpread = 0.7f;
     constexpr float RayStep = 0.5f;
+    constexpr float SinkTolerance = 0.5f;
 
     constexpr std::size_t RayPasses = 8;
 
@@ -182,6 +183,23 @@ namespace
         return Lower(Piece, Piece.Bottom + Out.Crouched);
     }
 
+    [[nodiscard]] RE::hknpShape* Flatten(const Part& Piece, float Floor)
+    {
+        const auto& A = At<RE::hkVector4f>(Piece.Shape, VertexAOffset);
+        const auto& B = At<RE::hkVector4f>(Piece.Shape, VertexBOffset);
+        const auto& Low = A.z < B.z ? A : B;
+        const auto& High = A.z < B.z ? B : A;
+        const auto  LowZ = Floor + (Piece.Bottom - Floor) * HeightMult + Piece.Radius - Piece.Lift;
+        const auto  HighZ = std::max(Floor + (Piece.Top - Floor) * HeightMult - Piece.Radius - Piece.Lift, LowZ + MinimumSegment);
+        const auto  Built = RE::hknpCapsuleShape::CreateCapsuleShape(RE::hkVector4f{ Low.x, Low.y, LowZ, Low.w },
+            RE::hkVector4f{ High.x, High.y, HighZ, High.w }, Piece.Radius);
+
+        if (Built)
+            At<std::uintptr_t>(Built, ShapeUserDataOffset) = At<std::uintptr_t>(Piece.Shape, ShapeUserDataOffset);
+
+        return Built;
+    }
+
     [[nodiscard]] RE::hknpShape* LowerCompound(const RE::hknpShape& Original, Capsule& Out)
     {
         using ScaleShape_t = RE::hknpShape*(const RE::hknpShape*, const float*);
@@ -197,9 +215,6 @@ namespace
         auto Seen = false;
         auto Lowest = 0.0f;
         auto Highest = 0.0f;
-        auto Found = false;
-        auto Floor = 0.0f;
-        auto Ceiling = 0.0f;
         auto Width = 0.0f;
 
         for (std::int32_t Index = 0; Instances && Index < Count; ++Index)
@@ -236,25 +251,16 @@ namespace
             Highest = Seen ? std::max(Highest, Top) : Top;
             Seen = true;
 
-            if (!Body)
-                continue;
-
-            Floor = Found ? std::min(Floor, Bottom) : Bottom;
-            Ceiling = Found ? std::max(Ceiling, Top) : Top;
-            Width = std::max(Width, (Box.max.x - Box.min.x) * 0.5f);
-            Found = true;
+            if (Body)
+                Width = std::max(Width, (Box.max.x - Box.min.x) * 0.5f);
         }
 
-        if (!Found)
-        {
-            Floor = Lowest;
-            Ceiling = Highest;
-        }
-
-        if (!Seen || Ceiling <= Floor)
+        if (!Seen || Highest <= Lowest)
             return nullptr;
 
-        Describe(Out, Floor, Ceiling, Width);
+        const auto Floor = Lowest;
+
+        Describe(Out, Floor, Highest, Width);
 
         alignas(16) constexpr float Unit[4]{ 1.0f, 1.0f, 1.0f, 1.0f };
         alignas(16) constexpr float Squash[4]{ 1.0f, 1.0f, HeightMult, 1.0f };
@@ -272,8 +278,23 @@ namespace
         {
             const auto Instance = reinterpret_cast<void*>(Drafted + static_cast<std::uintptr_t>(Index) * InstanceSize);
 
-            if (At<std::uint8_t>(Instance, InstanceEmptyOffset) == 0)
-                At<float>(Instance, InstanceLiftOffset) += Drop;
+            if (At<std::uint8_t>(Instance, InstanceEmptyOffset) != 0)
+                continue;
+
+            auto& Shape = At<RE::hknpShape*>(Instance, InstanceShapeOffset);
+
+            if (Shape && Shape->GetType() == ShapeType::kCapsule)
+            {
+                if (const auto Built = Flatten(Measure(Shape, At<float>(Instance, InstanceLiftOffset)), Floor))
+                {
+                    Shape->RemoveReference();
+                    Shape = Built;
+                    At<RE::hkVector4f>(Instance, InstanceScaleOffset).z = 1.0f / HeightMult;
+                    continue;
+                }
+            }
+
+            At<float>(Instance, InstanceLiftOffset) += Drop;
         }
 
         const auto Copy = ScaleShape(Draft, Squash);
@@ -314,21 +335,25 @@ namespace
                 break;
         }
 
-        if (Settings::VerboseLog())
+        if (Crouch.Built)
         {
-            if (Crouch.Built)
-            {
-                const auto [StandingBottom, StandingTop] = Span(Original);
-                const auto [CrouchedBottom, CrouchedTop] = Span(*Crouch.Built);
+            const auto [StandingBottom, StandingTop] = Span(Original);
+            const auto [CrouchedBottom, CrouchedTop] = Span(*Crouch.Built);
 
+            if (Settings::VerboseLog())
+            {
                 REX::INFO("Crouch collision: built from shape type {}, height {:.1f} -> {:.1f}, radius {:.1f}", std::to_underlying(Type),
                     Crouch.Standing / HavokScale, Crouch.Crouched / HavokScale, Crouch.Radius / HavokScale);
                 REX::INFO("Crouch collision: engine bounds, standing {:.2f} to {:.2f}, crouched {:.2f} to {:.2f} (bottom moved {:+.2f})", StandingBottom,
                     StandingTop, CrouchedBottom, CrouchedTop, CrouchedBottom - StandingBottom);
             }
-            else
-                REX::INFO("Crouch collision: shape type {} has no upright capsule, the player keeps the standing shape", std::to_underlying(Type));
+
+            if (CrouchedBottom < StandingBottom - SinkTolerance)
+                REX::WARN("Crouch collision: the crouched shape reaches {:.2f} below the standing one (standing {:.2f} to {:.2f}, crouched {:.2f} to {:.2f})",
+                    StandingBottom - CrouchedBottom, StandingBottom, StandingTop, CrouchedBottom, CrouchedTop);
         }
+        else if (Settings::VerboseLog())
+            REX::INFO("Crouch collision: shape type {} has no upright capsule, the player keeps the standing shape", std::to_underlying(Type));
 
         return Crouch.Built != nullptr;
     }

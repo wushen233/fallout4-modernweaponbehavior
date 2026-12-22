@@ -45,12 +45,18 @@ namespace HUDValues
         new (&Object) Value();
     }
 
-    inline void SetFadeTimer(void* Component)
+    inline void SetFadeTimer(void* Component, std::uint32_t Milliseconds)
     {
         using SetFadeTimerSignature = void (*)(void*, std::uint32_t);
         static REL::Relocation<SetFadeTimerSignature> GameSetFadeTimer{ REL::ID{ 308508, 2220246 } };
+
+        GameSetFadeTimer(Component, Milliseconds);
+    }
+
+    inline void SetFadeTimer(void* Component)
+    {
         static REL::Relocation<std::uintptr_t> AmmoCounterFadeTimeSetting{ REL::ID{ 1157750, 2663560 } };
 
-        GameSetFadeTimer(Component, *reinterpret_cast<const std::uint32_t*>(AmmoCounterFadeTimeSetting.address() + SettingValueOffset));
+        SetFadeTimer(Component, *reinterpret_cast<const std::uint32_t*>(AmmoCounterFadeTimeSetting.address() + SettingValueOffset));
     }
 }

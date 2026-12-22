@@ -944,7 +944,7 @@ It applies to the player's guns with a magazine, except:
 *First person, every gun, no JSON.* A 3D scope is one the player looks through without the game's scope view, such as
 See Through Scopes'. Modern Weapon Behavior gives it what the game's scopes have: the sights sway while aiming, and the
 breath key (Alt / L3) steadies them. **Off by default:** the player turns it on with *Sway with 3D scopes*
-(`[AimWobble] bSway3DScopes`).
+(`[AimWobble] b3DScopes`).
 
 A scope counts as 3D when its scope mod:
 
@@ -1296,7 +1296,7 @@ way for it.
 | Fire charged shot on full charge | `[FusionCharge] bEnabled` | **Off by default.** On: a weapon with *Hold input to power* fires by itself at full charge (its *Full power seconds*), and letting go before that cancels the charge; the charged clip and the shot are yours as usual. |
 | Hold to fire semi-automatic | `[SemiAutoHold] bEnabled` | **Off by default.** On: holding the trigger fires a semi-automatic gun again as soon as it would take a new press; your fire clips and fire rate don't change. |
 | Sighted fire jiggle | `[SightedFireJiggle] bEnabled` | Off: no jiggle after a shot fired while aiming (`WPNAfterJiggleFireSingleSightedAdd`, `WPNAfterJiggleFireAutoSightedAdd`). |
-| Sway with 3D scopes | `[AimWobble] bSway3DScopes` | Off (the default): 3D scopes stay steady. On, they sway and hold the breath (Alt / L3) as the game's own scopes do. |
+| Sway with 3D scopes | `[AimWobble] b3DScopes` | Off (the default): 3D scopes stay steady. On, they sway and hold the breath (Alt / L3) as the game's own scopes do. |
 | Detailed log | `[General] bVerboseLog` | On: `MWB.log` shows every step in detail. Turn it on while testing. |
 
 ## Troubleshooting
