@@ -17,6 +17,8 @@
 namespace AmmoSwitchWheel
 {
     void Initialize();
+    bool UsingFusion();
+    void TickFusion();
     [[nodiscard]] bool Open();
     [[nodiscard]] bool IsOpen();
     void SetStickDirection(float a_x, float a_y);

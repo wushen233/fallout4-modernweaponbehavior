@@ -12,6 +12,7 @@
     along with Modern Weapon Behavior. If not, see <https://www.gnu.org/licenses/>.
 */
 
+#include "FusionBridge.h"
 #include "AmmoCheckDisplay.h"
 #include "Actions/FirstPerson.h"
 #include "Config/WeaponConfig.h"
@@ -384,6 +385,12 @@ namespace
     {
         const std::scoped_lock Lock{ FrameLock };
         LatestFrame = NewFrame;
+        if (const auto* fusion = mwbui::Active())
+        {
+            fusion->check(NewFrame.Visible ? static_cast<int>(NewFrame.Level) : -1, static_cast<int>(NewFrame.Kind),
+                NewFrame.X, NewFrame.Y, NewFrame.AtCounter);
+            LatestFrame.Visible = false;
+        }
     }
 
     [[nodiscard]] Frame Published()

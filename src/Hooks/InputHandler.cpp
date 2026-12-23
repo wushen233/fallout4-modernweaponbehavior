@@ -136,6 +136,7 @@ namespace
 
         void PerFrameUpdate() override
         {
+            AmmoSwitchWheel::TickFusion();
             std::optional<PendingAmmoHotkey> pending;
             bool shouldAttemptWheel = false;
             {
@@ -214,7 +215,7 @@ namespace
     public:
         bool ShouldHandleEvent(const RE::InputEvent* Event) override
         {
-            return AmmoSwitchWheel::IsOpen() && Event &&
+            return !AmmoSwitchWheel::UsingFusion() && AmmoSwitchWheel::IsOpen() && Event &&
                 *Event->eventType == RE::INPUT_EVENT_TYPE::kButton;
         }
 

@@ -12,6 +12,7 @@
     along with Modern Weapon Behavior. If not, see <https://www.gnu.org/licenses/>.
 */
 
+#include "FusionBridge.h"
 #include "WeaponHUD.h"
 #include "AmmoCheckDisplay.h"
 #include "HUDValues.h"
@@ -580,13 +581,30 @@ namespace
 
         PublishCounterPoint(Counter);
 
-        if (!Settings::WeaponHUD() && !HUD.Active)
+        const auto* fusion = mwbui::Active();
+        const bool enabled = Settings::WeaponHUD();
+        if (fusion)
+        {
+            const auto player = RE::PlayerCharacter::GetSingleton();
+            std::optional<Core::EquippedWeapon> equipped;
+            if (enabled && player && Core::TryGetEquippedWeapon(player, equipped) && equipped && equipped->Base && equipped->Instance)
+            {
+                const auto text = ReadWeapon(*equipped);
+                const auto counts = ReadReceivedCounts(Component);
+                fusion->weapon(text.Name.c_str(), text.Mode.c_str(), equipped->Instance->ammoCapacity,
+                    counts ? static_cast<int>(counts->Clip) : -1, counts ? static_cast<int>(counts->Reserve) : -1,
+                    Settings::WeaponHUDAlwaysVisible());
+            }
+            else
+                fusion->weapon("", "", 0, -1, -1, false);
+        }
+        if ((!enabled || fusion) && !HUD.Active)
             return;
 
         const bool SameClip = ClipOf(Counter) == HUD.AmmoClip && MovieOf(Counter) == HUD.Movie;
         const bool Attached = SameClip && (HUD.Failed || LoaderAttached(Counter));
 
-        if (!Settings::WeaponHUD())
+        if (!enabled || fusion)
         {
             if (Attached)
                 Deactivate(Counter);
@@ -734,7 +752,7 @@ namespace
         }
 
         Value Row;
-        const bool Ours = Settings::WeaponHUD() && FindChild(ExplosiveCounter, ExplosiveRow, Row);
+        const bool Ours = !mwbui::Active() && Settings::WeaponHUD() && FindChild(ExplosiveCounter, ExplosiveRow, Row);
 
         if (Ours)
         {

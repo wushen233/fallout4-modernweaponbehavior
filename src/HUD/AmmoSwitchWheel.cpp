@@ -12,6 +12,7 @@
     along with Modern Weapon Behavior. If not, see <https://www.gnu.org/licenses/>.
 */
 
+#include "FusionBridge.h"
 #include "AmmoSwitchWheel.h"
 
 #include "Core/OModSwitch.h"
@@ -44,6 +45,7 @@ namespace
         Closing
     };
 
+    std::atomic<const mwbui::HostV1*> FusionWheel{};
     std::mutex OptionsLock;
     std::vector<OModSwitch::AmmoSwitchOption> PendingOptions;
     std::atomic<WheelState> CurrentWheelState{ WheelState::Closed };
@@ -599,30 +601,60 @@ namespace AmmoSwitchWheel
         tasks->AddTask([generation]() {
             if (generation != WheelGeneration.load(std::memory_order_relaxed) ||
                 CurrentWheelState.load(std::memory_order_acquire) != WheelState::Opening)
-            {
-                auto expected = WheelState::Opening;
-                CurrentWheelState.compare_exchange_strong(expected, WheelState::Closed, std::memory_order_acq_rel);
                 return;
-            }
 
             auto options = OModSwitch::GetEquippedAmmoSwitchOptions();
-            if (options.size() < 2)
-            {
-                CurrentWheelState.store(WheelState::Closed, std::memory_order_release);
-                return;
-            }
 
             {
                 const std::scoped_lock lock{ OptionsLock };
+                if (generation != WheelGeneration.load() || CurrentWheelState.load() != WheelState::Opening)
+                    return;
+                if (options.size() < 2)
+                {
+                    CurrentWheelState.store(WheelState::Closed);
+                    return;
+                }
                 PendingOptions = std::move(options);
+                if (const auto* api = mwbui::host.load())
+                {
+                    std::vector<mwbui::Choice> items;
+                    for (const auto& item : PendingOptions)
+                        items.push_back({ item.Name.c_str(), item.DamageInfo.c_str(),
+                            item.Ammo ? item.Ammo->GetFormID() : 0, item.Count, item.Current });
+                    if (api->open(items.data(), static_cast<std::uint32_t>(items.size()), Settings::AmmoSwitchWheelToggleMode()))
+                    {
+                        REX::INFO("Ammo switch wheel: Fusion HUD opened with {} sectors", items.size());
+                        FusionWheel.store(api);
+                        CurrentWheelState.store(WheelState::Open);
+                        return;
+                    }
+                }
             }
 
+            REX::INFO("Ammo switch wheel: using Scaleform");
             if (const auto queue = RE::UIMessageQueue::GetSingleton())
                 queue->AddMessage(MenuName, RE::UI_MESSAGE_TYPE::kShow);
             else
                 CurrentWheelState.store(WheelState::Closed, std::memory_order_release);
         });
         return true;
+    }
+
+    bool UsingFusion()
+    {
+        return FusionWheel.load() != nullptr;
+    }
+
+    void TickFusion()
+    {
+        const auto* api = FusionWheel.load();
+        if (!api)
+            return;
+        const auto action = api->poll();
+        if (action < 0)
+            Cancel();
+        else if (action > 0)
+            (void)Confirm();
     }
 
     bool IsOpen()
@@ -659,6 +691,19 @@ namespace AmmoSwitchWheel
         if (!CurrentWheelState.compare_exchange_strong(expected, WheelState::Closing, std::memory_order_acq_rel))
             return false;
 
+        if (const auto* api = FusionWheel.exchange(nullptr))
+        {
+            const auto index = api->close(true);
+            RE::TESAmmo* target = nullptr;
+            {
+                const std::scoped_lock lock{ OptionsLock };
+                if (index >= 0 && static_cast<std::size_t>(index) < PendingOptions.size())
+                    target = PendingOptions[index].Ammo;
+                PendingOptions.clear();
+            }
+            CurrentWheelState.store(WheelState::Closed);
+            return target && OModSwitch::SwitchEquippedAmmoTo(target);
+        }
         auto* menu = CurrentMenu();
         auto* ammo = menu ? menu->SelectedAmmo() : nullptr;
         if (ammo)
@@ -669,6 +714,7 @@ namespace AmmoSwitchWheel
 
     void Cancel()
     {
+        const std::scoped_lock lock{ OptionsLock };
         auto state = CurrentWheelState.load(std::memory_order_acquire);
         for (;;)
         {
@@ -678,6 +724,13 @@ namespace AmmoSwitchWheel
                 break;
         }
 
+        if (const auto* api = FusionWheel.exchange(nullptr))
+        {
+            api->close(false);
+            PendingOptions.clear();
+            CurrentWheelState.store(WheelState::Closed);
+            return;
+        }
         if (state == WheelState::Opening)
         {
             WheelGeneration.fetch_add(1, std::memory_order_relaxed);
