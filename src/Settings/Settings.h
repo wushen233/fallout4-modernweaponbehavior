@@ -58,6 +58,7 @@ namespace Settings
         AutoSwitchAmmoWhenEmpty,
         AmmoSwitchWheelToggleMode,
         CrouchCollision,
+        WeaponHUDAlwaysVisible,
 
         Count
     };
@@ -114,6 +115,8 @@ namespace Settings
     [[nodiscard]] bool AmmoSwitchWheelToggleMode();
 
     [[nodiscard]] bool WeaponHUD();
+
+    [[nodiscard]] bool WeaponHUDAlwaysVisible();
 
     [[nodiscard]] bool AmmoCheckEveryGun();
 

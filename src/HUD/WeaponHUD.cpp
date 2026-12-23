@@ -48,6 +48,7 @@ namespace
     constexpr int MaxReinjections = 8;
     constexpr float TwipsWidth = 10000.0f;
     constexpr float TwipsPerPixel = 20.0f;
+    constexpr std::uint32_t AlwaysVisibleTime = 10000;
 
     constexpr int GrenadeIconFrame = 1;
     constexpr int MineIconFrame = 2;
@@ -611,6 +612,9 @@ namespace
             Reactivate();
 
         HideVanillaAmmo(Counter);
+
+        if (Settings::WeaponHUDAlwaysVisible())
+            SetFadeTimer(Component, AlwaysVisibleTime);
 
         const auto Player = RE::PlayerCharacter::GetSingleton();
         std::optional<Core::EquippedWeapon> Weapon;

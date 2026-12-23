@@ -300,6 +300,11 @@ namespace
                           Loc("Option_WeaponHUD_Info",
                               "Replaces the vanilla ammo counter with a weapon module: weapon name, ammo, fire mode, grenades and the magazine count."),
                           std::nullopt },
+                        { Option::WeaponHUDAlwaysVisible, "weapon-hud-always-visible", Loc("Option_WeaponHUDAlwaysVisible", "Always visible"),
+                            Loc("Option_WeaponHUDAlwaysVisible_Info",
+                                "The weapon HUD no longer fades out after a few seconds: it stays on the screen while you have a gun out. "
+                                "It still hides with the weapon holstered and where the game hides the ammo counter, such as in power armor."),
+                            Option::WeaponHUD },
                         { Option::AmmoCheckEveryGun, "ammo-check-every-gun", Loc("Option_AmmoCheckEveryGun", "Ammo check on every gun"),
                             Loc("Option_AmmoCheckEveryGun_Info",
                                 "The ammo check also works with guns that have no ammo check of their own: no animation, only how full the magazine is."),

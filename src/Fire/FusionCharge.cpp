@@ -90,6 +90,12 @@ namespace
         Copy.heldDownSecs = Held;
     }
 
+    void ForwardHeldWithoutCharge(RE::AttackBlockHandler& Handler, const RE::ButtonEvent& Event, Hooks::AttackButtonFunction Forward)
+    {
+        Forward(&Handler, &Event);
+        Handler.rightAttackHeldSeconds = 0.0f;
+    }
+
     void ForwardSwallowed(RE::AttackBlockHandler& Handler, const RE::ButtonEvent& Event, Hooks::AttackButtonFunction Forward)
     {
         SwallowRelease = true;
@@ -140,7 +146,7 @@ namespace
                 if (Settings::VerboseLog())
                     REX::INFO("Fusion charge: full after {:.2f}s (full power {:.2f}s), fired", Seconds, Trigger.FullPowerSeconds);
 
-                Forward(&Handler, &Event);
+                ForwardHeldWithoutCharge(Handler, Event, Forward);
                 return;
             }
 
@@ -168,7 +174,7 @@ namespace
             Restarting = true;
         }
 
-        Forward(&Handler, &Event);
+        ForwardHeldWithoutCharge(Handler, Event, Forward);
     }
 
     void OnRelease(RE::AttackBlockHandler& Handler, const RE::ButtonEvent& Event, const Hooks::AttackTrigger& Trigger, Hooks::AttackButtonFunction Forward)

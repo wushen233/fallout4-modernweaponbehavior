@@ -42,11 +42,11 @@ namespace
         { "SlideLock", "bEnabled", true, 1.0f, 0.0f, 1.0f },
         { "FireModeSwitch", "bEnabled", true, 1.0f, 0.0f, 1.0f },
         { "FireModeSwitch", "bEveryGun", true, 0.0f, 0.0f, 1.0f },
-        { "WeaponHUD", "bShow", true, 0.0f, 0.0f, 1.0f },
+        { "WeaponHUD", "bEnabled", true, 0.0f, 0.0f, 1.0f },
         { "AmmoCheck", "bEveryGun", true, 0.0f, 0.0f, 1.0f },
         { "ThirdPersonSprintFOV", "bEnabled", true, 1.0f, 0.0f, 1.0f },
         { "AimWobble", "bVanillaScopes", true, 1.0f, 0.0f, 1.0f },
-        { "AimWobble", "bSway3DScopes", true, 0.0f, 0.0f, 1.0f },
+        { "AimWobble", "b3DScopes", true, 0.0f, 0.0f, 1.0f },
         { "AimWobble", "bNoScope", true, 0.0f, 0.0f, 1.0f },
         { "HoldBlock", "bEnabled", true, 0.0f, 0.0f, 1.0f },
         { "FireWhileSprinting", "bEnabled", true, 0.0f, 0.0f, 1.0f },
@@ -74,6 +74,7 @@ namespace
         { "AmmoSwitch", "bAutoSwitchWhenEmpty", true, 0.0f, 0.0f, 1.0f },
         { "AmmoSwitch", "bToggleWheel", true, 0.0f, 0.0f, 1.0f },
         { "CrouchCollision", "bEnabled", true, 0.0f, 0.0f, 1.0f },
+        { "WeaponHUD", "bAlwaysVisible", true, 0.0f, 0.0f, 1.0f },
     } };
 
     struct RetiredKey
@@ -82,10 +83,19 @@ namespace
         const char* Key;
     };
 
-    constexpr std::array<RetiredKey, 3> RetiredKeys{ {
-        { "WeaponHUD", "bEnabled" },
-        { "AimWobble", "b3DScopes" },
+    constexpr std::array<RetiredKey, 1> RetiredKeys{ {
         { "AimWobble", "fHoldBreathRecenterTime" },
+    } };
+
+    struct RenamedKey
+    {
+        Option      Which;
+        const char* Key;
+    };
+
+    constexpr std::array<RenamedKey, 2> RenamedKeys{ {
+        { Option::WeaponHUD, "bShow" },
+        { Option::AimWobble3DScopes, "bSway3DScopes" },
     } };
 
     constexpr float SameValue = 0.0001f;
@@ -134,17 +144,34 @@ namespace
         return std::filesystem::exists(Path) && Ini.LoadFile(Path) >= 0;
     }
 
-    [[nodiscard]] float ReadValue(const CSimpleIniA& Ini, std::size_t Index, float Otherwise)
+    [[nodiscard]] const char* KeyIn(const CSimpleIniA& Ini, std::size_t Index)
     {
         const auto& Known = Entries[Index];
 
-        if (!Ini.GetValue(Known.Section, Known.Key))
+        if (Ini.GetValue(Known.Section, Known.Key))
+            return Known.Key;
+
+        for (const auto& Renamed : RenamedKeys)
+        {
+            if (IndexOf(Renamed.Which) == Index && Ini.GetValue(Known.Section, Renamed.Key))
+                return Renamed.Key;
+        }
+
+        return nullptr;
+    }
+
+    [[nodiscard]] float ReadValue(const CSimpleIniA& Ini, std::size_t Index, float Otherwise)
+    {
+        const auto& Known = Entries[Index];
+        const auto  Key = KeyIn(Ini, Index);
+
+        if (!Key)
             return Otherwise;
 
         if (Known.Toggle)
-            return Ini.GetBoolValue(Known.Section, Known.Key, Otherwise != 0.0f) ? 1.0f : 0.0f;
+            return Ini.GetBoolValue(Known.Section, Key, Otherwise != 0.0f) ? 1.0f : 0.0f;
 
-        return Fit(Index, static_cast<float>(Ini.GetDoubleValue(Known.Section, Known.Key, Otherwise)));
+        return Fit(Index, static_cast<float>(Ini.GetDoubleValue(Known.Section, Key, Otherwise)));
     }
 
     void WriteCustom()
@@ -167,6 +194,9 @@ namespace
 
         for (const auto& Retired : RetiredKeys)
             Ini.Delete(Retired.Section, Retired.Key, true);
+
+        for (const auto& Renamed : RenamedKeys)
+            Ini.Delete(Entries[IndexOf(Renamed.Which)].Section, Renamed.Key, true);
 
         if (Ini.SaveFile(CustomFile) < 0)
             REX::WARN("Settings: cannot write {}", CustomFile);
@@ -317,6 +347,11 @@ namespace Settings
     bool WeaponHUD()
     {
         return GetToggle(Option::WeaponHUD);
+    }
+
+    bool WeaponHUDAlwaysVisible()
+    {
+        return GetToggle(Option::WeaponHUDAlwaysVisible);
     }
 
     bool AmmoCheckEveryGun()
