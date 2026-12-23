@@ -24,7 +24,7 @@ An entry is accepted only when all of these conditions are met:
 4. At least one installed OMOD in `requiresAnyOMods` is present.
 5. The weapon can represent automatic fire without changing the base weapon
    form or forcing a visible unequip/equip cycle.
-6. Existing MWB exclusions and the global MCM feature toggle still apply.
+6. Existing MWB exclusions and the global Dear Modding UI feature toggle still apply.
 
 `requiresAnyOMods` should contain the automatic-capable attachments, not every
 attachment at that slot. A semi-automatic receiver on the same weapon must make
@@ -89,7 +89,7 @@ Spray n' Pray inherits this rule because it uses the Submachine Gun base form.
 | Salvaged Assaultron Head | Vanilla weapon | Its discharge behavior is not a conventional receiver mode. |
 
 The existing runtime already refuses weapons with the charging flags. The JSON
-baseline should still exclude them so the MCM panel does not imply support.
+baseline should still exclude them so the Dear Modding UI panel does not imply support.
 
 ## Animation Policy
 

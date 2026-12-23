@@ -10,7 +10,7 @@ Behavior's GunBehavior active is recommended, not required.}
 ; WPNInspect.hkx. Only from the hip idle; anything the player does cuts it short.
 Bool Function Inspect() global native
 
-; WPNAmmoCheck.hkx. Same rules as Inspect. With "Ammo check on every gun" on (MCM),
+; WPNAmmoCheck.hkx. Same rules as Inspect. With "Ammo check on every gun" enabled in Dear Modding UI,
 ; a gun without "ammoCheck" shows only the ammo check display, without an animation.
 Bool Function AmmoCheck() global native
 

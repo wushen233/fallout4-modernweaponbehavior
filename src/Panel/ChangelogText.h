@@ -35,7 +35,7 @@ namespace Panel::ChangelogText
         { "3.0", "Crouching now makes your body shorter, so you can get under low obstacles. Under one, you stay crouched (crouch, sprint and jump won't stand you up) until there is room above you." },
         { "3.0", "The weapon HUD and the sway with 3D scopes are now off by default, for everyone: turn them on in the settings if you want them." },
         { "3.0", "For weapon authors: Animation Replacer rules no longer need a weapon. An entry without a weapon, keyword or form list works with any weapon and with none, for animations every weapon shares or the unarmed ones." },
-        { "2.9", "The MCM menu was replaced by Dear Modding UI, which is now required. Your old settings are brought over automatically; hotkeys need to be set again." },
+        { "2.9", "The MCM menu was replaced by Dear Modding UI, which is now required. Your old settings are brought over automatically; all hotkeys, including OMOD switches, need to be set again." },
         { "2.9", "New menu pages: a list of every feature, an exclusions editor, this changelog, and tools for weapon authors (weapon info, live log and an on-screen debug overlay)." },
         { "2.9", "New Animation Replacer: weapon mods can swap any of their animations for others, picked at random or in order, depending on things like ammo left, aiming, sprinting or perks." },
         { "2.9", "Third person: bolt-action weapons now wait for the shot animation before working the bolt, just like in first person." },

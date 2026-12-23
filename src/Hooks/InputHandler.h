@@ -14,9 +14,12 @@
 
 #pragma once
 
+#include "Config/WeaponConfig.h"
+
 namespace Hooks
 {
     void InstallInputHandler();
-    void ReloadOModKeybinds();
+    void DispatchOModHotkey(WeaponConfig::OModCategory Category, bool Pressed);
+    void HandleAmmoSwitchWheelHotkey(bool Pressed);
     void ResetPendingOModHotkey();
 }

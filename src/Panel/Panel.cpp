@@ -14,6 +14,8 @@
 
 #include "Panel.h"
 #include "Common.h"
+#include "Config/WeaponConfig.h"
+#include "Hooks/InputHandler.h"
 #include "Papyrus/Papyrus.h"
 #include "Settings/Settings.h"
 
@@ -404,6 +406,22 @@ namespace
         if (!Added)
             REX::WARN("Panel: cannot register the hotkey {} ({})", ID, DMUI_ResultToString(Host().LastResult()));
     }
+
+    void AddOModHotkey(const char* ID, const Panel::Text& Label, WeaponConfig::OModCategory Category)
+    {
+        const auto Context = Category == WeaponConfig::OModCategory::Ammunition ?
+                                 DMUI_HOTKEY_CONTEXT_ALWAYS : DMUI_HOTKEY_CONTEXT_GAMEPLAY_UNOBSTRUCTED;
+        const auto Added = Host().AddHotkeyAction(ID, Tr(Label).c_str(), "none", [Category](bool Pressed)
+        {
+            if (Category == WeaponConfig::OModCategory::Ammunition)
+                Hooks::HandleAmmoSwitchWheelHotkey(Pressed);
+            else
+                Hooks::DispatchOModHotkey(Category, Pressed);
+        }, Context);
+
+        if (!Added)
+            REX::WARN("Panel: cannot register the hotkey {} ({})", ID, DMUI_ResultToString(Host().LastResult()));
+    }
 }
 
 namespace Panel
@@ -462,6 +480,10 @@ namespace Panel
         AddHotkey("mwb.ammo-check", Loc("Hotkey_AmmoCheck", "Check ammo"), &Papyrus::AmmoCheck);
         AddHotkey("mwb.switch-fire-mode", Loc("Hotkey_SwitchFireMode", "Switch fire mode"), &Papyrus::SwitchFireMode);
         AddHotkey("mwb.lower-weapon", Loc("Hotkey_LowerWeapon", "Lower / raise weapon"), &Papyrus::ToggleLowerWeapon);
+        AddOModHotkey("mwb.switch-muzzle-omod", Loc("Hotkey_SwitchMuzzleOMod", "Switch muzzle attachment"), WeaponConfig::OModCategory::Muzzle);
+        AddOModHotkey("mwb.switch-sight-omod", Loc("Hotkey_SwitchSightOMod", "Switch sight"), WeaponConfig::OModCategory::Sight);
+        AddOModHotkey("mwb.switch-ammunition-omod", Loc("Hotkey_SwitchAmmunitionOMod", "Switch ammunition"), WeaponConfig::OModCategory::Ammunition);
+        AddOModHotkey("mwb.switch-underbarrel-omod", Loc("Hotkey_SwitchUnderbarrelOMod", "Switch underbarrel attachment"), WeaponConfig::OModCategory::Underbarrel);
 
         RegisterOverlay(Client);
 

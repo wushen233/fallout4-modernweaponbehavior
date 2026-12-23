@@ -38,7 +38,7 @@ Weapon authors: the [Authors Guide](Modern%20Weapon%20Behavior%20-%20Authors%20G
 
 ## Fire mode switch animation
 
-Fire mode switching automatically checks the equipped weapon graph's animation resource directory for `WPNSwitchFireMode.hkx`. When found, MWB follows the regular animation path; when absent, the global MCM option **Allow fire mode switching without an animation** controls first-person behavior. A weapon entry can override detection with `hasSwitchAnimation: true` or `false`; omit the field (or set it to `null`) to use automatic detection. Third-person switching remains instant.
+Fire mode switching automatically checks the equipped weapon graph's animation resource directory for `WPNSwitchFireMode.hkx`. When found, MWB follows the regular animation path; when absent, the Dear Modding UI option **Allow fire mode switching without an animation** controls first-person behavior. A weapon entry can override detection with `hasSwitchAnimation: true` or `false`; omit the field (or set it to `null`) to use automatic detection. Third-person switching remains instant.
 
 ```json
 {
@@ -80,7 +80,7 @@ The upstream **Switch fire mode on every gun** option (`FireModeSwitch/bEveryGun
 
 The built-in ammunition OMOD hotkey keeps tap-to-cycle behavior. Holding it for about 350 ms opens a wheel built from the equipped weapon's matching `ammoSwitchProfiles` entry. The current ammo type is always included; other types appear when the player has at least one round in inventory. Aim with the mouse or right stick, step between sectors with the mouse wheel, and press Space or click a sector to apply the highlighted type through the regular ammo OMOD and reload path. Releasing the hotkey also confirms in hold mode.
 
-The **Keep ammo wheel open** MCM setting keeps the hold-to-open behavior: hold the hotkey for about 350 ms to open the wheel, then release it to leave the wheel open. Press the hotkey again or press Tab to close it; Space or clicking an ammo sector switches to it and closes the wheel.
+The **Keep ammo wheel open** Dear Modding UI setting keeps the hold-to-open behavior: hold the hotkey for about 350 ms to open the wheel, then release it to leave the wheel open. Press the hotkey again or press Tab to close it; Space or clicking an ammo sector switches to it and closes the wheel.
 
 The wheel draws an equal-sized vector sector for every available type, so its layout follows the configuration instead of a fixed 12-slot artwork timeline. Its Fallout 76-inspired presentation uses a dark outer rim, black gutters between inset sector faces, 42px cartridge glyphs, a muted selected face with a crisp gold outline, numbered slots, and a centered ammo readout with the weapon's engine-calculated display damage for each ammo type. The game's global `ButtonBarMenu` provides the operation hint. The lower-left ammo tab embeds the same FO76 `BladeFill_mc` vector asset used by VaultUI's favorites wheel, without requiring VaultUI at runtime. Profiles with up to eight entries show ammo names inside each sector; larger profiles rely on the slot numbers and the highlighted ammo name in the center to keep the ring readable. `as3/assets/MWBAmmoSwitchWheel.fla` is the integrated Animate source document, including the favorites blade and all 12 linked ammo icon symbols; publishing reuses it without opening per-icon SVG import dialogs. The runtime wheel movie is built from `as3/MWBAmmoSwitchWheel.as` with `scripts/publish-ammo-switch-wheel.ps1` and staged at `data/Interface/MWB_AmmoSwitchWheel.swf`.
 
@@ -141,7 +141,7 @@ To register an add-on hotkey, give it a unique ID in that add-on's `MCM/Config/<
 
 The hotkey control in `config.json` must use the same ID. The registered keybind ID must exactly match the configured `keyID`; IDs are case-sensitive and should be unique across switch groups, ammo profiles, and fire-mode rules on a weapon. Keep the built-in category keybinds for compatibility, or use unique add-on IDs when a weapon needs multiple independently switchable controls in one category. The generic Papyrus entry routes fire-mode IDs through MWB's existing animation-aware switch event.
 
-MWB's built-in muzzle, sight, ammunition, and underbarrel category hotkeys are read from MCM's `Data/MCM/Settings/Keybinds.json` and dispatched by the native C++ input handler. Their MCM actions are no-op placeholders so the switch does not depend on Papyrus. Custom add-on key IDs continue to use the Papyrus entry shown above.
+MWB's built-in muzzle, sight, ammunition, and underbarrel category hotkeys are registered in Dear Modding UI and dispatched by the native C++ input handler. The ammunition hotkey sends both press and release events so the hold-to-open wheel works; the other category hotkeys dispatch on press. Custom add-on key IDs continue to use the Papyrus entry shown above.
 
 The attach point is injected into configured weapon records at data-ready time so the engine can construct the selected OMOD instance. On `1.10.163` and `1.11.240`, switching an equipped weapon that shares a stack splits off the equipped copy and transfers the equipped state before applying the OMOD. Other runtimes fail closed for stacked equipped weapons rather than applying the change to every copy in the stack.
 
