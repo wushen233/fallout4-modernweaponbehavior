@@ -19,5 +19,9 @@ namespace mwbui {
         int (*poll)();  // 0 pending, 1 confirm, -1 cancel
         int (*close)(bool confirm);
     };
+    struct HostV2 : HostV1 {
+        bool (*update)(const Choice*, std::uint32_t);
+    };
     using Bind = bool (*)(const HostV1*);
+    using BindV2 = bool (*)(const HostV2*);
 }

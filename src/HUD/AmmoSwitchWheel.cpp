@@ -563,6 +563,20 @@ namespace
     }
 }
 
+extern "C" __declspec(dllexport) bool MWB_RefreshFusionHUD_v2()
+{
+    const auto* api = mwbui::host.load();
+    if (!api || api->size < sizeof(mwbui::HostV2)) return false;
+    const auto* v2 = static_cast<const mwbui::HostV2*>(api);
+    if (!v2->update) return false;
+    std::scoped_lock lock{ OptionsLock };
+    std::vector<mwbui::Choice> items;
+    items.reserve(PendingOptions.size());
+    for (const auto& item : PendingOptions)
+        items.push_back({ item.Name.c_str(), item.DamageInfo.c_str(), item.Ammo ? item.Ammo->GetFormID() : 0, item.Count, item.Current });
+    return v2->update(items.data(), static_cast<std::uint32_t>(items.size()));
+}
+
 namespace AmmoSwitchWheel
 {
     void Initialize()
