@@ -17,6 +17,7 @@
 #include "Core/EquippedWeapon.h"
 #include "Movement/CrouchCollision.h"
 #include "Settings/Settings.h"
+#include "Sprint/SprintTransitions.h"
 
 #include <numbers>
 
@@ -31,11 +32,6 @@ namespace
     constexpr float SlopeRegainRate = 1.0f;
     constexpr float StopSeconds = 0.25f;
     constexpr float SteerTurnRate = 4.0f;
-    constexpr float BlockedRatio = 0.35f;
-    constexpr float BlockedSeconds = 0.1f;
-    constexpr float BlockedMinimumShare = 0.2f;
-    constexpr float MovedSmoothing = 0.05f;
-    constexpr float MovedReportAt = 0.2f;
     constexpr float SteerMinimumSide = 0.3f;
 
     constexpr std::ptrdiff_t CharacterStateOffset = 0x20;
@@ -112,7 +108,6 @@ namespace
     std::atomic<float> SlopeBoost{ 1.0f };
     std::atomic<float> SlopeHold{ 0.0f };
     bool               Steering{ false };
-    std::atomic<float> Commanded{ 0.0f };
 
     RE::NiPoint3 LastPosition;
     bool         HaveLastPosition{ false };
@@ -121,11 +116,6 @@ namespace
     Ground       LastGround{ Ground::kFlat };
     bool         HeldBySlope{ false };
     bool         SlopeEnding{ false };
-    float        LastRun{ 0.0f };
-    float        Moved{ 0.0f };
-    float        MovedPeak{ 0.0f };
-    float        BlockedFor{ 0.0f };
-    bool         MovedReported{ false };
 
     [[nodiscard]] float Wrap(float Angle)
     {
@@ -313,14 +303,12 @@ namespace
         if (!std::exchange(HaveLastPosition, true))
         {
             LastPosition = Position;
-            LastRun = 0.0f;
             return 0.0f;
         }
 
         const float Rise = Position.z - LastPosition.z;
         const float Run = std::hypot(Position.x - LastPosition.x, Position.y - LastPosition.y);
         LastPosition = Position;
-        LastRun = Run;
 
         if (!OnGround(Player))
         {
@@ -389,34 +377,6 @@ namespace
             REX::INFO("Slide: time over and no speed from the slope, stopping");
     }
 
-    [[nodiscard]] bool Blocked(float Delta)
-    {
-        const float Asked = Commanded.load();
-
-        if (Delta <= 0.0f || Asked <= 0.0f || Asked < BlockedMinimumShare * StartSpeed.load())
-        {
-            BlockedFor = 0.0f;
-            return false;
-        }
-
-        const float Keep = std::exp(-Delta / MovedSmoothing);
-        Moved = Moved * Keep + LastRun / Delta / Asked * (1.0f - Keep);
-        MovedPeak = (std::max)(MovedPeak, Moved);
-
-        if (Lived >= MovedReportAt && !std::exchange(MovedReported, true) && Settings::VerboseLog())
-            REX::INFO("Slide: moving at {:.2f} of the speed asked", Moved);
-
-        if (Moved >= BlockedRatio * MovedPeak)
-        {
-            BlockedFor = 0.0f;
-            return false;
-        }
-
-        BlockedFor += Delta;
-
-        return BlockedFor >= BlockedSeconds;
-    }
-
     void Steer(RE::PlayerCharacter* Player, float Delta)
     {
         const auto  Controls = RE::PlayerControls::GetSingleton();
@@ -437,12 +397,12 @@ namespace
         StartHeading = Wrap(From + Wrap(Target - From) * (1.0f - Keep));
     }
 
-    void End(RE::PlayerCharacter* Player, std::string_view Why)
+    void End(RE::PlayerCharacter* Player, std::string_view Why, bool LetClipFinish = false)
     {
         if (Current.exchange(Phase::kOff) == Phase::kOff)
             return;
 
-        if (Played && Player)
+        if (Played && Player && !LetClipFinish)
             Send(Player, "MWB_SlideEnd");
 
         StopSounds();
@@ -454,11 +414,6 @@ namespace
         SlopeHold = 0.0f;
         HeldBySlope = false;
         SlopeEnding = false;
-        Commanded = 0.0f;
-        Moved = 0.0f;
-        MovedPeak = 0.0f;
-        BlockedFor = 0.0f;
-        MovedReported = false;
         Steering = false;
         HaveLastPosition = false;
         PlayPending = false;
@@ -558,8 +513,6 @@ namespace
                 Speed += (std::max)(0.0f, StartSpeed.load() * SlopeBoost.load() - Speed) * Share;
                 Heading = Wrap(StartHeading.load() - Facing);
             }
-
-            Commanded = Speed;
         }
 
         inline static REL::Relocation<decltype(Thunk)> Original;
@@ -614,11 +567,6 @@ namespace
                     SlopeHold = 0.0f;
                     HeldBySlope = false;
                     SlopeEnding = false;
-                    Commanded = 0.0f;
-                    Moved = 0.0f;
-                    MovedPeak = 0.0f;
-                    BlockedFor = 0.0f;
-                    MovedReported = false;
                     Steering = false;
                     HaveLastPosition = false;
                     SlopeRise = 0.0f;
@@ -731,16 +679,6 @@ namespace Slide
 
         Lived += Delta;
         FollowSlope(Player, Delta);
-
-        if (Blocked(Delta))
-        {
-            if (Settings::VerboseLog())
-                REX::INFO("Slide: blocked, moving at {:.2f} of the speed asked (best {:.2f})", Moved, MovedPeak);
-
-            End(Player, "blocked");
-            return;
-        }
-
         Steer(Player, Delta);
         Progress = (std::min)(Elapsed / Duration, 1.0f);
 
@@ -766,15 +704,16 @@ namespace Slide
 
         if (PlayPending)
         {
-            PlayPending = false;
+            PlayPending = Sprint::InSprintingEquip();
             Played = Send(Player, "MWB_SlidePlay");
+            PlayPending = PlayPending && !Played;
         }
 
         if (Elapsed >= Duration)
         {
             if (SlopeHold.load() <= 0.0f)
             {
-                End(Player, HeldBySlope ? "done, held by the slope until it stopped" : "done");
+                End(Player, HeldBySlope ? "done, held by the slope until it stopped" : "done", true);
                 return;
             }
 
@@ -802,11 +741,6 @@ namespace Slide
         SlopeHold = 0.0f;
         HeldBySlope = false;
         SlopeEnding = false;
-        Commanded = 0.0f;
-        Moved = 0.0f;
-        MovedPeak = 0.0f;
-        BlockedFor = 0.0f;
-        MovedReported = false;
         Steering = false;
         HaveLastPosition = false;
         PlayPending = false;

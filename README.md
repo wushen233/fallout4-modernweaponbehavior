@@ -22,7 +22,7 @@ Weapon authors: the [Authors Guide](Modern%20Weapon%20Behavior%20-%20Authors%20G
 * A hotkey to lower and raise the weapon in first person, using the game's own gun down idles.
 * Charged shots fired on full charge, like a fusion rifle: weapons that charge fire by themselves once fully charged, and letting go earlier cancels the charge.
 * Hold to fire semi-automatic: holding the trigger keeps a semi-automatic gun firing, after a short delay so an ordinary click still fires once.
-* Tactical sprint (first and third person) and slide (first person), as in Call of Duty, with optional clips per weapon and a slide sound per floor material; pressing sprint during a tactical sprint goes back to the regular sprint, and jumping while sprinting plays the sprint stop and start clips. The slide follows the slope of the ground (faster downhill, ending uphill or against a wall) and steers with the movement keys, and an option leaves action points to the tactical sprint alone.
+* Tactical sprint (first and third person) and slide (first person), as in Call of Duty, with optional clips per weapon and a slide sound per floor material; pressing sprint during a tactical sprint goes back to the regular sprint, and jumping while sprinting plays the sprint stop and start clips. The slide follows the slope of the ground (faster downhill, ending uphill) and steers with the movement keys, and an option leaves action points to the tactical sprint alone.
 * Last shot clips: a fire animation of its own for the last round in the magazine, from the hip and from the sights.
 * Bolt charge while aiming that stays in the sights, always follows the shot and carries on through a sprint; in third person the bolt waits for the shot as well.
 * See Through Scopes' 3D scopes follow the real aim, so they no longer blink at the start of a sighted bolt charge or reload.
@@ -33,7 +33,7 @@ Weapon authors: the [Authors Guide](Modern%20Weapon%20Behavior%20-%20Authors%20G
 * Animation clips missing from the AnimTextData still load.
 * MWB's animation events and variables are added in memory to every character behavior the game loads, so the mod ships only the behaviors it changes and works under other mods' root behaviors, including ones with stray variable values (such as Tactical Reload's Power Armor root).
 * A setting to play the full equip animation instead of the quick one when switching weapons from favorites, guns and melee weapons.
-* In first person, firing, aiming, bashing, throwing a grenade, reloading or a weapon action cuts the draw animation short; jumping and sprinting carry on over it.
+* In first person, firing, aiming, bashing, throwing a grenade, reloading or a weapon action cuts the draw animation short; jumping and sprinting carry on over it. Stopping the sprint cuts a weapon's own sprinting draw animation, straight into its sprint stop clip.
 * A menu in [Dear Modding UI](https://github.com/Dear-Modding-FO4/DearModdingUI): settings saved as they are edited, hotkeys, a feature list, the changelog and an exclusions editor, where players take any feature away from the weapon in hand, or from every weapon with one of its keywords, at once. For weapon authors: the weapon in hand, the Animation Replacer's rules, a live log and an on-screen debug overlay. Every text of the menu can be translated (`Interface/Translations`).
 
 ## Fire mode switch animation

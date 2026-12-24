@@ -20,6 +20,8 @@ namespace Sprint
 {
     [[nodiscard]] std::optional<WeaponConfig::SprintRule> CurrentRule();
 
+    [[nodiscard]] bool InSprintingEquip();
+
     void OnAnimationEvent(const RE::BSFixedString& Tag);
 
     void Tick(RE::PlayerCharacter* Player, float Delta);

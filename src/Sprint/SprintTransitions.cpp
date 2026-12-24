@@ -34,6 +34,9 @@ namespace
     constexpr float ReleaseAfterCombat = 0.3f;
     constexpr float HoldTimeout = 5.0f;
     constexpr float SprintSettled = 0.25f;
+    constexpr float StoppedBeforeCut = 0.1f;
+    constexpr float CutTimeout = 0.25f;
+    constexpr float StopTimeout = 0.1f;
 
     struct Wanted
     {
@@ -50,12 +53,15 @@ namespace
     {
         bool SkipStart{ false };
         bool StopPending{ false };
+        bool Cutting{ false };
+        float StoppedFor{ 0.0f };
         float Age{ 0.0f };
         float ReleaseIn{ -1.0f };
     };
 
     std::mutex Lock;
     Hold CurrentHold;
+    std::optional<float> StopDueFor;
 
     float SprintingFor{ 0.0f };
     bool  LoweredAtStart{ false };
@@ -166,13 +172,15 @@ namespace
         return true;
     }
 
-    void Send(const char* Event)
+    bool Send(const char* Event)
     {
         const auto Player = RE::PlayerCharacter::GetSingleton();
         const bool Accepted = Player && Player->NotifyAnimationGraphImpl(RE::BSFixedString{ Event });
 
         if (Settings::VerboseLog())
             REX::INFO("Sprinting equip: sent {} ({})", Event, Accepted ? "accepted" : "refused");
+
+        return Accepted;
     }
 
     void Release(std::string_view Why)
@@ -181,6 +189,64 @@ namespace
             REX::INFO("Sprinting equip: holds released ({})", Why);
 
         CurrentHold = {};
+    }
+
+    [[nodiscard]] bool CutDue(float Delta, bool Sprinting)
+    {
+        if (!CurrentHold.StopPending)
+            return false;
+
+        CurrentHold.StoppedFor = Sprinting ? 0.0f : CurrentHold.StoppedFor + Delta;
+
+        if (Sprinting || CurrentHold.StoppedFor > StoppedBeforeCut + CutTimeout)
+            return false;
+
+        return Slide::Active() || CurrentHold.StoppedFor >= StoppedBeforeCut;
+    }
+
+    void CutEquip()
+    {
+        {
+            std::scoped_lock Guard{ Lock };
+            CurrentHold.Cutting = true;
+        }
+
+        const bool Accepted = Send("MWB_EquipSprintingStop");
+
+        std::scoped_lock Guard{ Lock };
+        CurrentHold.Cutting = false;
+
+        if (!Accepted)
+            return;
+
+        Release("the sprint stopped, equip cut");
+
+        if (LastRule && LastRule->Stop && !(Slide::Active() && Slide::PlaysClip()))
+            StopDueFor = 0.0f;
+    }
+
+    void PlayDueStop(float Delta, bool Sprinting)
+    {
+        {
+            std::scoped_lock Guard{ Lock };
+
+            if (!StopDueFor)
+                return;
+
+            if (Sprinting || *StopDueFor > StopTimeout)
+            {
+                StopDueFor.reset();
+                return;
+            }
+
+            *StopDueFor += Delta;
+        }
+
+        if (Send("MWB_SprintStopPlay"))
+        {
+            std::scoped_lock Guard{ Lock };
+            StopDueFor.reset();
+        }
     }
 }
 
@@ -191,6 +257,13 @@ namespace Sprint
         std::scoped_lock Guard{ Lock };
 
         return LastRule;
+    }
+
+    bool InSprintingEquip()
+    {
+        std::scoped_lock Guard{ Lock };
+
+        return CurrentHold.SkipStart && CurrentHold.ReleaseIn < 0.0f;
     }
 
     void OnAnimationEvent(const RE::BSFixedString& Tag)
@@ -214,6 +287,9 @@ namespace Sprint
             }
             else if (TagIs(Tag, "MWB_CombatEnter"))
             {
+                if (CurrentHold.Cutting)
+                    return;
+
                 if (CurrentHold.StopPending && Enabled && LastRule->Stop)
                     Answer = "MWB_SprintStopPlay";
 
@@ -262,6 +338,7 @@ namespace Sprint
 
         Wanted WantedValues;
         bool EquipClip = false;
+        bool Cut = false;
 
         {
             std::scoped_lock Guard{ Lock };
@@ -296,6 +373,7 @@ namespace Sprint
             if ((Slide::Active() && Slide::PlaysClip()) || Player->IsJumping())
                 WantedValues.Stop = 0;
             EquipClip = Rule && Rule->Equip;
+            Cut = CutDue(Delta, Sprinting == 1);
         }
 
         const auto EquipStart = Sprinting != 1 ? EquipWalking : EquipClip ? EquipSprintingClip : EquipSprinting;
@@ -314,5 +392,10 @@ namespace Sprint
                       "winning over other mods'");
             WarnedMissing = true;
         }
+
+        if (Cut)
+            CutEquip();
+
+        PlayDueStop(Delta, Sprinting == 1);
     }
 }
