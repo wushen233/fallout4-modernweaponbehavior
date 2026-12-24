@@ -59,7 +59,7 @@ namespace
         { "TacticalSprint", "fSpeedMult", false, 1.3f, 1.0f, 3.0f },
         { "TacticalSprint", "fActionPointsMult", false, 1.3f, 1.0f, 3.0f },
         { "TacticalSprint", "fAnimationSpeedMult", false, 1.25f, 1.0f, 3.0f },
-        { "Slide", "fDuration", false, 0.6f, 0.1f, 2.0f },
+        { "Slide", "fDuration", false, 0.75f, 0.1f, 2.0f },
         { "Slide", "fCommittedTime", false, 0.05f, 0.0f, 2.0f },
         { "Slide", "fSpeedMult", false, 1.25f, 1.0f, 3.0f },
         { "Slide", "fSlopeSpeedMult", false, 1.25f, 1.0f, 3.0f },

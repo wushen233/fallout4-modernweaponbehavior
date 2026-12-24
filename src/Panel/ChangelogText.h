@@ -22,7 +22,10 @@ namespace Panel::ChangelogText
         std::string_view Change;
     };
 
-    inline constexpr std::array<Entry, 122> Entries{ {
+    inline constexpr std::array<Entry, 125> Entries{ {
+        { "3.3", "Slide: a weapon's own slide animation (WPNSlide) now plays to its end, however long the slide lasts, instead of being cut when the slide is over. Standing up, firing, aiming or reloading still cuts it." },
+        { "3.3", "Slide: running into a wall no longer ends it, and it now lasts 0.75 seconds by default (it was 0.6)." },
+        { "3.3", "Drawing a weapon while sprinting: if you stop sprinting, the weapon's sprinting draw animation (WPNEquipSprinting) is cut and goes into the sprint stop animation, or into the idle or walk if the weapon has none, instead of playing to its end." },
         { "3.2", "Crouch collision: fixed the camera slowly rising while crouched, which happened with some skeleton mods." },
         { "3.2", "Fire charged shot on full charge: charged weapons (such as the Gauss Rifle) no longer keep their charge lights and effects on after the shot while you hold the trigger." },
         { "3.2", "Weapon HUD: new setting, Always visible (off by default), keeps it on the screen while you have a gun out, instead of fading out after a few seconds." },

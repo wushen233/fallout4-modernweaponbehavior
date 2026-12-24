@@ -293,7 +293,7 @@ idle or run -> WPNSprintStart -> WPNSprint -> WPNSprintStop -> idle or run
 |---|---|---|
 | `start` | `true` | Play `WPNSprintStart`. |
 | `stop` | `true` | Play `WPNSprintStop`. |
-| `equip` | **`false`** | Drawing the weapon while sprinting plays `WPNEquipSprinting` (or `WPNEquipFastSprinting`) instead of `WPNEquip` (`WPNEquipFast`), then goes straight into `WPNSprint`. If the sprint stops midway, the clip plays to its end and `WPNSprintStop` follows (when `stop` is on). |
+| `equip` | **`false`** | Drawing the weapon while sprinting plays `WPNEquipSprinting` (or `WPNEquipFastSprinting`) instead of `WPNEquip` (`WPNEquipFast`), then goes straight into `WPNSprint`. If the sprint stops midway, the clip is cut and `WPNSprintStop` plays (when `stop` is on), or the weapon goes back to the idle or run. |
 
 **How the clips work**
 
@@ -352,9 +352,9 @@ sprint -> WPNSlide -> idle
 - Jumping during the tactical sprint plays `WPNSprintTacticalStop` (or `WPNSprintStop`) while in the air and, on
   landing, `WPNSprintTacticalStart` (or straight into `WPNSprintTactical`), as with the
   [sprint transitions](#sprint-transitions).
-- `WPNSlide` starts in the sprint pose and ends in the idle pose. The slide lasts 0.6 s by default (a player setting,
-  0.1 to 2 s), and the clip is cut when the slide ends or the player stands up: make it about 0.6 s long. Firing,
-  aiming and reloading are allowed after the first 0.05 s and cut it short.
+- `WPNSlide` starts in the sprint pose and ends in the idle pose. It plays once, to its end, however long the
+  slide lasts (0.75 s by default, a player setting, 0.1 to 2 s): about 1 s is fine, and a longer slide goes on in the
+  idle pose. Standing up, firing, aiming and reloading (allowed after the first 0.05 s) cut it short.
 
 **The weapon needs**
 
