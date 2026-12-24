@@ -1,0 +1,11 @@
+$MWB_FusionHUD_MwbDamage`t伤害
+$MWB_FusionHUD_MwbPoison`t毒素
+$MWB_FusionHUD_MwbFire`t火焰
+$MWB_FusionHUD_MwbEnergy`t能量
+$MWB_FusionHUD_MwbFrost`t冰冻
+$MWB_FusionHUD_MwbRadiation`t辐射
+$MWB_FusionHUD_MwbQuantity`t数量
+$MWB_FusionHUD_MwbAmmoSwitch`t弹药切换
+$MWB_FusionHUD_MwbConfirm`t选择
+$MWB_FusionHUD_MwbRelease`t松开以选择
+$MWB_FusionHUD_MwbCancel`t取消

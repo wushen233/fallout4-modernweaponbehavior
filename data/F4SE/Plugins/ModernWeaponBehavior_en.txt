@@ -1,0 +1,11 @@
+$MWB_FusionHUD_MwbDamage`tDamage
+$MWB_FusionHUD_MwbPoison`tPoison
+$MWB_FusionHUD_MwbFire`tFire
+$MWB_FusionHUD_MwbEnergy`tEnergy
+$MWB_FusionHUD_MwbFrost`tFrost
+$MWB_FusionHUD_MwbRadiation`tRadiation
+$MWB_FusionHUD_MwbQuantity`tQuantity
+$MWB_FusionHUD_MwbAmmoSwitch`tAmmo Switch
+$MWB_FusionHUD_MwbConfirm`tSelect
+$MWB_FusionHUD_MwbRelease`tRelease to select
+$MWB_FusionHUD_MwbCancel`tCancel

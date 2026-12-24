@@ -352,4 +352,3 @@ $MWB_Hotkey_SwitchSightOMod	切换瞄准镜
 $MWB_Hotkey_SwitchAmmunitionOMod	切换弹种
 $MWB_Hotkey_SwitchUnderbarrelOMod	切换下挂配件
 $MWB_Group_AmmoSwitch	弹药切换轮盘
-$FusionHUD_MwbDamage`t伤害`n$FusionHUD_MwbPoison`t毒素`n$FusionHUD_MwbFire`t火焰`n$FusionHUD_MwbEnergy`t能量`n$FusionHUD_MwbFrost`t冰冻`n$FusionHUD_MwbRadiation`t辐射`n$FusionHUD_MwbQuantity`t数量`n$FusionHUD_MwbAmmoSwitch`t弹药切换`n$FusionHUD_MwbConfirm`t选择`n$FusionHUD_MwbRelease`t松开以选择`n$FusionHUD_MwbCancel`t取消

@@ -352,4 +352,3 @@ $MWB_Hotkey_SwitchSightOMod	Switch sight
 $MWB_Hotkey_SwitchAmmunitionOMod	Switch ammunition
 $MWB_Hotkey_SwitchUnderbarrelOMod	Switch underbarrel attachment
 $MWB_Group_AmmoSwitch	Ammo switch wheel
-$FusionHUD_MwbDamage`tDamage`n$FusionHUD_MwbPoison`tPoison`n$FusionHUD_MwbFire`tFire`n$FusionHUD_MwbEnergy`tEnergy`n$FusionHUD_MwbFrost`tFrost`n$FusionHUD_MwbRadiation`tRadiation`n$FusionHUD_MwbQuantity`tQuantity`n$FusionHUD_MwbAmmoSwitch`tAmmo Switch`n$FusionHUD_MwbConfirm`tSelect`n$FusionHUD_MwbRelease`tRelease to select`n$FusionHUD_MwbCancel`tCancel
