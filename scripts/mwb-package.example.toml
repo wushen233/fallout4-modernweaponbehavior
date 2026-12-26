@@ -1,0 +1,13 @@
+# Use forward slashes. Relative paths start at the repository root.
+downloads = "D:/Downloads"
+output_root = "D:/Builds/MWB"
+framework = "../FusionFramework"
+# framework_lib = "../FusionFramework/build/windows/x64/releasedbg"
+fusion_pattern = "Fusion Framework 111399 4.0.1 *.zip"
+compiler = "D:/SteamLibrary/steamapps/common/Fallout 4/Papyrus Compiler/PapyrusCompiler.exe"
+papyrus_base = "D:/SteamLibrary/steamapps/common/Fallout 4/Data/Scripts/Source/Base"
+champollion = "D:/Tools/Champollion/Champollion.exe"
+
+# Optional per-version pins for known official archives.
+[official_sha256]
+"3.3" = "E4200759D25545E6ADB4DE61DEB4C735B04732DE355F60EB4661F53CA9BD51BB"

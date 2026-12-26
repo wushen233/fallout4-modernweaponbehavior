@@ -203,13 +203,32 @@ To build:
 ## Building
 
 ```bat
-git clone --recurse-submodules https://github.com/LuBuCake/fallout4-modernweaponbehavior
+git clone --recurse-submodules https://github.com/wushen233/fallout4-modernweaponbehavior
 cd fallout4-modernweaponbehavior
 xmake f -y -p windows -a x64 -m releasedbg
 xmake build
 ```
 
 The plugin is written to `build/windows/x64/releasedbg/MWB.dll`, with its `MWB.pdb` next to it. When packaging the fork, stage the tracked assets from `data/` and copy the freshly built DLL to `F4SE/Plugins/MWB.dll` in the package. Git ignores the local copy under `data/`.
+
+## Incremental MO2 package
+
+Run from the fork root on Windows with Python 3.11+, `pefile`, the Fallout 4 CK compiler and base scripts, Champollion and a built Fusion Framework checkout. The xmake build uses the Framework headers and import library. The verifier checks imports against the selected Framework release. It reads the DLL files without loading them.
+
+Copy [the example](scripts/mwb-package.example.toml) to `mwb-package.local.toml` in the repository root and edit the paths once. Local settings are ignored by Git. Environment variables `FUSIONFRAMEWORK_DIR` and `FUSIONFRAMEWORK_LIBDIR` take precedence. Run the first two commands only for a new checkout.
+
+```powershell
+python -m pip install pefile
+Copy-Item scripts/mwb-package.example.toml mwb-package.local.toml
+# Edit mwb-package.local.toml before building.
+python scripts/package_mwb.py
+```
+
+The script configures x64 releasedbg, builds MWB with two jobs, compiles both Papyrus scripts and verifies the staged ZIP before publishing it to a new local output folder. The folder includes the ZIP, SHA-256, file manifest, overlay comparison and JSON report. Install the ZIP as a separate MO2 mod with higher priority than the matching official MWB installation. Keep your selected official options.
+
+To recheck a ZIP against the current checkout, run `python scripts/package_mwb.py --verify "path/to/overlay.zip"`. This checks the adjacent checksum when present, the archive contents, the decompiled scripts and the DLL interfaces. It does not rebuild the DLL or run the game.
+
+After merging a new release, put the matching official ZIP in the downloads folder, update the optional checksum and review new runtime assets. The script derives the release from `xmake.lua` and searches local history for `nexus VERSION release`. Use `--official`, `--upstream` and `--fusion` to select an archive, merged release commit and Framework ZIP or DLL explicitly. Run `--help` for all options. If the upstream layout or interfaces change, review the reported differences before updating the checks.
 
 ## Papyrus OMOD API
 

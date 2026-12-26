@@ -10,6 +10,8 @@ build/
 vsxmake*/
 
 # files
+/mwb-package.local.toml
+/scripts/__pycache__/
 /data/F4SE/Plugins/MWB.dll
 *.zip
 compile_commands.json
