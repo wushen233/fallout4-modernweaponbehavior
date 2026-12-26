@@ -104,6 +104,28 @@ namespace Panel::Fusion
         struct Menu final : fusionui::Client
         {
             const PageText* Selected{};
+            std::string Header;
+            bool Searching{};
+
+            void SelectPage(const PageText& Page)
+            {
+                Selected = &Page;
+                Header = fusionui::SettingsSearch();
+                Searching = false;
+            }
+
+            void DrawSettingsNavigation(const fusionui::FrameContext&) override
+            {
+                const auto* Current = Selected ? Selected : &Pages().front();
+                for (const auto& Page : Pages())
+                {
+                    ImGui::PushID(Page.ID);
+                    if (W::NavigationItem("##page", Tr(Page.Label).c_str(), nullptr, !Searching && Current == &Page))
+                        SelectPage(Page);
+                    ImGui::PopID();
+                }
+            }
+
             void Index()
             {
                 std::vector<fusionui::SettingsEntry> Entries;
@@ -123,19 +145,20 @@ namespace Panel::Fusion
             void Draw(const fusionui::FrameContext&) override
             {
                 if (RefreshLanguage()) Index();
-                auto Jump = fusionui::TakeSettingsJump(*this);
+                // Opening a page leaves the shared search text intact until the next edit.
+                if (const auto Query = fusionui::SettingsSearch(); Query != Header)
+                {
+                    Header = Query;
+                    Searching = !Query.empty();
+                }
+                const auto Jump = fusionui::TakeSettingsJump(*this);
                 if (!Selected) Selected = &Pages().front();
                 if (Jump)
                     for (const auto& Page : Pages())
-                        if (Page.ID == Jump->page) Selected = &Page;
-                ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x * 0.6f);
-                if (ImGui::BeginCombo("##MWBpages", Tr(Selected->Label).c_str()))
-                {
-                    for (const auto& Page : Pages())
-                        if (ImGui::Selectable(Tr(Page.Label).c_str(), Selected == &Page)) Selected = &Page;
-                    ImGui::EndCombo();
-                }
-                if (!Selected->Groups.empty())
+                        if (Page.ID == Jump->page) SelectPage(Page);
+
+                W::Title(Searching ? Tr("Title", ClientName) : Tr(Selected->Label));
+                if (!Searching && !Selected->Groups.empty())
                 {
                     ImGui::SameLine();
                     if (W::Button(Tr("Reset_Page", "Reset page").c_str()))
@@ -148,8 +171,7 @@ namespace Panel::Fusion
                     ui::DrawStyledText(Host(), Tr("Toast_FireModeRestart", "Fire mode switch changes the next time you start the game."), { .tone = dmui::TextTone::kWarning, .wrapped = true });
                 ImGui::Separator();
                 const auto Label = Jump ? Jump->label : std::string{};
-                const auto Searching = !fusionui::SettingsSearch().empty();
-                if (ImGui::BeginChild(Searching ? "##MWBsearch" : Selected->ID))
+                if (ImGui::BeginChild(Searching ? "##MWBsearch" : Selected->ID, {}, ImGuiChildFlags_NavFlattened))
                 {
                     for (const auto& Page : Pages())
                     {
@@ -162,7 +184,7 @@ namespace Panel::Fusion
                             for (const auto& Row : Group.Options)
                             {
                                 if (!All && !fusionui::SettingsMatches(Tr(Group.Label)) && !fusionui::SettingsMatches(Tr(Row.Label), Tr(Row.Description))) continue;
-                                if (!Started) W::Heading(Tr(Group.Label));
+                                if (!Started && (Searching || Tr(Group.Label) != Tr(Page.Label))) W::Heading(Tr(Group.Label));
                                 Started = true;
                                 DrawRow(Row, Label);
                             }
