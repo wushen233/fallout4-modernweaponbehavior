@@ -10,7 +10,7 @@ Behavior's GunBehavior active is recommended, not required.}
 ; WPNInspect.hkx. Only from the hip idle; anything the player does cuts it short.
 Bool Function Inspect() global native
 
-; WPNAmmoCheck.hkx. Same rules as Inspect. With "Ammo check on every gun" enabled in Dear Modding UI,
+; WPNAmmoCheck.hkx. Same rules as Inspect. With "Ammo check on every gun" enabled in Fusion Settings or Dear Modding UI,
 ; a gun without "ammoCheck" shows only the ammo check display, without an animation.
 Bool Function AmmoCheck() global native
 
@@ -54,3 +54,21 @@ Bool Function SwitchUnderbarrelOMod() global native
 
 ; Runs the configured OMOD switch group, ammo profile or fire-mode rule assigned to this hotkey ID.
 Bool Function SwitchOModGroup(String keyID) global native
+
+; Dynamic loops: any animation (an IDLE's dynamic animation, an arm animation,
+; any clip) with the annotations MWB_dyn_StartLoop and MWB_dyn_EndLoop plays up
+; to MWB_dyn_EndLoop and jumps back to MWB_dyn_StartLoop, for as long as it
+; plays, until one of the functions below ends the loop. Player and NPCs, first
+; and third person. akActor None = the player. Both return False when akActor
+; has no loop playing.
+
+; Jumps straight to MWB_dyn_EndLoop: the rest of the animation plays from there
+; and ends by itself.
+Bool Function EndDynamicLoop(Actor akActor = None) global native
+
+; Lets the current pass reach MWB_dyn_EndLoop and go on to the end, without
+; looping again. That animation does not loop again until it ends.
+Bool Function ReleaseDynamicLoop(Actor akActor = None) global native
+
+; True while akActor plays an animation that still loops.
+Bool Function IsDynamicLoopActive(Actor akActor = None) global native
