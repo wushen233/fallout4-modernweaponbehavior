@@ -59,7 +59,7 @@ Fire mode switching automatically checks the equipped weapon graph's animation r
 }
 ```
 
-Both OMOD references are required and must use the same attach point. The plugin name and plugin-local FormID can refer to any loaded plugin. `hasSwitchAnimation` is optional: omit it to detect the clip automatically, or set it to `true`/`false` to override detection. The animation-optional setting defaults to off, preserving the animation-required behavior when no switch clip is found.
+Use `"fireModeSwitch": true` or omit both OMOD references in the options object to use the automatic and semi-automatic OMODs from `Modern Weapon Behavior.esp`. This also works with `autoBones`, `singleBones` and `blend`. To override the defaults, supply both references with the same attach point. The plugin name and plugin-local FormID can refer to any loaded plugin. Omit `hasSwitchAnimation` to detect the clip automatically, or set it to `true` or `false` to override detection. The animation-optional setting defaults to off, preserving the animation-required behavior when no switch clip is found.
 
 To limit fire-mode switching to weapons fitted with a suitable receiver, add `requiresAnyOMods` with one or more receiver OMOD references. At least one listed OMOD must be installed on the equipped weapon. MWB registers those OMOD attach points on the configured weapon before saves are loaded, so the receiver remains serialized and the requirement can be checked after loading:
 
@@ -71,8 +71,6 @@ To limit fire-mode switching to weapons fitted with a suitable receiver, add `re
 ```
 
 Omit the field to preserve the previous behavior, where any weapon matching `fireModeSwitch` can switch modes.
-
-Fire-mode configurations that omit either OMOD reference are rejected with a warning; add both references when migrating an existing configuration.
 
 The upstream **Switch fire mode on every gun** option (`FireModeSwitch/bEveryGun`) enables an experimental, animation-free fallback for weapons without a dedicated JSON fire-mode rule. It requires `Modern Weapon Behavior.esp` to provide `ap_MWB_FireMode`, `mod_MWB_FireMode_Auto`, and `mod_MWB_FireMode_Semi`; it is disabled by default. A weapon with a JSON rule continues to use that rule, including its receiver OMOD requirements.
 
@@ -211,7 +209,7 @@ xmake f -y -p windows -a x64 -m releasedbg
 xmake build
 ```
 
-The plugin is written to `build/windows/x64/releasedbg/MWB.dll`, with its `MWB.pdb` next to it.
+The plugin is written to `build/windows/x64/releasedbg/MWB.dll`, with its `MWB.pdb` next to it. When packaging the fork, stage the tracked assets from `data/` and copy the freshly built DLL to `F4SE/Plugins/MWB.dll` in the package. Git ignores the local copy under `data/`.
 
 ## Papyrus OMOD API
 

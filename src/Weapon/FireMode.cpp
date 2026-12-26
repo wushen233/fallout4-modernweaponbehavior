@@ -35,8 +35,8 @@ namespace
     constexpr RE::TESFormID WeaponTypeAutomaticID = 0x04A0A2;
 
     RE::BGSKeyword* AttachPoint{ nullptr };
-    RE::BGSMod::Attachment::Mod* AutoMod{ nullptr };
-    RE::BGSMod::Attachment::Mod* SingleMod{ nullptr };
+    const RE::BGSMod::Attachment::Mod* AutoMod{ nullptr };
+    const RE::BGSMod::Attachment::Mod* SingleMod{ nullptr };
     std::array<RE::BGSKeyword*, 2> ModeKeywords{};
 
     std::optional<RE::BSFixedString> StartEvent;
@@ -407,6 +407,15 @@ namespace
 
 namespace FireMode
 {
+    OModPair DefaultOMods()
+    {
+        // WeaponConfig loads before Initialize, so it cannot use the cached forms.
+        const auto AutoForm = WeaponConfig::LookupPluginForm(Plugin, AutoModID);
+        const auto SingleForm = WeaponConfig::LookupPluginForm(Plugin, SingleModID);
+        return { AutoForm ? AutoForm->As<RE::BGSMod::Attachment::Mod>() : nullptr,
+            SingleForm ? SingleForm->As<RE::BGSMod::Attachment::Mod>() : nullptr };
+    }
+
     bool MatchesKeyID(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance, std::string_view KeyID)
     {
         if (KeyID.empty())
@@ -423,11 +432,8 @@ namespace FireMode
         ExitEvent.emplace("MWB_SwitchFireModeExit");
 
         const auto AttachPointForm = WeaponConfig::LookupPluginForm(Plugin, AttachPointID);
-        const auto AutoForm = WeaponConfig::LookupPluginForm(Plugin, AutoModID);
-        const auto SingleForm = WeaponConfig::LookupPluginForm(Plugin, SingleModID);
         AttachPoint = AttachPointForm ? AttachPointForm->As<RE::BGSKeyword>() : nullptr;
-        AutoMod = AutoForm ? AutoForm->As<RE::BGSMod::Attachment::Mod>() : nullptr;
-        SingleMod = SingleForm ? SingleForm->As<RE::BGSMod::Attachment::Mod>() : nullptr;
+        std::tie(AutoMod, SingleMod) = DefaultOMods();
 
         ModeKeywords = { RE::TESForm::GetFormByID<RE::BGSKeyword>(SoundAutoKeywordID),
             RE::TESForm::GetFormByID<RE::BGSKeyword>(WeaponTypeAutomaticID) };

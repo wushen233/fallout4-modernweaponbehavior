@@ -10,6 +10,7 @@ build/
 vsxmake*/
 
 # files
+/data/F4SE/Plugins/MWB.dll
 *.zip
 compile_commands.json
 .clangd

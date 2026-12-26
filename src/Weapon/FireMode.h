@@ -16,6 +16,9 @@
 
 namespace FireMode
 {
+    using OModPair = std::pair<const RE::BGSMod::Attachment::Mod*, const RE::BGSMod::Attachment::Mod*>;
+    [[nodiscard]] OModPair DefaultOMods();
+
     void Initialize();
 
     [[nodiscard]] bool MatchesKeyID(

@@ -15,6 +15,7 @@
 #include "WeaponConfig.h"
 #include "Fire/AmmoFire.h"
 #include "Settings/Settings.h"
+#include "Weapon/FireMode.h"
 
 #include <glaze/json.hpp>
 
@@ -1193,9 +1194,9 @@ namespace
             return std::nullopt;
         }
 
-        if (!Options.AutomaticOMod || !Options.SemiAutomaticOMod)
+        if (Options.AutomaticOMod.has_value() != Options.SemiAutomaticOMod.has_value())
         {
-            REX::WARN("  {}: fireModeSwitch requires both automaticOMod and semiAutomaticOMod references", Where);
+            REX::WARN("  {}: fireModeSwitch expects both automaticOMod and semiAutomaticOMod or neither", Where);
             return std::nullopt;
         }
 
@@ -1216,10 +1217,16 @@ namespace
             return LookupFormID<RE::BGSMod::Attachment::Mod>(Reference.Plugin, *Reference.FormID, "OMOD", std::format("{} {}", Where, Name));
         };
 
-        auto* AutomaticOMod = ResolveOMod(*Options.AutomaticOMod, "automaticOMod"sv);
-        auto* SemiAutomaticOMod = ResolveOMod(*Options.SemiAutomaticOMod, "semiAutomaticOMod"sv);
+        const auto [AutomaticOMod, SemiAutomaticOMod] = Options.AutomaticOMod ?
+            FireMode::OModPair{ ResolveOMod(*Options.AutomaticOMod, "automaticOMod"sv),
+                ResolveOMod(*Options.SemiAutomaticOMod, "semiAutomaticOMod"sv) } :
+            FireMode::DefaultOMods();
         if (!AutomaticOMod || !SemiAutomaticOMod)
+        {
+            if (!Options.AutomaticOMod)
+                REX::WARN("  {}: default fire-mode OMODs missing from Modern Weapon Behavior.esp", Where);
             return std::nullopt;
+        }
 
         if (AutomaticOMod->attachPoint.keywordIndex != SemiAutomaticOMod->attachPoint.keywordIndex)
         {
