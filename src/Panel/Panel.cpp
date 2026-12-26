@@ -414,15 +414,13 @@ namespace
 
     void AddOModHotkey(const char* ID, const Panel::Text& Label, WeaponConfig::OModCategory Category)
     {
-        const auto Context = Category == WeaponConfig::OModCategory::Ammunition ?
-                                 DMUI_HOTKEY_CONTEXT_ALWAYS : DMUI_HOTKEY_CONTEXT_GAMEPLAY_UNOBSTRUCTED;
         const auto Added = Host().AddHotkeyAction(ID, Tr(Label).c_str(), "none", [Category](bool Pressed)
         {
             if (Category == WeaponConfig::OModCategory::Ammunition)
                 Hooks::HandleAmmoSwitchWheelHotkey(Pressed);
             else
                 Hooks::DispatchOModHotkey(Category, Pressed);
-        }, Context);
+        }, DMUI_HOTKEY_CONTEXT_GAMEPLAY_UNOBSTRUCTED);
 
         if (!Added)
             REX::WARN("Panel: cannot register the hotkey {} ({})", ID, DMUI_ResultToString(Host().LastResult()));
