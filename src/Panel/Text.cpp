@@ -13,6 +13,7 @@
 */
 
 #include "Text.h"
+#include "Fusion.h"
 
 #include <DearModdingUI/Client.h>
 
@@ -48,6 +49,9 @@ namespace Panel
 {
     const std::string& Tr(std::string_view Key, std::string_view English)
     {
+        if (Fusion::Active)
+            return Fusion::Lookup(Key, English);
+
         const std::scoped_lock Guard{ Lock };
 
         auto Found = Cache.find(Key);

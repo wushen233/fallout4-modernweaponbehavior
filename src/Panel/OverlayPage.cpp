@@ -14,6 +14,7 @@
 
 #include "Animation/AnimationReplacer.h"
 #include "Common.h"
+#include "Widgets.h"
 #include "Debug/DebugTrace.h"
 
 #include <DearModdingUI/UI.h>
@@ -54,27 +55,27 @@ namespace
 
     void DrawHeading(dmui::Client& Client, std::string_view Text)
     {
-        dmui::ui::Spacing();
-        (void)dmui::DrawStyledText(Client, Text, { .tone = dmui::TextTone::kAccent });
+        Panel::ui::Spacing();
+        (void)Panel::ui::DrawStyledText(Client, Text, { .tone = dmui::TextTone::kAccent });
     }
 
     void DrawState(dmui::Client& Client, const DebugTrace::Snapshot& State)
     {
-        (void)dmui::DrawStyledText(Client, State.Weapon.empty() ? Panel::Tr("Overlay_NoWeapon", "No weapon") : State.Weapon, { .tone = dmui::TextTone::kAccent });
-        dmui::ui::SameLine();
+        (void)Panel::ui::DrawStyledText(Client, State.Weapon.empty() ? Panel::Tr("Overlay_NoWeapon", "No weapon") : State.Weapon, { .tone = dmui::TextTone::kAccent });
+        Panel::ui::SameLine();
         Panel::DrawMuted(Client, "  " + (State.ThirdPerson ? Panel::Tr("Common_ThirdPerson", "Third person") : Panel::Tr("Common_FirstPerson", "First person")));
 
-        (void)dmui::DrawLabeledValue(Client, Panel::Tr("Common_GunState", "Gun state"), Panel::GunStateLabel(State.State));
+        (void)Panel::ui::DrawLabeledValue(Client, Panel::Tr("Common_GunState", "Gun state"), Panel::GunStateLabel(State.State));
 
         if (State.Gun)
         {
-            (void)dmui::DrawLabeledValue(Client, Panel::Tr("Common_Magazine", "Magazine"), std::format("{} / {}", State.Loaded, State.Capacity));
-            (void)dmui::DrawLabeledValue(Client, Panel::Tr("Common_FireMode", "Fire mode"),
+            (void)Panel::ui::DrawLabeledValue(Client, Panel::Tr("Common_Magazine", "Magazine"), std::format("{} / {}", State.Loaded, State.Capacity));
+            (void)Panel::ui::DrawLabeledValue(Client, Panel::Tr("Common_FireMode", "Fire mode"),
                 State.Automatic ? Panel::Tr("Common_Automatic", "Automatic") : Panel::Tr("Common_SemiAutomatic", "Semi-automatic"));
         }
 
         if (AnimationReplacer::IsPaused())
-            (void)dmui::DrawStyledText(Client, Panel::Tr("Overlay_ReplacerPaused", "Animation replacer paused"), { .tone = dmui::TextTone::kWarning });
+            (void)Panel::ui::DrawStyledText(Client, Panel::Tr("Overlay_ReplacerPaused", "Animation replacer paused"), { .tone = dmui::TextTone::kWarning });
     }
 
     void DrawClips(dmui::Client& Client, const DebugTrace::Snapshot& State, const std::vector<AnimationReplacer::ClipPlay>& Plays)
@@ -89,15 +90,15 @@ namespace
 
         for (const auto& Clip : State.Clips)
         {
-            dmui::ui::TextUnformatted(std::format("{}  {:.2f} / {:.2f} s", Clip.File.empty() ? Clip.Node : Clip.File, Clip.Time, Clip.Duration).c_str());
+            Panel::ui::TextUnformatted(std::format("{}  {:.2f} / {:.2f} s", Clip.File.empty() ? Clip.Node : Clip.File, Clip.Time, Clip.Duration).c_str());
 
             const auto Stem = LowerStem(Clip.File);
             const auto Play = std::ranges::find(Plays, Stem, &AnimationReplacer::ClipPlay::Clip);
 
             if (Play != Plays.end() && !Play->File.empty())
             {
-                dmui::ui::SameLine();
-                (void)dmui::DrawStyledText(Client, std::format("  -> {}", Printable(Play->File)), { .tone = dmui::TextTone::kSuccess });
+                Panel::ui::SameLine();
+                (void)Panel::ui::DrawStyledText(Client, std::format("  -> {}", Printable(Play->File)), { .tone = dmui::TextTone::kSuccess });
             }
         }
     }
@@ -117,7 +118,7 @@ namespace
             const auto Text = Play.File.empty() ? std::format("{:4.1f}s  {}", Play.SecondsAgo, Panel::Fill(Panel::Tr("Overlay_Original", "{}: the original"), { Printable(Play.Clip) })) :
                                                   std::format("{:4.1f}s  {} -> {}", Play.SecondsAgo, Printable(Play.Clip), Printable(Play.File));
 
-            (void)dmui::DrawStyledText(Client, Text, { .tone = Play.File.empty() ? dmui::TextTone::kMuted : dmui::TextTone::kSuccess });
+            (void)Panel::ui::DrawStyledText(Client, Text, { .tone = Play.File.empty() ? dmui::TextTone::kMuted : dmui::TextTone::kSuccess });
         }
 
         if (Drawn == 0)
@@ -142,7 +143,7 @@ namespace
                                                       std::format("{:4.1f}s  {}  ({})", Event.SecondsAgo, Event.Tag, Event.Payload);
             const bool Ours = Event.Tag.starts_with("MWB") || Event.Tag.starts_with("mwb");
 
-            (void)dmui::DrawStyledText(Client, Text, { .tone = Ours ? dmui::TextTone::kAccent : dmui::TextTone::kInherit });
+            (void)Panel::ui::DrawStyledText(Client, Text, { .tone = Ours ? dmui::TextTone::kAccent : dmui::TextTone::kInherit });
         }
     }
 
@@ -167,8 +168,19 @@ namespace
 
 namespace Panel
 {
+    void DrawOverlay(dmui::Client& Client) { Draw(Client); }
+
     void SetOverlayShown(bool Show)
     {
+        if (Fusion::Active)
+        {
+            if (Show != Shown && Fusion::Overlay(Show))
+            {
+                DebugTrace::SetActive(Show);
+                Shown = Show;
+            }
+            return;
+        }
         if (!Owner || Page == DMUI_INVALID_PAGE_HANDLE || Show == Shown)
             return;
 

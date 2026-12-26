@@ -42,6 +42,7 @@
 #include "Melee/HoldBlock.h"
 #include "Movement/CrouchCollision.h"
 #include "Panel/Panel.h"
+#include "Panel/Fusion.h"
 #include "Papyrus/Papyrus.h"
 #include "Reload/BoltChargeResync.h"
 #include "Reload/BulletInChamber.h"
@@ -148,6 +149,7 @@ namespace Core
 
     void GameDataReady()
     {
+        Panel::Fusion::LoadTranslations();
         WeaponConfig::Load();
         AnimationReplacer::Install();
         Reload::Initialize();

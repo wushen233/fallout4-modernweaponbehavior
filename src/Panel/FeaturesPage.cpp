@@ -13,6 +13,7 @@
 */
 
 #include "Common.h"
+#include "Widgets.h"
 #include "Settings/Settings.h"
 
 #include <DearModdingUI/UI.h>
@@ -118,8 +119,8 @@ namespace
 
     void DrawFeature(dmui::Client& Client, const FeatureText& Feature)
     {
-        (void)dmui::DrawStyledText(Client, Panel::Tr(Feature.Name), { .tone = dmui::TextTone::kAccent });
-        dmui::ui::SameLine();
+        (void)Panel::ui::DrawStyledText(Client, Panel::Tr(Feature.Name), { .tone = dmui::TextTone::kAccent });
+        Panel::ui::SameLine();
 
         switch (Feature.From)
         {
@@ -142,14 +143,14 @@ namespace
 
             const bool On = Settings::GetToggle(*Feature.Toggle);
 
-            (void)dmui::DrawStyledText(Client, Separated(On ? Panel::Tr("Features_SettingOn", "setting: on") : Panel::Tr("Features_SettingOff", "setting: off")),
+            (void)Panel::ui::DrawStyledText(Client, Separated(On ? Panel::Tr("Features_SettingOn", "setting: on") : Panel::Tr("Features_SettingOff", "setting: off")),
                 { .tone = On ? dmui::TextTone::kSuccess : dmui::TextTone::kMuted });
             break;
         }
         }
 
         Panel::DrawMuted(Client, Panel::Tr(Feature.Description));
-        dmui::ui::Spacing();
+        Panel::ui::Spacing();
     }
 }
 
@@ -157,16 +158,16 @@ namespace Panel
 {
     void DrawFeatures(dmui::Client& Client)
     {
-        (void)Client.DrawSectionHeader(Tr("Page_Features", "Features").c_str());
+        (void)Panel::ui::DrawSectionHeader(Client, Tr("Page_Features", "Features").c_str());
         DrawMuted(Client,
             Tr("Features_About",
                 "Everything Modern Weapon Behavior does. Weapon features work with the weapons whose mods turn them on in their JSON files; "
                 "settings are on the Settings pages."));
-        dmui::ui::Spacing();
+        Panel::ui::Spacing();
 
         for (const auto& Group : Groups())
         {
-            (void)Client.DrawSectionHeader(Tr(Group.Name).c_str());
+            (void)Panel::ui::DrawSectionHeader(Client, Tr(Group.Name).c_str());
 
             for (const auto& Feature : Group.Features)
                 DrawFeature(Client, Feature);

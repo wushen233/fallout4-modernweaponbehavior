@@ -26,7 +26,19 @@ add_rules("plugin.vsxmake.autoupdate")
 
 add_defines("COMMONLIB_RUNTIMECOUNT=3")
 
+local fusion = os.getenv("FUSIONFRAMEWORK_DIR") or "lib/FusionFramework"
+add_requires("nlohmann_json", "toml11 v4.4.0")
+add_requires("imgui v1.92.7", { configs = { dx11 = true } })
+
 target("MWB")
+    add_includedirs(path.join(fusion, "include"))
+    add_linkdirs(os.getenv("FUSIONFRAMEWORK_LIBDIR") or path.join(fusion, "build/windows/x64/releasedbg"))
+    add_packages("nlohmann_json", "toml11")
+    add_cxxflags("/utf-8", { force = true })
+    add_packages("imgui", { links = {} })
+    add_links("FusionFramework")
+    add_shflags("/DELAYLOAD:FusionFramework.dll", { force = true })
+    add_syslinks("delayimp", "shell32", "user32", "xinput9_1_0")
     add_rules("commonlibf4.plugin", {
         name = "Modern Weapon Behavior",
         author = "LuBuCake @ 2026",
@@ -36,6 +48,6 @@ target("MWB")
     set_symbols("debug")
 
     add_files("src/**.cpp")
-    add_headerfiles("src/**.h")
+    add_headerfiles("src/**.h", "src/**.inl")
     add_includedirs("src")
     set_pcxxheader("src/pch.h")

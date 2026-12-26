@@ -13,6 +13,7 @@
 */
 
 #include "Common.h"
+#include "Widgets.h"
 #include "Settings/Settings.h"
 
 #include <DearModdingUI/TextView.h>
@@ -232,21 +233,22 @@ namespace
     {
         bool Verbose = Settings::VerboseLog();
 
-        if (dmui::ui::Checkbox(std::format("{}###verbose", Panel::Tr("Option_VerboseLog", "Detailed log")).c_str(), &Verbose))
+        if (Panel::ui::Checkbox(std::format("{}###verbose", Panel::Tr("Option_VerboseLog", "Detailed log")).c_str(), &Verbose))
         {
             Settings::SetToggle(Settings::Option::VerboseLog, Verbose);
             Settings::Save();
         }
 
-        dmui::ui::SameLine();
-        (void)dmui::ui::Checkbox(std::format("{}###follow", Panel::Tr("Log_Follow", "Follow the end")).c_str(), &View.Follow);
-        dmui::ui::SameLine();
+        Panel::ui::SameLine();
+        (void)Panel::ui::Checkbox(std::format("{}###follow", Panel::Tr("Log_Follow", "Follow the end")).c_str(), &View.Follow);
+        Panel::ui::SameLine();
 
-        if (dmui::ui::Button(std::format("{}###open-folder", Panel::Tr("Log_OpenFolder", "Open the folder")).c_str()))
+        if (Panel::ui::Button(std::format("{}###open-folder", Panel::Tr("Log_OpenFolder", "Open the folder")).c_str()))
         {
             const auto Folder = Utf8(View.File.parent_path());
 
-            if (!Client.OpenExternal({ .targetKind = DMUI_EXTERNAL_TARGET_DIRECTORY, .target = Folder.c_str() }))
+            if (Panel::Fusion::Active) Panel::Fusion::OpenExternal(View.File.parent_path());
+            else if (!Client.OpenExternal({ .targetKind = DMUI_EXTERNAL_TARGET_DIRECTORY, .target = Folder.c_str() }))
                 REX::WARN("Log page: cannot open {} ({})", Folder, DMUI_ResultToString(Client.LastResult()));
         }
     }
@@ -258,13 +260,71 @@ namespace Panel
     {
         Refresh();
 
-        (void)Client.DrawSectionHeader("MWB.log");
+        (void)Panel::ui::DrawSectionHeader(Client, "MWB.log");
         DrawMuted(Client, View.Missing ? Fill(Tr("Log_Missing", "{} does not exist yet."), { Utf8(View.File) }) : Utf8(View.File));
         DrawControls(Client);
 
         if (View.Text.empty())
             return;
 
+        if (Fusion::Active)
+        {
+            static char Query[SearchBytes + 1]{};
+            static std::size_t Selected{};
+            static std::uint64_t Revision{};
+            ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x * 0.4f);
+            bool Reveal = ImGui::InputTextWithHint("##log-search", Tr("Log_Search", "Search the log").c_str(), Query, sizeof(Query));
+            if (Reveal)
+            {
+                View.Search = Query;
+                Selected = 0;
+            }
+            FindMatches();
+            const auto Count = View.Matches.size();
+            if (Selected >= Count) Selected = 0;
+            if (!View.Search.empty())
+            {
+                ImGui::SameLine();
+                ImGui::BeginDisabled(!Count);
+                if (ui::Button(Tr("Log_Previous", "Previous").c_str()) && Count)
+                {
+                    Selected = Selected ? Selected - 1 : Count - 1;
+                    Reveal = true;
+                }
+                ImGui::SameLine();
+                if (ui::Button(Tr("Log_Next", "Next").c_str()) && Count)
+                {
+                    Selected = (Selected + 1) % Count;
+                    Reveal = true;
+                }
+                ImGui::EndDisabled();
+                ImGui::SameLine();
+                ImGui::Text("%zu / %zu%s", Count ? Selected + 1 : 0, Count, Count >= MaximumMatches ? "+" : "");
+            }
+            if (ImGui::BeginChild("##log-view", {}, 0, ImGuiWindowFlags_HorizontalScrollbar))
+            {
+                const auto Line = Count ? std::upper_bound(View.Lines.begin(), View.Lines.end(), View.Matches[Selected]) - View.Lines.begin() - 1 : -1;
+                const auto Height = ImGui::GetTextLineHeightWithSpacing();
+                if (Reveal && Count) ImGui::SetScrollY(std::max(0.0f, Line * Height - ImGui::GetWindowHeight() * 0.4f));
+                else if (View.Follow && View.Search.empty() && Revision != View.Revision)
+                    ImGui::SetScrollY(static_cast<float>(View.Lines.size()) * Height);
+                Revision = View.Revision;
+                ImGuiListClipper Lines;
+                Lines.Begin(static_cast<int>(View.Lines.size()), Height);
+                while (Lines.Step())
+                    for (int I = Lines.DisplayStart; I < Lines.DisplayEnd; ++I)
+                    {
+                        const auto Begin = View.Lines[I];
+                        const auto End = I + 1 < static_cast<int>(View.Lines.size()) ? View.Lines[I + 1] - 1 : View.Text.size();
+                        if (I == Line) ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_CheckMark));
+                        if (End > Begin) ImGui::TextUnformatted(View.Text.data() + Begin, View.Text.data() + End);
+                        else ImGui::NewLine();
+                        if (I == Line) ImGui::PopStyleColor();
+                    }
+            }
+            ImGui::EndChild();
+            return;
+        }
         (void)Client.DrawSearchInput("log-search", Tr("Log_Search", "Search the log").c_str(), View.Search, SearchBytes);
         FindMatches();
 
@@ -280,17 +340,17 @@ namespace Panel
 
         if (!View.Search.empty())
         {
-            dmui::ui::SameLine();
+            Panel::ui::SameLine();
 
-            if (dmui::ui::Button(std::format("{}###previous", Tr("Log_Previous", "Previous")).c_str()))
+            if (Panel::ui::Button(std::format("{}###previous", Tr("Log_Previous", "Previous")).c_str()))
                 (void)dmui::SelectPreviousTextMatch(Request, View.State);
 
-            dmui::ui::SameLine();
+            Panel::ui::SameLine();
 
-            if (dmui::ui::Button(std::format("{}###next", Tr("Log_Next", "Next")).c_str()))
+            if (Panel::ui::Button(std::format("{}###next", Tr("Log_Next", "Next")).c_str()))
                 (void)dmui::SelectNextTextMatch(Request, View.State);
 
-            dmui::ui::SameLine();
+            Panel::ui::SameLine();
             DrawMuted(Client, View.Matches.size() >= MaximumMatches ? Fill(Tr("Log_ManyMatches", "{}+ matches"), { std::to_string(MaximumMatches) }) :
                                                                      Fill(Tr("Log_Matches", "{} match(es)"), { std::to_string(View.Matches.size()) }));
             Request.viewport = dmui::ui::GetContentRegionAvail();

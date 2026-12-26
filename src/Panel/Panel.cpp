@@ -14,6 +14,11 @@
 
 #include "Panel.h"
 #include "Common.h"
+#include "Widgets.h"
+#include <fusionui/Settings.h>
+#include <fusionui/Keybindings.h>
+#include <fusionui/modern/Widgets.h>
+#include "HUD/AmmoSwitchWheel.h"
 #include "Config/WeaponConfig.h"
 #include "Hooks/InputHandler.h"
 #include "Papyrus/Papyrus.h"
@@ -87,7 +92,7 @@ namespace
     {
         Settings::Save();
 
-        if (Which == Option::FireModeSwitch && Settings::FireModeSwitchPending())
+        if (!Panel::Fusion::Active && Which == Option::FireModeSwitch && Settings::FireModeSwitchPending())
             (void)Host().PostNotification(DMUI_STATUS_SEVERITY_INFO,
                 Tr("Toast_FireModeRestart", "Fire mode switch changes the next time you start the game.").c_str(), 4000);
     }
@@ -379,17 +384,17 @@ namespace
         const auto Version = Plugin ? std::format("{}.{}.{}", Plugin->GetPluginVersion().major(), Plugin->GetPluginVersion().minor(), Plugin->GetPluginVersion().patch()) : "?"s;
         const auto Runtime = std::format("{}", REX::FModule::GetExecutingModule().GetFileVersion());
 
-        (void)Client.DrawSectionHeader(ClientName);
-        (void)dmui::DrawStyledText(Client,
+        Panel::ui::DrawSectionHeader(Client, Panel::Fusion::Active ? Panel::Tr("Title", ClientName).c_str() : ClientName);
+        (void)Panel::ui::DrawStyledText(Client,
             Tr("Home_About",
                 "All-in-one overhaul of Fallout 4's weapon behaviors, in first and third person. Settings apply at once and are saved to "
                 "Data\\F4SE\\Plugins\\MWB_Custom.ini; which weapons use each feature comes from the JSON files in Data\\F4SE\\Plugins\\MWB."),
             { .tone = dmui::TextTone::kMuted, .wrapped = true });
-        dmui::ui::Spacing();
-        (void)dmui::DrawLabeledValue(Client, Tr("Home_Version", "Version"), Version, { .valueStyle = { .tone = dmui::TextTone::kAccent } });
-        (void)dmui::DrawLabeledValue(Client, Tr("Home_GameRuntime", "Game runtime"), Runtime);
-        (void)dmui::DrawLabeledValue(Client, Tr("Option_VerboseLog", "Detailed log"), Settings::VerboseLog() ? Tr("Common_On", "On") : Tr("Common_Off", "Off"));
-        dmui::ui::Spacing();
+        Panel::ui::Spacing();
+        (void)Panel::ui::DrawLabeledValue(Client, Tr("Home_Version", "Version"), Version, { .valueStyle = { .tone = dmui::TextTone::kAccent } });
+        (void)Panel::ui::DrawLabeledValue(Client, Tr("Home_GameRuntime", "Game runtime"), Runtime);
+        (void)Panel::ui::DrawLabeledValue(Client, Tr("Option_VerboseLog", "Detailed log"), Settings::VerboseLog() ? Tr("Common_On", "On") : Tr("Common_Off", "Off"));
+        Panel::ui::Spacing();
 
         const std::array Links{
             dmui::Link{ .label = "Nexus Mods", .external = { .targetKind = DMUI_EXTERNAL_TARGET_URI, .target = NexusPage }, .action = dmui::LinkAction::kOpenExternal },
@@ -397,7 +402,14 @@ namespace
                 .action = dmui::LinkAction::kOpenExternal },
         };
 
-        (void)Client.DrawLinkRow("links", Links);
+        if (Panel::Fusion::Active)
+        {
+            if (Panel::ui::Button("Nexus Mods")) Panel::Fusion::OpenExternal(NexusPage);
+            ImGui::SameLine();
+            if (Panel::ui::Button(Links[1].label)) Panel::Fusion::OpenExternal(SourcePage);
+        }
+        else
+            (void)Client.DrawLinkRow("links", Links);
     }
 
     void AddHotkey(const char* ID, const Panel::Text& Label, bool (*Run)())
@@ -427,10 +439,14 @@ namespace
     }
 }
 
+#include "FusionSettings.inl"
+
 namespace Panel
 {
     void Install()
     {
+        if (Fusion::Install()) return;
+
         auto& Client = Host();
 
         if (!Client.Connect())

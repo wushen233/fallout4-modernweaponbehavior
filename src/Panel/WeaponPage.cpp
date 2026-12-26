@@ -13,6 +13,7 @@
 */
 
 #include "Common.h"
+#include "Widgets.h"
 #include "Core/GunState.h"
 
 #include <DearModdingUI/UI.h>
@@ -48,19 +49,19 @@ namespace
 
     void DrawLive(dmui::Client& Client, RE::PlayerCharacter& Player, const Core::EquippedWeapon& Weapon)
     {
-        (void)Client.DrawSectionHeader(Panel::Tr("Weapon_RightNow", "Right now").c_str());
+        (void)Panel::ui::DrawSectionHeader(Client, Panel::Tr("Weapon_RightNow", "Right now").c_str());
 
         const auto& Data = Weapon.Instance ? *Weapon.Instance : Weapon.Base->weaponData;
 
-        (void)dmui::DrawLabeledValue(Client, Panel::Tr("Weapon_Type", "Type"), TypeLabel(*Weapon.Base));
-        (void)dmui::DrawLabeledValue(Client, Panel::Tr("Weapon_Camera", "Camera"),
+        (void)Panel::ui::DrawLabeledValue(Client, Panel::Tr("Weapon_Type", "Type"), TypeLabel(*Weapon.Base));
+        (void)Panel::ui::DrawLabeledValue(Client, Panel::Tr("Weapon_Camera", "Camera"),
             Player.Is3rdPersonVisible() ? Panel::Tr("Common_ThirdPerson", "Third person") : Panel::Tr("Common_FirstPerson", "First person"));
-        (void)dmui::DrawLabeledValue(Client, Panel::Tr("Common_GunState", "Gun state"), Panel::GunStateLabel(Core::GetGunState(&Player)));
+        (void)Panel::ui::DrawLabeledValue(Client, Panel::Tr("Common_GunState", "Gun state"), Panel::GunStateLabel(Core::GetGunState(&Player)));
 
         if (Weapon.Base->weaponData.type.get() != RE::WEAPON_TYPE::kGun)
             return;
 
-        (void)dmui::DrawLabeledValue(Client, Panel::Tr("Common_FireMode", "Fire mode"),
+        (void)Panel::ui::DrawLabeledValue(Client, Panel::Tr("Common_FireMode", "Fire mode"),
             Data.flags.any(RE::WEAPON_FLAGS::kAutomatic) ? Panel::Tr("Common_Automatic", "Automatic") : Panel::Tr("Common_SemiAutomatic", "Semi-automatic"));
 
         const auto Ammo = AmmoOf(Weapon);
@@ -74,14 +75,14 @@ namespace
 
         const auto Reserve = Owned > Loaded ? Owned - Loaded : 0u;
 
-        (void)dmui::DrawLabeledValue(Client, Panel::Tr("Weapon_Ammo", "Ammo"), Panel::FormLabel(*Ammo));
-        (void)dmui::DrawLabeledValue(Client, Panel::Tr("Common_Magazine", "Magazine"),
+        (void)Panel::ui::DrawLabeledValue(Client, Panel::Tr("Weapon_Ammo", "Ammo"), Panel::FormLabel(*Ammo));
+        (void)Panel::ui::DrawLabeledValue(Client, Panel::Tr("Common_Magazine", "Magazine"),
             Panel::Fill(Panel::Tr("Weapon_MagazineValue", "{} / {}  ({} in reserve)"), { std::to_string(Loaded), std::to_string(Data.ammoCapacity), std::to_string(Reserve) }));
     }
 
     void DrawKeywords(dmui::Client& Client, const Core::EquippedWeapon& Weapon)
     {
-        (void)Client.DrawSectionHeader(Panel::Tr("Weapon_Keywords", "Keywords that matter").c_str());
+        (void)Panel::ui::DrawSectionHeader(Client, Panel::Tr("Weapon_Keywords", "Keywords that matter").c_str());
         Panel::DrawMuted(Client, Panel::Tr("Weapon_Keywords_Info", "The weapon's Anims keywords and the keywords any JSON entry or exclusion uses."));
 
         const auto Keywords = WeaponConfig::TargetKeywords(Weapon.Base, Weapon.Instance);
@@ -93,42 +94,42 @@ namespace
         }
 
         for (const auto Keyword : Keywords)
-            (void)Client.DrawBulletText(std::format("{}  ({})", Panel::FormLabel(*Keyword), Panel::FormOrigin(*Keyword)).c_str());
+            (void)Panel::ui::DrawBulletText(Client, std::format("{}  ({})", Panel::FormLabel(*Keyword), Panel::FormOrigin(*Keyword)).c_str());
     }
 
     void DrawFeatureTable(dmui::Client& Client, const Core::EquippedWeapon& Weapon)
     {
-        (void)Client.DrawSectionHeader(Panel::Tr("Page_Features", "Features").c_str());
+        (void)Panel::ui::DrawSectionHeader(Client, Panel::Tr("Page_Features", "Features").c_str());
         Panel::DrawMuted(Client, Panel::Tr("Weapon_Features_Info", "Which JSON file and entry turn each feature on for this weapon. Exclude features on Tools > Exclusions."));
 
-        if (!dmui::ui::BeginTable("weapon-in-hand-features", 3, dmui::ui::TableFlags::kRowBg | dmui::ui::TableFlags::kBordersInnerH))
+        if (!Panel::ui::BeginTable("weapon-in-hand-features", 3, Panel::ui::TableFlags::kRowBg | Panel::ui::TableFlags::kBordersInnerH))
             return;
 
-        dmui::ui::TableSetupColumn(Panel::Tr("Column_Feature", "Feature").c_str(), dmui::ui::TableColumnFlags::kWidthStretch, 1.0f);
-        dmui::ui::TableSetupColumn(Panel::Tr("Column_State", "State").c_str(), dmui::ui::TableColumnFlags::kWidthStretch, 0.7f);
-        dmui::ui::TableSetupColumn(Panel::Tr("Column_From", "From").c_str(), dmui::ui::TableColumnFlags::kWidthStretch, 2.0f);
-        dmui::ui::TableHeadersRow();
+        Panel::ui::TableSetupColumn(Panel::Tr("Column_Feature", "Feature").c_str(), Panel::ui::TableColumnFlags::kWidthStretch, 1.0f);
+        Panel::ui::TableSetupColumn(Panel::Tr("Column_State", "State").c_str(), Panel::ui::TableColumnFlags::kWidthStretch, 0.7f);
+        Panel::ui::TableSetupColumn(Panel::Tr("Column_From", "From").c_str(), Panel::ui::TableColumnFlags::kWidthStretch, 2.0f);
+        Panel::ui::TableHeadersRow();
 
         for (const auto& Report : WeaponConfig::Report(Weapon.Base, Weapon.Instance))
         {
-            dmui::ui::TableNextRow();
+            Panel::ui::TableNextRow();
 
-            (void)dmui::ui::TableSetColumnIndex(0);
-            dmui::ui::TextUnformatted(Panel::FeatureLabel(Report.Which).c_str());
+            (void)Panel::ui::TableSetColumnIndex(0);
+            Panel::ui::TextUnformatted(Panel::FeatureLabel(Report.Which).c_str());
 
-            (void)dmui::ui::TableSetColumnIndex(1);
-            (void)dmui::DrawStyledText(Client, Panel::StateLabel(Report.State), { .tone = Panel::StateTone(Report.State) });
+            (void)Panel::ui::TableSetColumnIndex(1);
+            (void)Panel::ui::DrawStyledText(Client, Panel::StateLabel(Report.State), { .tone = Panel::StateTone(Report.State) });
 
-            (void)dmui::ui::TableSetColumnIndex(2);
-            (void)dmui::DrawStyledText(Client, Panel::SourceLabel(Report), { .tone = dmui::TextTone::kMuted });
+            (void)Panel::ui::TableSetColumnIndex(2);
+            (void)Panel::ui::DrawStyledText(Client, Panel::SourceLabel(Report), { .tone = dmui::TextTone::kMuted });
         }
 
-        dmui::ui::EndTable();
+        Panel::ui::EndTable();
     }
 
     void DrawReplacements(dmui::Client& Client, const Core::EquippedWeapon& Weapon)
     {
-        (void)Client.DrawSectionHeader(Panel::Tr("Common_AnimationReplacer", "Animation replacer").c_str());
+        (void)Panel::ui::DrawSectionHeader(Client, Panel::Tr("Common_AnimationReplacer", "Animation replacer").c_str());
 
         const auto Rules = WeaponConfig::AnimationRulesFor(Weapon.Base, Weapon.Instance);
 
@@ -142,17 +143,17 @@ namespace Panel
 {
     void DrawWeapon(dmui::Client& Client)
     {
-        (void)Client.DrawSectionHeader(Tr("Common_WeaponInHand", "Weapon in hand").c_str());
+        (void)Panel::ui::DrawSectionHeader(Client, Tr("Common_WeaponInHand", "Weapon in hand").c_str());
 
         bool Overlay = OverlayShown();
 
-        if (dmui::ui::Checkbox(std::format("{}###overlay", Tr("Weapon_ShowOverlay", "Show the debug overlay")).c_str(), &Overlay))
+        if (Panel::ui::Checkbox(std::format("{}###overlay", Tr("Weapon_ShowOverlay", "Show the debug overlay")).c_str(), &Overlay))
             SetOverlayShown(Overlay);
 
         DrawMuted(Client, Tr("Weapon_ShowOverlay_Info",
                               "Clips playing, animation replacements and animation events, on screen while you play. "
                               "It also has a hotkey, Debug overlay, in Dear Modding UI's hotkey manager."));
-        dmui::ui::Spacing();
+        Panel::ui::Spacing();
 
         const auto Player = RE::PlayerCharacter::GetSingleton();
         const auto Weapon = WeaponInHand();
@@ -163,15 +164,15 @@ namespace Panel
             return;
         }
 
-        (void)dmui::DrawLabeledValue(Client, FormLabel(*Weapon->Base), FormOrigin(*Weapon->Base), { .valueStyle = { .tone = dmui::TextTone::kMuted } });
-        dmui::ui::Spacing();
+        (void)Panel::ui::DrawLabeledValue(Client, FormLabel(*Weapon->Base), FormOrigin(*Weapon->Base), { .valueStyle = { .tone = dmui::TextTone::kMuted } });
+        Panel::ui::Spacing();
 
         DrawLive(Client, *Player, *Weapon);
-        dmui::ui::Spacing();
+        Panel::ui::Spacing();
         DrawFeatureTable(Client, *Weapon);
-        dmui::ui::Spacing();
+        Panel::ui::Spacing();
         DrawKeywords(Client, *Weapon);
-        dmui::ui::Spacing();
+        Panel::ui::Spacing();
         DrawReplacements(Client, *Weapon);
     }
 }

@@ -352,3 +352,128 @@ $MWB_Hotkey_SwitchSightOMod	切换瞄准镜
 $MWB_Hotkey_SwitchAmmunitionOMod	切换弹种
 $MWB_Hotkey_SwitchUnderbarrelOMod	切换下挂配件
 $MWB_Group_AmmoSwitch	弹药切换轮盘
+$MWB_Change_3.3_1	滑铲结束后，武器专属动画 WPNSlide 会继续播放至结束。起身、射击、瞄准或装填仍可打断动画。
+$MWB_Change_3.3_2	滑铲撞墙时不再中断，默认时长从 0.6 秒调整为 0.75 秒。
+$MWB_Change_3.3_3	冲刺拔枪时若停止冲刺，将打断 WPNEquipSprinting 并播放停止冲刺动画。武器没有该动画时转入待机或行走。
+$MWB_Change_3.2_1	修复部分骨骼模组导致潜行时镜头缓慢上升的问题。
+$MWB_Change_3.2_2	启用满蓄力自动射击后，高斯步枪等武器开火后即使继续按住扳机，也会关闭本次蓄力的灯光和特效。
+$MWB_Change_3.2_3	武器 HUD 新增“始终显示”，默认关闭。启用后，持枪时界面会持续显示。
+$MWB_Change_3.2_4	MWB.ini 恢复原键名 [WeaponHUD] bEnabled 和 [AimWobble] b3DScopes，保留菜单中的选择。
+$MWB_Change_3.1_1	新增动画标记 MWB_Reload.RemoveShell，作用与 InsertShell 相反，从弹匣取出一发弹药。空弹匣不受影响。
+$MWB_Change_3.1_2	第一人称下，射击、瞄准、枪托攻击、投掷手榴弹、有效装填或武器动作均可打断拔枪，也可在拔出武器（含近战武器）时跳跃和冲刺。
+$MWB_Change_3.1_3	“移动”中的“潜行”新增潜行碰撞开关，默认关闭。部分玩家使用此功能时镜头会缓慢上升。
+$MWB_Change_3.1_4	修复马萨诸塞州议会大厦楼梯等处的隐形触发区域被视为低矮障碍，导致角色无法起身的问题。
+$MWB_Change_3.0_1	近战武器支持 WPNInspect 检视动画，可使用与枪械相同的检视键、快捷键和 MWB.Inspect()。
+$MWB_Change_3.0_2	屏息时取消快速倒放晃动动画，消除镜头抖动。新增“屏息时瞄准回中”，默认关闭，启用后会在半秒内平稳消除晃动，建议搭配无镜晃动使用。此设置取代原有的屏息回中时间。
+$MWB_Change_3.0_3	使用 See Through Scopes 等 3D 瞄准镜时，射击后武器重新保持稳定，不再自动转入瞄准待机动画。此前仅栓动武器如此。
+$MWB_Change_3.0_4	缩放瞄准时，即使武器与场景使用不同视野，武器、瞄准镜和场景也按相同比例放大，修复大视野下过度放大的问题。新增“武器缩放与场景一致”，默认开启。
+$MWB_Change_3.0_5	Dear Modding UI 支持翻译，词表位于 Interface\Translations\lubucake.modern-weapon-behavior_<语言>.txt，原版提供英语和巴西葡萄牙语。
+$MWB_Change_3.0_6	潜行时降低角色碰撞高度，可从低矮障碍下穿过。头顶空间不足时，潜行键、冲刺和跳跃都不会让角色起身。
+$MWB_Change_3.0_7	武器 HUD 和 3D 瞄准镜晃动改为默认关闭，可在设置中启用。
+$MWB_Change_3.0_8	动画替换规则不再强制指定武器。未指定武器、关键词和表单列表的规则也适用于所有武器和徒手动画。
+$MWB_Change_2.9_1	设置菜单从 MCM 迁移到 Dear Modding UI，自动继承旧设置。包括配件切换在内的快捷键需重新绑定。
+$MWB_Change_2.9_2	新增功能列表、排除列表编辑器、更新日志，以及供作者使用的武器信息、实时日志和调试叠加层。
+$MWB_Change_2.9_3	新增动画替换功能。武器模组可按剩余弹药、瞄准、冲刺或特殊能力等条件随机或依次替换动画。
+$MWB_Change_2.9_4	第三人称下，栓动武器与第一人称一致，等待射击动画播放后再拉栓。
+$MWB_Change_2.9_5	动画触发的 MWB_WeaponFireAmmo 射击不再产生后坐力，新增 MWB_WeaponLeftFireAmmo 支持左手开火。
+$MWB_Change_2.9_6	修复聚变式蓄力自行重新开始或过早结束的问题。
+$MWB_Change_2.9_7	下坡滑铲会持续加速，坡度越大速度越快。上坡或撞墙会停止滑铲，滑行时可左右转向。新增下坡速度、上坡宽限时间和转向阻力设置。
+$MWB_Change_2.9_8	新增“仅战术冲刺消耗行动点数”。普通冲刺在动力装甲内外均不消耗行动点数，经过常规延迟后按设定比例恢复，默认 0.33。
+$MWB_Change_2.9_9	使用 3D 瞄准镜或无镜瞄准时，屏息会使准星平滑回中。新增屏息回中时间设置。
+$MWB_Change_2.9_10	作者指南从 F4SE\Plugins\MWB\README.md 移至 ESP 同目录下的 Modern Weapon Behavior - Authors Guide.md。
+$MWB_Change_2.8_1	新增第一人称放低或举起武器的快捷键。
+$MWB_Change_2.8_2	放低武器时，奔跑动画速度随移动速度变化。
+$MWB_Change_2.8_3	战术冲刺时再次按冲刺键会切换到普通冲刺。
+$MWB_Change_2.8_4	瞄准装填结束后直接转入瞄准待机，避免动画混合吞掉第一枪。请让装填动画以瞄准待机姿势结束。
+$MWB_Change_2.7_1	空仓挂机时，隐藏和显示的骨骼随锁定骨骼变化。启用 disableInEmptyReloads 后，空仓装填时骨骼恢复正常，新弹匣不会从手中消失。
+$MWB_Change_2.6_1	修复禁用第三人称冲刺视野后，冲刺中切换到第三人称或收起武器仍改变视野的问题。
+$MWB_Change_2.6_2	新增“满蓄力自动射击”，默认关闭。蓄满后自动射击，提前松开取消，持续按住则再次蓄力。
+$MWB_Change_2.6_3	新增“按住扳机连续半自动射击”，默认关闭。
+$MWB_Change_2.6_4	新增 MWB_dyn_StartLoop 和 MWB_dyn_EndLoop 动画标记，可循环播放任意动画片段，直至 Papyrus 调用结束或解除循环。
+$MWB_Change_2.6_5	修复安装 Tactical Reload 后，动力装甲第一人称瞄准及其他 MWB 功能异常的问题。
+$MWB_Change_2.6_6	修复聚变式蓄力武器自动射击后立即松开扳机会提前开火的问题。
+$MWB_Change_2.6_7	修复启用半自动连续射击后，正常单击会多射一发的问题。
+$MWB_Change_2.5_1	修复旧版游戏安装 See Through Scopes 后读档崩溃的问题。
+$MWB_Change_2.5_2	切换武器时播放完整装备动画的功能现已支持近战武器。
+$MWB_Change_2.5_3	新增实验性选项“所有枪械均可切换射击模式”，默认关闭。无专属切换功能的枪械可用快捷键即时切换，每 0.5 秒最多一次。
+$MWB_Change_2.4_1	循环装填改用 MWB_Reload 标记，InsertShell 装入一发，CallLoop 开始下一轮。同步更新杠杆式步枪修复动画。
+$MWB_Change_2.4_2	未启用 loopedReload 时也可使用 InsertShell。弹匣已满时跳到本轮最后一个 InsertShell。NPC 也支持循环装填。
+$MWB_Change_2.4_3	第三人称支持战术冲刺，速度与第一人称一致。
+$MWB_Change_2.4_4	冲刺跳跃时播放过渡动画并保留战术冲刺状态。
+$MWB_Change_2.4_5	修复使用 See Through Scopes 瞄准拉栓时开头闪烁的问题。
+$MWB_Change_2.4_6	MWB 为游戏加载的所有行为文件添加事件和变量，改善兼容性。随附行为文件从 38 个减少为 7 个，移除动力装甲第一人称根行为文件。
+$MWB_Change_2.4_7	Creation Kit 不再列出手臂动画事件，作者请在 FO4Edit 中设置对应 IDLE 的事件。
+$MWB_Change_2.4_8	修复战术冲刺中射击会退回普通冲刺的问题。
+$MWB_Change_2.4_9	修复 Vanilla Reanimation Project 的战术装填。
+$MWB_Change_2.4_10	冲刺起止动画改为在 0.25 秒内平滑过渡。
+$MWB_Change_2.3_1	修复瞄准拉栓期间或刚结束时开火会播放腰射动画且过渡异常的问题。
+$MWB_Change_2.3_2	修复轻按瞄准键导致循环装填收尾动画跳过的问题。
+$MWB_Change_2.3_3	射击中断循环装填时保留收尾动画。
+$MWB_Change_2.2_1	未锁定的手臂动画可在同一手臂上重新播放，修复快速拾取物品时武器偏向一侧的问题。
+$MWB_Change_2.2_2	启用手动装填后，空弹匣扣动扳机会空击。
+$MWB_Change_2.2_3	默认排除原版双管霰弹枪，修复其可装入三发的问题。
+$MWB_Change_2.1_1	空仓挂机新增 disableInFireLast。默认弹匣清空后立即锁定，开启后等待最后一发的射击动画结束。
+$MWB_Change_2.1_2	修复瞄准拉栓期间开始冲刺造成瞄准卡住和冲刺减速的问题。
+$MWB_Change_2.1_3	修复使用自定义 GunBehavior 的武器在瞄准射击后无法继续瞄准开火的问题。
+$MWB_Change_2.0_1	瞄准时开始装填不再短暂退出瞄准，消除 See Through Scopes 的闪烁。
+$MWB_Change_2.0_2	冲刺起止动画增加脚步声。
+$MWB_Change_2.0_3	战术冲刺期间跳跃会恢复普通冲刺。
+$MWB_Change_2.0_4	空仓挂机等待最后一发的射击动画播放完毕。
+$MWB_Change_2.0_5	第三人称最后一发支持 WPNFireLastReadySlave 动画，在 fireLast 中新增 thirdPerson 键。
+$MWB_Change_2.0_6	进一步修复 1.7 版修复后仍可能出现的读档瞄准卡住问题。
+$MWB_Change_2.0_7	重做手臂动画。双臂各自播放动画，只有忙碌的手臂会拒绝新动作。锁定动画始终播放，修复可选治疗针动画使玩家卡在战斗状态的问题。
+$MWB_Change_2.0_8	瞄准拉栓时切换瞄准不会重新播放拉栓动画或音效，射击后的拉栓动作始终播放。
+$MWB_Change_2.0_9	瞄准装填和瞄准拉栓期间保持 See Through Scopes 瞄准镜开启。
+$MWB_Change_2.0_10	修复第三人称自动射击时，解除瞄准、行走、潜行或转身等状态变化导致射速提高的问题。
+$MWB_Change_1.9_1	修复搭配 FP Gunplay Overhaul 滑铲时崩溃的问题。
+$MWB_Change_1.8_1	新增战术冲刺选项，默认关闭。冲刺时再次按冲刺键可提升移动和动画速度，同时消耗更多行动点数。
+$MWB_Change_1.8_2	新增滑铲选项，默认关闭。冲刺时按潜行键向前滑行，按地面材质播放音效，再次按潜行键起身。
+$MWB_Change_1.8_3	可调整战术冲刺和滑铲参数，作者可为每件武器添加专属战术冲刺和滑铲动画。
+$MWB_Change_1.8_4	最后一发可播放 WPNFireLastReady 和 WPNFireLastSighted 动画，新增 fireLast 配置键和对应排除项。
+$MWB_Change_1.8_5	新增游戏内排除面板，可按武器或关键词排除功能，立即生效，无需编辑 JSON。
+$MWB_Change_1.8_6	MCM 重整为装填、武器、移动、界面、排除列表、快捷键和调试页，保留已保存的选择。
+$MWB_Change_1.8_7	检查弹药时，图标会匹配武器类型并显示剩余弹量。
+$MWB_Change_1.8_8	新增“所有枪械均可检查弹药”，默认关闭。没有专属检查动画的武器将显示弹药检查部件 2.5 秒。
+$MWB_Change_1.8_9	膛内留弹新增子选项，可限定为支持第一人称战术装填的武器。
+$MWB_Change_1.8_10	修复加载画面中的武器 HUD 和关闭弹药检查部件时的崩溃。绑定骨骼移出屏幕时，部件会移至 HUD 弹药计数器处。
+$MWB_Change_1.7_1	手臂动画支持近战武器。锁定动画期间禁止攻击和格挡。
+$MWB_Change_1.7_2	修复读档后立即出现瞄准卡住的问题。
+$MWB_Change_1.6_1	新增 manualReload 排除项，让指定武器在启用手动装填时仍可自动装填。
+$MWB_Change_1.6_2	空仓挂机新增锁定和释放音效，可在锁定时隐藏或显示骨骼，例如弹匣中的子弹。
+$MWB_Change_1.6_3	修复武器 HUD 备用弹药计数错误，并显示在工作台为武器设置的名称。
+$MWB_Change_1.6_4	新增“切换武器时播放完整装备动画”，默认关闭。通过收藏或快捷键切换武器时播放完整动画。
+$MWB_Change_1.6_5	切换武器时重置瞄准装填的瞄准锁定状态。
+$MWB_Change_1.6_6	默认排除列表改为独立的推荐安装选项。
+$MWB_Change_1.5_1	可自动加载 AnimTextData 中缺失的动画片段，AnimTextData 改为推荐安装。
+$MWB_Change_1.5_2	新增 aimDownSight 键，进入和退出瞄准的动画时长与武器瞄准时间同步。
+$MWB_Change_1.5_3	新增瞄准射击抖动选项，默认开启。
+$MWB_Change_1.5_4	修复搭配 Addictol 的 Sprint Speed Mult 时冲刺过快的问题。
+$MWB_Change_1.5_5	使用 3D 瞄准镜或无镜瞄准时，射击不再解除屏息。
+$MWB_Change_1.5_6	修复瞄准射击识别失败对瞄准晃动、屏息、切换射击模式和冲刺射击的影响。
+$MWB_Change_1.5_7	按住格挡时的减速幅度从 30% 提高到 50%。
+$MWB_Change_1.4_1	第三人称战术装填支持武器部件动画。
+$MWB_Change_1.3_1	武器 JSON 配置和排除列表支持表单列表。
+$MWB_Change_1.3_2	武器 HUD 隐藏弹药名中的分类标签，支持显示超过 999 的弹药数量。
+$MWB_Change_1.3_3	第三人称双腿残废时，装填也会按条件选择战术装填。
+$MWB_Change_1.3_4	修复玩家和 NPC 的头部追踪。
+$MWB_Change_1.2_1	修复旧版游戏瞄准时及安装 See Through Scopes 后读档时的崩溃，并修复 HUD 错误显示 8 枚手榴弹的问题。
+$MWB_Change_1.2_2	新增按住格挡、冲刺射击和手动装填选项，默认关闭。
+$MWB_Change_1.2_3	整合另一款 Nexus 模组的第三人称武器行为修复。
+$MWB_Change_1.1_1	MWB 内置战术装填、冲刺装填和冲刺拉栓，可独立运行，并转换 Tactical Reload 的动画事件。
+$MWB_Change_1.1_2	支持单独配置武器 JSON 文件和排除列表。
+$MWB_Change_1.1_3	新增动画标记，可发射弹药、使用物品、施放法术和发送事件。
+$MWB_Change_1.1_4	支持带镜头和不带镜头的手臂动画，并提供在左臂使用治疗针的可选插件。
+$MWB_Change_1.1_5	新增检视和检查弹药快捷键、空仓检视和空仓检查动画。检查文字跟随骨骼并支持 11 种语言。第三人称禁用第一人称专属动作。
+$MWB_Change_1.1_6	新增空仓挂机、射击模式切换和各模式专属姿势。切换射击模式需要 Modern Weapon Behavior.esp。
+$MWB_Change_1.1_7	新增膛内留弹和丢弃剩余弹药选项，默认关闭。
+$MWB_Change_1.1_8	新增武器 HUD。
+$MWB_Change_1.1_9	支持冲刺中装备武器、装填后返回待机、可选的第三人称冲刺视野及冲刺动画速度调整。
+$MWB_Change_1.1_10	See Through Scopes 瞄准镜支持瞄准晃动和屏息，新增三项瞄准晃动设置，修复瞄准镜缓慢漂移的问题。
+$MWB_Change_1.1_11	修复切换视角时拉栓动作中断的问题。
+$MWB_Change_1.0_1	第一人称和第三人称均支持循环装填。
+$MWB_Change_1.0_2	第一人称支持冲刺起止动画及冲刺中装备武器。
+$MWB_Change_1.0_3	第一人称支持瞄准装填。
+$MWB_Change_1.0_4	通过 JSON 设置战术装填，无需关键词。
+$MWB_Change_1.0_5	通过 Papyrus 调用检视、检查弹药和特殊攻击。
+$MWB_Change_1.0_6	整合原版、Tactical Reload、Sprint Reload 和 See Through Scopes 的行为文件。
+$MWB_Change_1.0_7	安装程序新增《远港惊魂》杠杆式步枪修复选项。

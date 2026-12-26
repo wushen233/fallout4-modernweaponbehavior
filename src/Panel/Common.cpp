@@ -13,6 +13,7 @@
 */
 
 #include "Common.h"
+#include "Widgets.h"
 
 #include <DearModdingUI/UI.h>
 
@@ -190,6 +191,6 @@ namespace Panel
 
     void DrawMuted(dmui::Client& Client, std::string_view Text)
     {
-        (void)dmui::DrawStyledText(Client, Text, { .tone = dmui::TextTone::kMuted, .wrapped = true });
+        (void)Panel::ui::DrawStyledText(Client, Text, { .tone = dmui::TextTone::kMuted, .wrapped = true });
     }
 }

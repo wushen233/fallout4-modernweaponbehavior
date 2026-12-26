@@ -13,6 +13,7 @@
 */
 
 #include "InputHandler.h"
+#include "Panel/Fusion.h"
 #include "Config/WeaponConfig.h"
 #include "Core/OModSwitch.h"
 #include "HUD/AmmoSwitchWheel.h"
@@ -114,7 +115,7 @@ namespace
         }
         else
             OModSwitch::CycleEquippedOMod(WeaponConfig::OModCategory::Ammunition);
-        REX::INFO("Ammo switch wheel: hotkey release handled through Dear Modding UI");
+        REX::INFO("Ammo switch wheel: hotkey release handled through {}", Panel::Fusion::Active ? "Fusion" : "Dear Modding UI");
     }
 
     class StopRequestHandler :
@@ -136,6 +137,7 @@ namespace
 
         void PerFrameUpdate() override
         {
+            Panel::Fusion::Update();
             AmmoSwitchWheel::TickFusion();
             std::optional<PendingAmmoHotkey> pending;
             bool shouldAttemptWheel = false;
@@ -189,6 +191,7 @@ namespace
             if (!Event)
                 return;
 
+            Panel::Fusion::OnButton(*Event);
             EquipCut::OnButton(*Event);
 
             const auto& UserEvent = Event->QUserEvent();

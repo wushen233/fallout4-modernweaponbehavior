@@ -44,6 +44,8 @@ namespace Panel
 
     [[nodiscard]] bool OverlayShown();
 
+    void DrawOverlay(dmui::Client& Client);
+
     void RegisterOverlay(dmui::Client& Client);
 
     void DrawFeatures(dmui::Client& Client);
