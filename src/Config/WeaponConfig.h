@@ -84,6 +84,10 @@ namespace WeaponConfig
         ManualReload,
         Slide,
         FireLast,
+        Overpenetration,
+        Ricochet,
+        InstantHit,
+        QuickReload,
 
         Count
     };
@@ -314,6 +318,10 @@ namespace WeaponConfig
         const RE::TESAmmo* WeaponBaseAmmo = nullptr);
     [[nodiscard]] std::vector<RE::BGSKeyword*> OModSwitchAttachPoints();
     [[nodiscard]] std::optional<SlideLockRule> MatchSlideLock(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
+    [[nodiscard]] bool                         MatchOverpenetration(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
+    [[nodiscard]] bool                         MatchRicochet(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
+    [[nodiscard]] bool                         MatchInstantHit(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
+    [[nodiscard]] bool                         MatchQuickReload(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
 
     enum class WeaponAction
     {

@@ -183,8 +183,14 @@ $MWB_Features_ArmAnimations	手臂动画
 $MWB_Features_ArmAnimations_Info	持械时单独播放一侧手臂的动画，例如左手使用治疗针。
 $MWB_Features_AnimationAnnotations	动画注释
 $MWB_Features_AnimationAnnotations_Info	通过动画让武器或左手发射其他弹药、使用物品、施放法术或发送自定义事件。
-$MWB_Features_DynamicLoops	动态循环
-$MWB_Features_DynamicLoops_Info	循环播放动画的一部分，直到模组将其停止。
+$MWB_Features_QuickReload	快速装填
+$MWB_Features_QuickReload_Info	弹匣中的剩余弹药越少，装填速度越快。
+$MWB_Features_Overpenetration	弹丸穿透
+$MWB_Features_Overpenetration_Info	弹丸最多可连续穿透三个目标，遇到墙壁就会停止。
+$MWB_Features_Ricochet	跳弹
+$MWB_Features_Ricochet_Info	弹丸击中墙壁或地面后可反弹一次，反弹后的伤害减半。
+$MWB_Features_InstantHit	即时命中
+$MWB_Features_InstantHit_Info	原本会附着在命中位置的弹射物可像子弹一样瞬间命中，无需飞行时间。
 $MWB_Features_ThirdPersonFixes	第三人称修复
 $MWB_Features_ThirdPersonFixes_Info	修复原版第三人称装填动画、枪机动作时机和全自动射速。
 $MWB_FeatureGroup_Interface	界面
@@ -214,6 +220,10 @@ $MWB_Feature_AimDownSight	进入与退出瞄准
 $MWB_Feature_ManualReload	手动装填
 $MWB_Feature_Slide	滑铲
 $MWB_Feature_FireLast	最后一发
+$MWB_Feature_QuickReload	快速装填
+$MWB_Feature_Overpenetration	弹丸穿透
+$MWB_Feature_Ricochet	跳弹
+$MWB_Feature_InstantHit	即时命中
 $MWB_GunState_Drawn	已拔出
 $MWB_GunState_Relaxed	放松（已放低）
 $MWB_GunState_Blocked	受阻
@@ -352,6 +362,10 @@ $MWB_Hotkey_SwitchSightOMod	切换瞄准镜
 $MWB_Hotkey_SwitchAmmunitionOMod	切换弹种
 $MWB_Hotkey_SwitchUnderbarrelOMod	切换下挂配件
 $MWB_Group_AmmoSwitch	弹药切换轮盘
+$MWB_Change_3.4_1	修复了第三人称下单次射击会触发两次开火事件的问题，部分武器的枪口焰等特效现在只会播放一次。
+$MWB_Change_3.4_2	新增弹丸穿透、跳弹、即时命中和快速装填，由武器模组按需启用。Destiny 2 - Weapon Perks 现已改用这些功能，无需单独的插件。
+$MWB_Change_3.4_3	模组作者可用 MWB.LoadRounds 将备用弹药装入弹匣，用 MWB.NotifyWeaponGraph 向武器自身的行为图发送动画事件。
+$MWB_Change_3.4_4	移除了动态循环功能，包括 MWB_dyn_StartLoop、MWB_dyn_EndLoop 两个动画标记和三个相关脚本接口。此前这些接口无法正常工作，且没有已知模组使用该功能。
 $MWB_Change_3.3_1	滑铲结束后，武器专属动画 WPNSlide 会继续播放至结束。起身、射击、瞄准或装填仍可打断动画。
 $MWB_Change_3.3_2	滑铲撞墙时不再中断，默认时长从 0.6 秒调整为 0.75 秒。
 $MWB_Change_3.3_3	冲刺拔枪时若停止冲刺，将打断 WPNEquipSprinting 并播放停止冲刺动画。武器没有该动画时转入待机或行走。

@@ -183,8 +183,14 @@ $MWB_Features_ArmAnimations	Arm animations
 $MWB_Features_ArmAnimations_Info	Animations for one arm over the weapon, such as using a stimpak with the left hand.
 $MWB_Features_AnimationAnnotations	Animation annotations
 $MWB_Features_AnimationAnnotations_Info	An animation can fire another ammo (from the weapon or the left hand), use an item, cast a spell or send its own events.
-$MWB_Features_DynamicLoops	Dynamic loops
-$MWB_Features_DynamicLoops_Info	Part of an animation loops until a mod ends it.
+$MWB_Features_QuickReload	Quick reload
+$MWB_Features_QuickReload_Info	The emptier the magazine, the faster the reload.
+$MWB_Features_Overpenetration	Overpenetration
+$MWB_Features_Overpenetration_Info	Shots go through up to three targets in a row and stop at the first wall.
+$MWB_Features_Ricochet	Ricochet
+$MWB_Features_Ricochet_Info	Shots bounce once off walls and floors, with half the damage.
+$MWB_Features_InstantHit	Instant hit
+$MWB_Features_InstantHit_Info	Projectiles that stick where they land hit at once, like a bullet, instead of flying there.
 $MWB_Features_ThirdPersonFixes	Third person fixes
 $MWB_Features_ThirdPersonFixes_Info	Fixes to the vanilla third person weapon animations: reloads, bolt action timing and the automatic fire rate.
 $MWB_FeatureGroup_Interface	Interface
@@ -214,6 +220,10 @@ $MWB_Feature_AimDownSight	Aim in and aim out
 $MWB_Feature_ManualReload	Manual reload
 $MWB_Feature_Slide	Slide
 $MWB_Feature_FireLast	Last shot
+$MWB_Feature_QuickReload	Quick reload
+$MWB_Feature_Overpenetration	Overpenetration
+$MWB_Feature_Ricochet	Ricochet
+$MWB_Feature_InstantHit	Instant hit
 $MWB_GunState_Drawn	Drawn
 $MWB_GunState_Relaxed	Relaxed (lowered)
 $MWB_GunState_Blocked	Blocked
@@ -352,6 +362,10 @@ $MWB_Hotkey_SwitchSightOMod	Switch sight
 $MWB_Hotkey_SwitchAmmunitionOMod	Switch ammunition
 $MWB_Hotkey_SwitchUnderbarrelOMod	Switch underbarrel attachment
 $MWB_Group_AmmoSwitch	Ammo switch wheel
+$MWB_Change_3.4_1	Third person: a single shot no longer sends the weapon's fire event twice, which made some weapons play their muzzle flash or other firing effects again a moment after the shot.
+$MWB_Change_3.4_2	New weapon features, for the weapons whose mods turn them on: shots that go through several targets, shots that bounce off walls, projectiles that stick where they land and hit at once, and a reload that gets faster the emptier the magazine is. Destiny 2 - Weapon Perks now uses them instead of a plugin of its own.
+$MWB_Change_3.4_3	For mod authors: the scripts MWB.LoadRounds (puts more rounds in the magazine) and MWB.NotifyWeaponGraph (sends an animation event to the weapon's own behavior).
+$MWB_Change_3.4_4	For mod authors: dynamic loops were removed (the MWB_dyn_StartLoop and MWB_dyn_EndLoop annotations and their three scripts). No known mod used them, and the scripts were not working.
 $MWB_Change_3.3_1	Slide: a weapon's own slide animation (WPNSlide) now plays to its end, however long the slide lasts, instead of being cut when the slide is over. Standing up, firing, aiming or reloading still cuts it.
 $MWB_Change_3.3_2	Slide: running into a wall no longer ends it, and it now lasts 0.75 seconds by default (it was 0.6).
 $MWB_Change_3.3_3	Drawing a weapon while sprinting: if you stop sprinting, the weapon's sprinting draw animation (WPNEquipSprinting) is cut and goes into the sprint stop animation, or into the idle or walk if the weapon has none, instead of playing to its end.

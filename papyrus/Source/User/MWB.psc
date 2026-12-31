@@ -55,20 +55,11 @@ Bool Function SwitchUnderbarrelOMod() global native
 ; Runs the configured OMOD switch group, ammo profile or fire-mode rule assigned to this hotkey ID.
 Bool Function SwitchOModGroup(String keyID) global native
 
-; Dynamic loops: any animation (an IDLE's dynamic animation, an arm animation,
-; any clip) with the annotations MWB_dyn_StartLoop and MWB_dyn_EndLoop plays up
-; to MWB_dyn_EndLoop and jumps back to MWB_dyn_StartLoop, for as long as it
-; plays, until one of the functions below ends the loop. Player and NPCs, first
-; and third person. akActor None = the player. Both return False when akActor
-; has no loop playing.
+; Moves rounds from what the player carries into the magazine of the gun in the
+; player's hands, even past its capacity. Never makes ammo: with nothing left to
+; carry over, it does nothing.
+Function LoadRounds(int aiRounds) global native
 
-; Jumps straight to MWB_dyn_EndLoop: the rest of the animation plays from there
-; and ends by itself.
-Bool Function EndDynamicLoop(Actor akActor = None) global native
-
-; Lets the current pass reach MWB_dyn_EndLoop and go on to the end, without
-; looping again. That animation does not loop again until it ends.
-Bool Function ReleaseDynamicLoop(Actor akActor = None) global native
-
-; True while akActor plays an animation that still loops.
-Bool Function IsDynamicLoopActive(Actor akActor = None) global native
+; Sends an animation event to the graphs that hang on the player's, such as the
+; behavior of the weapon in the player's hands (its sequences, its glow).
+Function NotifyWeaponGraph(string asEvent) global native
