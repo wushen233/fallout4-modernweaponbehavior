@@ -17,6 +17,7 @@
 
 #include <DearModdingUI/Client.h>
 
+#include <chrono>
 #include <deque>
 #include <map>
 
@@ -89,6 +90,32 @@ namespace Panel
         const std::scoped_lock Guard{ Lock };
 
         return Registrations.emplace_back(HostTranslates ? FullKey(Key) : std::string{ English }).c_str();
+    }
+
+    std::uint32_t LanguageRevision()
+    {
+        using Clock = std::chrono::steady_clock;
+        static Clock::time_point NextProbe{};
+        static std::optional<std::string> Last;
+        static std::uint32_t Revision = 0;
+
+        // DMUI exposes translated strings but no language generation counter.
+        const std::scoped_lock Guard{ Lock };
+        const auto Now = Clock::now();
+        if (Now < NextProbe)
+            return Revision;
+
+        NextProbe = Now + std::chrono::milliseconds{ 500 };
+        DMUI_Result Result{};
+        auto Current = dmui::Client::ResolveText(ClientID, "$MWB_Page_Reload", &Result);
+        if (Result != DMUI_RESULT_HOST_NOT_READY && Current != Last)
+        {
+            Last = std::move(Current);
+            for (auto& [Key, Item] : Cache)
+                Item.Final = false;
+            ++Revision;
+        }
+        return Revision;
     }
 
     bool LanguageKnown()

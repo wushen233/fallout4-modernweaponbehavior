@@ -24,7 +24,8 @@
             "plugin": "MunitionsReloaded.esp",
             "formId": "0x000CD80B"
           },
-          "icon": "ap"
+          "icon": "ap",
+          "overpenetration": true
         },
         {
           "ammo": {

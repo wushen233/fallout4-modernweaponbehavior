@@ -49,6 +49,8 @@ namespace WeaponConfig
         const RE::TESAmmo* Ammo{ nullptr };
         const RE::BGSMod::Attachment::Mod* OMod{ nullptr };
         std::string Icon;
+        bool Overpenetration{ false };
+        bool Ricochet{ false };
     };
 
     struct AmmoSwitchProfile
@@ -355,6 +357,7 @@ namespace WeaponConfig
         FormList,
         EveryGun,
         PlayerOption,
+        AmmoProfile,
     };
 
     struct FeatureReport

@@ -192,6 +192,20 @@ namespace
                         { Option::AutoSwitchAmmoWhenEmpty, "auto-switch-ammo-when-empty", Loc("Option_AutoSwitchAmmoWhenEmpty", "Auto-switch ammo when empty"),
                             Loc("Option_AutoSwitchAmmoWhenEmpty_Info", "When the current ammo type has no reserve left, switch to the next available type in the same configured profile."),
                             std::nullopt } } } } },
+            { "ballistics", Loc("Page_Ballistics", "Ballistics and reloading"),
+                Loc("Page_Ballistics_Summary", "Extra effects for attachments, ammunition and arrow projectiles. Weapon and mod exclusions take priority."), "crosshair",
+                { { "ballisticmods", Loc("Group_BallisticMods", "Magazines and receivers"),
+                      { { Option::QuickMagazine, "quick-magazine", Loc("Option_QuickMagazine", "Faster reloads with quick eject magazines"),
+                            Loc("Option_QuickMagazine_Info", "With a quick eject magazine, the fewer rounds left when you start reloading, the less time it takes. An empty magazine takes 20% less time. Player only."), std::nullopt },
+                        { Option::PiercingReceiver, "piercing-receiver", Loc("Option_PiercingReceiver", "Overpenetration with armor-piercing receivers"),
+                            Loc("Option_PiercingReceiver_Info", "A matching receiver lets shots pass through targets even with standard ammunition. Does not stack with ammo overpenetration."), std::nullopt } } },
+                  { "ballisticammo", Loc("Group_BallisticAmmo", "Ammunition and projectiles"),
+                      { { Option::AmmoOverpenetration, "ammo-overpenetration", Loc("Option_AmmoOverpenetration", "Overpenetration with armor-piercing ammo"),
+                            Loc("Option_AmmoOverpenetration_Info", "Configured armor-piercing rounds can hit up to three targets at full damage. The effect follows the loaded ammo and stops at walls."), std::nullopt },
+                        { Option::AmmoRicochet, "ammo-ricochet", Loc("Option_AmmoRicochet", "Ricochet with selected ammo"),
+                            Loc("Option_AmmoRicochet_Info", "Configured rounds such as standard shotgun slugs bounce once off surfaces for half damage. Disabled in V.A.T.S."), std::nullopt },
+                        { Option::ArrowInstantHit, "arrow-instant-hit", Loc("Option_ArrowInstantHit", "Instant hits with spikes and harpoons"),
+                            Loc("Option_ArrowInstantHit_Info", "Railway spikes and harpoons hit immediately and stay embedded. Only arrow-type projectiles qualify. Normal flight in V.A.T.S."), std::nullopt } } } } },
             { "weapons", Loc("Page_Weapons", "Weapons"), Loc("Page_Weapons_Summary", "Slide lock, fire mode switch, aiming and combat."), "gun",
                 { { "weapon", Loc("Group_Weapon", "Weapon"),
                       { { Option::SlideLock, "slide-lock", Loc("Option_SlideLock", "Slide lock"),
@@ -365,10 +379,12 @@ namespace
     {
         (void)Client.AddPage({ .id = Text.ID, .displayName = Name(Text.Label), .categoryId = SettingsCategory, .summary = Name(Text.Summary), .sortKey = SortKey,
                                  .kind = DMUI_PAGE_KIND_SETTINGS, .iconName = Text.Icon },
-            [Text, Made = std::optional<dmui::SettingsPage>{}, Final = false]() mutable
+            [Text, Made = std::optional<dmui::SettingsPage>{}, Final = false, Revision = std::uint32_t{}]() mutable
             {
-                if (!Made || !Final)
+                const auto Current = Panel::LanguageRevision();
+                if (!Made || !Final || Current != Revision)
                 {
+                    Revision = Current;
                     Final = Panel::LanguageKnown();
                     Made = MakeSettingsPage(Text);
                 }

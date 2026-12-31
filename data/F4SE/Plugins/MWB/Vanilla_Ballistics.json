@@ -1,0 +1,9 @@
+{
+  "entries": [
+    { "plugin": "Fallout4.esm", "keyword": "dn_HasMag_Quick", "quickMagazine": true },
+    { "plugin": "Fallout4.esm", "keyword": "dn_HasReceiver_ArmorPiercing1", "piercingReceiver": true },
+    { "plugin": "Fallout4.esm", "keyword": "dn_HasReceiver_ArmorPiercing2", "piercingReceiver": true },
+    { "plugin": "Fallout4.esm", "weapon": "0x000FE268", "optionalInstantHit": true },
+    { "plugin": "DLCCoast.esm", "weapon": "0x00010B81", "optionalInstantHit": true }
+  ]
+}

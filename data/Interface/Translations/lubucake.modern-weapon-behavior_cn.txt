@@ -491,3 +491,18 @@ $MWB_Change_1.0_4	通过 JSON 设置战术装填，无需关键词。
 $MWB_Change_1.0_5	通过 Papyrus 调用检视、检查弹药和特殊攻击。
 $MWB_Change_1.0_6	整合原版、Tactical Reload、Sprint Reload 和 See Through Scopes 的行为文件。
 $MWB_Change_1.0_7	安装程序新增《远港惊魂》杠杆式步枪修复选项。
+$MWB_Page_Ballistics	弹道与装填
+$MWB_Page_Ballistics_Summary	改件、弹药和箭矢类投射物的附加效果。武器和模组排除规则优先。
+$MWB_Group_BallisticMods	弹匣与机匣
+$MWB_Group_BallisticAmmo	弹药与投射物
+$MWB_Option_QuickMagazine	快速弹匣动态装填
+$MWB_Option_QuickMagazine_Info	仅对玩家生效。使用快速弹匣时，换弹前剩余的弹药越少，装填越快。空弹匣的装填时间缩短 20%。
+$MWB_Option_PiercingReceiver	穿甲机匣贯穿目标
+$MWB_Option_PiercingReceiver_Info	装有穿甲机匣时，普通弹也能穿透目标。与穿甲弹的穿透效果不叠加。
+$MWB_Option_AmmoOverpenetration	穿甲弹贯穿目标
+$MWB_Option_AmmoOverpenetration_Info	配置为穿甲弹的弹药最多可连续命中三个目标，每次造成完整伤害，遇墙停止。切换弹种后按当前弹药生效。
+$MWB_Option_AmmoRicochet	特定弹种跳弹
+$MWB_Option_AmmoRicochet_Info	普通霰弹枪独头弹等指定弹种击中物体表面后可反弹一次，造成一半伤害。在 V.A.T.S. 中无效。
+$MWB_Option_ArrowInstantHit	铁钉与鱼叉即时命中
+$MWB_Option_ArrowInstantHit_Info	铁路步枪的铁钉和鱼叉枪的鱼叉立即命中并留在落点。仅限箭矢类投射物，在 V.A.T.S. 中正常飞行。
+$MWB_Source_AmmoProfile	弹药配置 {}

@@ -128,6 +128,8 @@ namespace
         OModReferenceOptions Ammo;
         std::optional<OModReferenceOptions> OMod;
         std::optional<std::string> Icon;
+        bool Overpenetration{ false };
+        bool Ricochet{ false };
     };
 
     struct AmmoSwitchProfileOptions
@@ -276,6 +278,9 @@ namespace
         std::optional<bool>            Ricochet;
         std::optional<bool>            InstantHit;
         std::optional<bool>            QuickReload;
+        bool                           QuickMagazine{ false };
+        bool                           PiercingReceiver{ false };
+        bool                           OptionalInstantHit{ false };
         std::optional<std::vector<std::string>> OModSwitchProfiles;
 
         std::optional<std::vector<AnimationOptions>> AnimationReplacements;
@@ -329,7 +334,8 @@ template <>
 struct glz::meta<AmmoSwitchTypeOptions>
 {
     using T = AmmoSwitchTypeOptions;
-    static constexpr auto value = object("ammo", &T::Ammo, "omod", &T::OMod, "icon", &T::Icon);
+    static constexpr auto value = object("ammo", &T::Ammo, "omod", &T::OMod, "icon", &T::Icon,
+        "overpenetration", &T::Overpenetration, "ricochet", &T::Ricochet);
 };
 
 template <>
@@ -417,7 +423,8 @@ struct glz::meta<WeaponEntry>
         "inspect", &T::Inspect, "ammoCheck", &T::AmmoCheck, "specialAttack", &T::SpecialAttack, "slideLock", &T::SlideLock,
         "fireModeSwitch", &T::FireModeSwitch, "aimDownSight", &T::AimDownSight, "slide", &T::Slide,
         "fireLast", &T::FireLast, "overpenetration", &T::Overpenetration, "ricochet", &T::Ricochet, "instantHit", &T::InstantHit,
-        "quickReload", &T::QuickReload, "omodSwitchProfiles", &T::OModSwitchProfiles,
+        "quickReload", &T::QuickReload, "quickMagazine", &T::QuickMagazine, "piercingReceiver", &T::PiercingReceiver,
+        "optionalInstantHit", &T::OptionalInstantHit, "omodSwitchProfiles", &T::OModSwitchProfiles,
         "animationReplacements", &T::AnimationReplacements);
 };
 
@@ -746,6 +753,9 @@ namespace
     RuleList<SightedRule>   RicochetRules;
     RuleList<SightedRule>   InstantHitRules;
     RuleList<SightedRule>   QuickReloadRules;
+    RuleList<SightedRule>   QuickMagazineRules;
+    RuleList<SightedRule>   PiercingReceiverRules;
+    RuleList<SightedRule>   OptionalInstantHitRules;
 
     std::array<RuleList<SightedRule>, static_cast<std::size_t>(Feature::Count)> ExclusionRules;
 
@@ -2342,6 +2352,13 @@ namespace
 
         if (Entry.QuickReload.value_or(false))
             AddRule(QuickReloadRules, Form, SightedRule{}, std::format("{} quickReload", Where));
+
+        if (Entry.QuickMagazine)
+            AddRule(QuickMagazineRules, Form, SightedRule{}, std::format("{} quickMagazine", Where));
+        if (Entry.PiercingReceiver)
+            AddRule(PiercingReceiverRules, Form, SightedRule{}, std::format("{} piercingReceiver", Where));
+        if (Entry.OptionalInstantHit)
+            AddRule(OptionalInstantHitRules, Form, SightedRule{}, std::format("{} optionalInstantHit", Where));
     }
 
     void AddEntry(const WeaponEntry& Entry, std::string_view Where)
@@ -2351,7 +2368,7 @@ namespace
                                           Entry.SpecialAttack.value_or(false) || Resolve(Entry.SlideLock) || Resolve(Entry.FireModeSwitch) ||
                                           Entry.AimDownSight.value_or(false) || Entry.Slide.value_or(false) || Resolve(Entry.FireLast) ||
                                           Entry.Overpenetration.value_or(false) || Entry.Ricochet.value_or(false) || Entry.InstantHit.value_or(false) ||
-                                          Entry.QuickReload.value_or(false);
+                                          Entry.QuickReload.value_or(false) || Entry.QuickMagazine || Entry.PiercingReceiver || Entry.OptionalInstantHit;
         const bool ReplacesAnimations = Entry.AnimationReplacements && !Entry.AnimationReplacements->empty();
         const bool Global = !Entry.Keyword && !Entry.Weapon && !Entry.FormList;
 
@@ -2488,6 +2505,9 @@ namespace
             const auto& Type = Options.AmmoTypes[i];
             if (!AddType(Type.Ammo, Type.OMod, Type.Icon.value_or(std::string{}), std::format("{} ammoTypes[{}]", Where, i)))
                 return;
+
+            Profile.Types.back().Overpenetration = Type.Overpenetration;
+            Profile.Types.back().Ricochet = Type.Ricochet;
         }
         if (Profile.Types.size() < 2 || !Profile.AttachPoint)
         {
@@ -3042,6 +3062,9 @@ namespace WeaponConfig
         RicochetRules.clear();
         InstantHitRules.clear();
         QuickReloadRules.clear();
+        QuickMagazineRules.clear();
+        PiercingReceiverRules.clear();
+        OptionalInstantHitRules.clear();
         AnimationRuleList.clear();
         AnimationTargets.clear();
         SkippedAnimationList.clear();
@@ -3062,6 +3085,16 @@ namespace WeaponConfig
         const auto Files = JsonFiles(ConfigFolder);
 
         ParseConfigFiles(Files);
+
+        std::size_t PenetratingAmmo = 0;
+        std::size_t RicochetAmmo = 0;
+        for (const auto& [Ammo, Profile] : AmmoSwitchProfiles)
+        {
+            PenetratingAmmo += std::ranges::count(Profile.Types, true, &AmmoSwitchType::Overpenetration);
+            RicochetAmmo += std::ranges::count(Profile.Types, true, &AmmoSwitchType::Ricochet);
+        }
+        REX::INFO("Ballistics rules: {} quick magazines, {} piercing receivers, {} instant hit weapons, {} penetrating ammo, {} ricochet ammo",
+            QuickMagazineRules.size(), PiercingReceiverRules.size(), OptionalInstantHitRules.size(), PenetratingAmmo, RicochetAmmo);
 
         const auto ExclusionFiles = JsonFiles(ExclusionFolder);
 
@@ -3372,24 +3405,87 @@ namespace WeaponConfig
         return Result;
     }
 
+    namespace
+    {
+        // The report runs under PlayerLock. Only the runtime path may call IsExcluded.
+        bool MatchBallisticsOption(Feature Which, RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance,
+            std::optional<RuleSource>* ReportSource)
+        {
+            if (!Base)
+                return false;
+
+            using Settings::Option;
+            const auto MatchOption = [&](const RuleList<SightedRule>& Rules, Option Setting)
+            {
+                const bool Enabled = Settings::GetToggle(Setting);
+                if (!Enabled && !ReportSource)
+                    return false;
+
+                const auto Form = Rules.MatchForm(Base, Instance);
+                if (Form && ReportSource)
+                    *ReportSource = Rules.SourceOf(Form);
+                return Form && Enabled;
+            };
+
+            switch (Which)
+            {
+                case Feature::QuickReload:
+                    return MatchOption(QuickMagazineRules, Option::QuickMagazine);
+                case Feature::InstantHit:
+                    return MatchOption(OptionalInstantHitRules, Option::ArrowInstantHit);
+                case Feature::Overpenetration:
+                    if (MatchOption(PiercingReceiverRules, Option::PiercingReceiver))
+                        return true;
+                    break;
+                case Feature::Ricochet:
+                    break;
+                default:
+                    return false;
+            }
+
+            const bool Penetration = Which == Feature::Overpenetration;
+            const bool Enabled = Settings::GetToggle(Penetration ? Option::AmmoOverpenetration : Option::AmmoRicochet);
+            if (!Enabled && !ReportSource)
+                return false;
+
+            const auto Ammo = Instance && Instance->ammo ? Instance->ammo : Base->weaponData.ammo;
+            const auto Match = MatchAmmoSwitch(Ammo, Base->weaponData.ammo);
+            if (!Match)
+                return false;
+
+            const auto& Type = Match->Profile->Types[Match->CurrentType];
+            if (!(Penetration ? Type.Overpenetration : Type.Ricochet))
+                return false;
+
+            if (ReportSource)
+                *ReportSource = RuleSource{ .Kind = SourceKind::AmmoProfile, .Name = Match->Profile->Id };
+            return Enabled;
+        }
+
+        bool MatchBallistics(const RuleList<SightedRule>& Rules, Feature Which, RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
+        {
+            return !IsExcluded(Which, Base, Instance) && (Rules.MatchForm(Base, Instance) || MatchBallisticsOption(Which, Base, Instance, nullptr));
+        }
+    }
+
     bool MatchOverpenetration(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
     {
-        return MatchUnlessExcluded(OverpenetrationRules, Feature::Overpenetration, Base, Instance).has_value();
+        return MatchBallistics(OverpenetrationRules, Feature::Overpenetration, Base, Instance);
     }
 
     bool MatchRicochet(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
     {
-        return MatchUnlessExcluded(RicochetRules, Feature::Ricochet, Base, Instance).has_value();
+        return MatchBallistics(RicochetRules, Feature::Ricochet, Base, Instance);
     }
 
     bool MatchInstantHit(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
     {
-        return MatchUnlessExcluded(InstantHitRules, Feature::InstantHit, Base, Instance).has_value();
+        return MatchBallistics(InstantHitRules, Feature::InstantHit, Base, Instance);
     }
 
     bool MatchQuickReload(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
     {
-        return MatchUnlessExcluded(QuickReloadRules, Feature::QuickReload, Base, Instance).has_value();
+        return MatchBallistics(QuickReloadRules, Feature::QuickReload, Base, Instance);
     }
 
     bool Excluded(Feature TargetFeature, RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
@@ -3449,6 +3545,12 @@ namespace WeaponConfig
             {
                 switch (Which)
                 {
+                    case Feature::Overpenetration:
+                    case Feature::Ricochet:
+                    case Feature::InstantHit:
+                    case Feature::QuickReload:
+                        OptionOn = MatchBallisticsOption(Which, Base, Instance, &Raw);
+                        break;
                     case Feature::AmmoCheck:
                         Raw = RuleSource{ .Kind = SourceKind::EveryGun };
                         OptionOn = Settings::AmmoCheckEveryGun();

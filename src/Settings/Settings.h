@@ -59,6 +59,11 @@ namespace Settings
         AmmoSwitchWheelToggleMode,
         CrouchCollision,
         WeaponHUDAlwaysVisible,
+        QuickMagazine,
+        AmmoOverpenetration,
+        PiercingReceiver,
+        AmmoRicochet,
+        ArrowInstantHit,
 
         Count
     };

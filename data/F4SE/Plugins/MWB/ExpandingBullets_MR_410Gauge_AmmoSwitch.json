@@ -24,7 +24,8 @@
             "plugin": "MunitionsReloaded.esp",
             "formId": "0x00051A75"
           },
-          "icon": "shotgun"
+          "icon": "shotgun",
+          "ricochet": true
         },
         {
           "ammo": {

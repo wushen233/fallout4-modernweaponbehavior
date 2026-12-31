@@ -491,3 +491,18 @@ $MWB_Change_1.0_4	Tactical reload set in JSON, without keywords.
 $MWB_Change_1.0_5	Inspect, ammo check and special attack through Papyrus.
 $MWB_Change_1.0_6	Merged behaviors combining vanilla, Tactical Reload, Sprint Reload and See Through Scopes.
 $MWB_Change_1.0_7	Installer option for the Far Harbor Lever Action fix.
+$MWB_Page_Ballistics	Ballistics and reloading
+$MWB_Page_Ballistics_Summary	Extra effects for attachments, ammunition and arrow projectiles. Weapon and mod exclusions take priority.
+$MWB_Group_BallisticMods	Magazines and receivers
+$MWB_Group_BallisticAmmo	Ammunition and projectiles
+$MWB_Option_QuickMagazine	Faster reloads with quick eject magazines
+$MWB_Option_QuickMagazine_Info	With a quick eject magazine, the fewer rounds left when you start reloading, the less time it takes. An empty magazine takes 20% less time. Player only.
+$MWB_Option_PiercingReceiver	Overpenetration with armor-piercing receivers
+$MWB_Option_PiercingReceiver_Info	A matching receiver lets shots pass through targets even with standard ammunition. Does not stack with ammo overpenetration.
+$MWB_Option_AmmoOverpenetration	Overpenetration with armor-piercing ammo
+$MWB_Option_AmmoOverpenetration_Info	Configured armor-piercing rounds can hit up to three targets at full damage. The effect follows the loaded ammo and stops at walls.
+$MWB_Option_AmmoRicochet	Ricochet with selected ammo
+$MWB_Option_AmmoRicochet_Info	Configured rounds such as standard shotgun slugs bounce once off surfaces for half damage. Disabled in V.A.T.S.
+$MWB_Option_ArrowInstantHit	Instant hits with spikes and harpoons
+$MWB_Option_ArrowInstantHit_Info	Railway spikes and harpoons hit immediately and stay embedded. Only arrow-type projectiles qualify. Normal flight in V.A.T.S.
+$MWB_Source_AmmoProfile	ammo profile {}

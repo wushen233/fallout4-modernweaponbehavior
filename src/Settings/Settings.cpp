@@ -75,6 +75,11 @@ namespace
         { "AmmoSwitch", "bToggleWheel", true, 0.0f, 0.0f, 1.0f },
         { "CrouchCollision", "bEnabled", true, 0.0f, 0.0f, 1.0f },
         { "WeaponHUD", "bAlwaysVisible", true, 0.0f, 0.0f, 1.0f },
+        { "Ballistics", "bQuickMagazine", true, 1.0f, 0.0f, 1.0f },
+        { "Ballistics", "bAmmoOverpenetration", true, 1.0f, 0.0f, 1.0f },
+        { "Ballistics", "bPiercingReceiver", true, 0.0f, 0.0f, 1.0f },
+        { "Ballistics", "bAmmoRicochet", true, 0.0f, 0.0f, 1.0f },
+        { "Ballistics", "bArrowInstantHit", true, 0.0f, 0.0f, 1.0f },
     } };
 
     struct RetiredKey

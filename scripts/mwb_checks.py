@@ -189,7 +189,11 @@ def check_settings(main, version):
     covers(settings, defaults, "Official INI settings/defaults")
     panel = source("Panel/Panel.cpp")
     options = set(re.findall(r'Option::(\w+), "', panel))
-    require(len(settings) == len(options) >= 41, "Check MWB settings and panel options")
+    require(len(settings) == len(options) >= 46, "Check MWB settings and panel options")
+    ballistics = {"QuickMagazine": 1, "AmmoOverpenetration": 1, "PiercingReceiver": 0,
+                  "AmmoRicochet": 0, "ArrowInstantHit": 0}
+    covers(settings, {("Ballistics", "b" + k, v) for k, v in ballistics.items()}, "Ballistics defaults")
+    covers(options, ballistics, "Ballistics panel controls")
     pattern = r'"mwb\.([a-z-]+)"'
     keys = set(re.findall(pattern, panel + source("Panel/OverlayPage.cpp")))
     fusion = source("Panel/FusionSettings.inl")
@@ -218,6 +222,30 @@ def check_fire_modes(payload):
             "Review support for official fireModeSwitch rules without explicit OMODs")
 
 
+def check_ballistics(configs, ammo):
+    entries = [e for c in configs for e in c.get("entries", [])]
+    for flag, required in {
+        "quickMagazine": {("Fallout4.esm", "dn_HasMag_Quick")},
+        "piercingReceiver": {("Fallout4.esm", f"dn_HasReceiver_ArmorPiercing{i}") for i in (1, 2)},
+        "optionalInstantHit": {("Fallout4.esm", "0x000FE268"), ("DLCCoast.esm", "0x00010B81")},
+    }.items():
+        covers({(e.get("plugin"), e.get("keyword") or e.get("weapon")) for e in entries if e.get(flag) is True},
+               required, flag)
+    for a in ammo:
+        require(all(isinstance(a.get(k, False), bool) for k in ("overpenetration", "ricochet")),
+                f"Invalid ballistic flag on {a['ammo']}")
+    def enabled(key):
+        return {int(a["omod"]["formId"], 16) & 0xFFFFFF for a in ammo
+                if a.get(key) and a["omod"]["plugin"] == "MunitionsReloaded.esp"}
+
+    penetrating, bouncing = enabled("overpenetration"), enabled("ricochet")
+    covers(penetrating, {0x44D79, 0xB3E0F, 0x2F7C1, 0x2F7C9, 0x33C1E, 0x38072, 0x2F7C3, 0xDE97D, 0xCD80B,
+                         0x26F0E, 0xCD80F, 0x21AA54, 0xE2DD4, 0x25AB64, 0x151E51, 0xD1C65, 0xD1C6D, 0xDE973},
+           "AP ammo OMODs")
+    covers(bouncing, {0x4C62, 0xB8265, 0x51A75, 0x1CDC31}, "Slug OMODs")
+    return {"overpenetration": len(penetrating), "ricochet": len(bouncing)}
+
+
 def check_assets(payload):
     check_fire_modes(payload)
     raw = {}
@@ -243,13 +271,14 @@ def check_assets(payload):
     require(len(groups) == len(profiles_by_id) >= 2, "Missing or duplicate OMOD profiles")
     covers(groups, {p for c in configs for e in c.get("entries", []) for p in e.get("omodSwitchProfiles", [])},
            "OMOD profiles")
+    ballistics = check_ballistics(configs, ammo)
     icons = {p["icon"] for p in profiles + ammo}
     symbols = {s.decode() for s in re.findall(rb"AmmoIcon_(\w+)", raw[WHEEL])}
     aliases = {"ap": "armor_piercing", "hollowPoint": "hollow_point", "energy": "energy_ammo"}
     covers(symbols, {aliases.get(k, k) for k in icons}, "Ammo wheel icons")
     keys = {k.decode() for b in raw.values() for k in re.findall(rb"\$MWB_\w+", b)}
     keys.update(re.findall(r"\$MWB_AmmoDamage_\w+", source("Core/OModSwitch.cpp")))
-    return keys, {"json": len(configs), "profiles": len(profiles), "ammo": len(ammo),
+    return keys, {"ballistics": ballistics, "json": len(configs), "profiles": len(profiles), "ammo": len(ammo),
                   "fire_modes": len(modes), "icons": sorted(icons), "swf": sorted(raw)}
 
 
@@ -301,5 +330,8 @@ def check_translations(main, payload, swf_keys):
     for version, count in changes.items():
         keys.update(f"Change_{version}_{i+1}" for i in range(count))
     covers(english[settings], {"$MWBSettings_" + k for k in keys}, "Fusion settings text")
+    covers(english[dmui], {"$MWB_" + k for k in keys if k.startswith(("Page_Ballistics", "Group_Ballistic",
+           "Option_QuickMagazine", "Option_AmmoOverpenetration", "Option_PiercingReceiver",
+           "Option_AmmoRicochet", "Option_ArrowInstantHit", "Source_AmmoProfile"))}, "DMUI ballistics text")
     covers(english[fallback], swf_keys, "Scaleform text")
     return counts

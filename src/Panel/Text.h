@@ -36,6 +36,7 @@ namespace Panel
     [[nodiscard]] const char* Registered(std::string_view Key, std::string_view English, bool HostTranslates);
 
     [[nodiscard]] bool LanguageKnown();
+    [[nodiscard]] std::uint32_t LanguageRevision();
 
     [[nodiscard]] std::string Fill(std::string_view Template, std::initializer_list<std::string_view> Values);
 }

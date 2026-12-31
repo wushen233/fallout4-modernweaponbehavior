@@ -182,6 +182,8 @@ namespace Panel
         case SourceKind::FormList:
             What = Fill(Tr("Source_FormList", "form list {}"), { Report.Name });
             break;
+        case SourceKind::AmmoProfile:
+            return Fill(Tr("Source_AmmoProfile", "ammo profile {}"), { Report.Name });
         case SourceKind::EveryGun:
             return Tr("Source_EveryGun", "every gun (player option)");
         case SourceKind::PlayerOption:
