@@ -96,6 +96,17 @@ $MWB_Option_HitReactionInspecting	While inspecting
 $MWB_Option_HitReactionInspecting_Info	How much of the reaction is kept while inspecting your weapon or checking its ammo.
 $MWB_Option_HitReactionSmoothness	Smoothness
 $MWB_Option_HitReactionSmoothness_Info	0 makes the reaction quick and sharp, and 1 makes it slow and soft.
+$MWB_Group_ViewmodelTuning	Base game and DLC weapons
+$MWB_Option_ProfileInertia	Weapon-specific inertia
+$MWB_Option_ProfileInertia_Info	Light weapons settle faster. Heavy weapons lag farther behind and take longer to settle. Applies to the base game and DLC weapons listed in Vanilla_Viewmodel.json.
+$MWB_Option_ProfileReaction	Weapon-specific hit reactions
+$MWB_Option_ProfileReaction_Info	Hits move light weapons more than heavy weapons. Applies only to listed weapons. Explicit hit reaction rules take priority.
+$MWB_Option_ModInertia	Attachment-based inertia
+$MWB_Option_ModInertia_Info	On listed weapons, the current barrel, muzzle, magazine and grip or stock change inertia. Explicit weapon inertia rules take priority.
+$MWB_Option_ModStability	Attachment-based stability
+$MWB_Option_ModStability_Info	On listed weapons, stocks reduce movement when hit. A marksman’s stock steadies the weapon more than a standard stock.
+$MWB_Option_ReduceVanillaMotion	Reduce vanilla weapon movement
+$MWB_Option_ReduceVanillaMotion_Info	With inertia on, keep 25% of vanilla turning and 35% of jumping. Suppress vanilla turning while aiming and shake when stopping. Your original settings are preserved.
 $MWB_Group_VanillaMovement	Vanilla weapon movement
 $MWB_Option_VanillaTurning	While turning
 $MWB_Option_VanillaTurning_Info	How much your weapon follows the vanilla movement when you look around. 0 turns this part off.

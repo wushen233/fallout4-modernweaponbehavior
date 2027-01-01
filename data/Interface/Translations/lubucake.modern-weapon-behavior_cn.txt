@@ -96,6 +96,17 @@ $MWB_Option_HitReactionInspecting	检视时
 $MWB_Option_HitReactionInspecting_Info	检视武器或检查弹药时保留的受击反馈比例。
 $MWB_Option_HitReactionSmoothness	平滑度
 $MWB_Option_HitReactionSmoothness_Info	设为 0 时反馈迅速强烈，设为 1 时反馈缓慢柔和。
+$MWB_Group_ViewmodelTuning	原版武器适配
+$MWB_Option_ProfileInertia	按武器调整惯性
+$MWB_Option_ProfileInertia_Info	轻武器回稳更快，重武器摆幅更大、回稳更慢。适用于 Vanilla_Viewmodel.json 中列出的原版和 DLC 武器。
+$MWB_Option_ProfileReaction	按武器调整受击反馈
+$MWB_Option_ProfileReaction_Info	受击时轻武器偏移较大，重武器更稳定。仅适用于配置中的武器，武器专用的受击反馈规则优先。
+$MWB_Option_ModInertia	根据改装调整惯性
+$MWB_Option_ModInertia_Info	根据当前枪管、枪口、弹匣、握把或枪托调整惯性。仅适用于配置中的武器，武器专用的惯性规则优先。
+$MWB_Option_ModStability	根据改装调整受击稳定性
+$MWB_Option_ModStability_Info	配置中的武器安装枪托后，受击时偏移减小。精确射手枪托比普通枪托更稳定。
+$MWB_Option_ReduceVanillaMotion	减弱原版武器动作
+$MWB_Option_ReduceVanillaMotion_Info	开启武器惯性时，保留原版转向摆动的 25% 和跳跃摆动的 35%，暂停瞄准转向摆动和停止移动时的震动。关闭后恢复原设置。
 $MWB_Group_VanillaMovement	原版武器动作
 $MWB_Option_VanillaTurning	转动视角时
 $MWB_Option_VanillaTurning_Info	转动视角时保留的原版武器摆动比例。设为 0 则关闭此效果。

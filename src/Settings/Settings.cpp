@@ -80,7 +80,12 @@ namespace
         { "Ballistics", "bPiercingReceiver", true, 0.0f, 0.0f, 1.0f },
         { "Ballistics", "bAmmoRicochet", true, 0.0f, 0.0f, 1.0f },
         { "Ballistics", "bArrowInstantHit", true, 0.0f, 0.0f, 1.0f },
-        { "ViewmodelInertia", "bEnabled", true, 0.0f, 0.0f, 1.0f },
+        { "ViewmodelTuning", "bProfileInertia", true, 1.0f, 0.0f, 1.0f },
+        { "ViewmodelTuning", "bProfileReaction", true, 1.0f, 0.0f, 1.0f },
+        { "ViewmodelTuning", "bModInertia", true, 1.0f, 0.0f, 1.0f },
+        { "ViewmodelTuning", "bModStability", true, 1.0f, 0.0f, 1.0f },
+        { "ViewmodelTuning", "bReduceVanillaMotion", true, 0.0f, 0.0f, 1.0f },
+        { "ViewmodelInertia", "bEnabled", true, 1.0f, 0.0f, 1.0f },
         { "ViewmodelInertia", "fTurning", false, -2.0f, -5.0f, 5.0f },
         { "ViewmodelInertia", "fMovement", false, -2.0f, -5.0f, 5.0f },
         { "ViewmodelInertia", "fAiming", false, 0.0f, 0.0f, 1.0f },
@@ -91,7 +96,7 @@ namespace
         { "ViewmodelInertia", "fInspecting", false, 1.0f, 0.0f, 1.0f },
         { "ViewmodelInertia", "fTurningTilt", false, 2.0f, -5.0f, 5.0f },
         { "ViewmodelInertia", "fMovementTilt", false, 2.0f, -5.0f, 5.0f },
-        { "WallProximity", "bEnabled", true, 0.0f, 0.0f, 1.0f },
+        { "WallProximity", "bEnabled", true, 1.0f, 0.0f, 1.0f },
         { "WallProximity", "fDistance", false, 5.0f, 0.0f, 40.0f },
         { "WallProximity", "fPullBack", false, 10.0f, 0.0f, 30.0f },
         { "WallProximity", "fRaise", false, 0.0f, -60.0f, 60.0f },
@@ -102,7 +107,7 @@ namespace
         { "WallProximity", "fReloading", false, 1.0f, 0.0f, 1.0f },
         { "WallProximity", "fInspecting", false, 1.0f, 0.0f, 1.0f },
         { "WallProximity", "fSmoothness", false, 0.5f, 0.0f, 1.0f },
-        { "HitReaction", "bEnabled", true, 0.0f, 0.0f, 1.0f },
+        { "HitReaction", "bEnabled", true, 1.0f, 0.0f, 1.0f },
         { "HitReaction", "fPush", false, 2.0f, 0.0f, 5.0f },
         { "HitReaction", "fRotation", false, 2.0f, 0.0f, 5.0f },
         { "HitReaction", "fTilt", false, 2.0f, 0.0f, 5.0f },
@@ -736,19 +741,24 @@ namespace Settings
         return GetNumber(Option::HitReactionSmoothness);
     }
 
+    static bool ReduceVanillaMotion()
+    {
+        return ViewmodelInertia() && GetToggle(Option::ReduceVanillaMotion);
+    }
+
     float VanillaTurning()
     {
-        return GetNumber(Option::VanillaTurning);
+        return GetNumber(Option::VanillaTurning) * (ReduceVanillaMotion() ? 0.25f : 1.0f);
     }
 
     float VanillaTurningAiming()
     {
-        return GetNumber(Option::VanillaTurningAiming);
+        return ReduceVanillaMotion() ? 0.0f : GetNumber(Option::VanillaTurningAiming);
     }
 
     bool VanillaStopping()
     {
-        return GetToggle(Option::VanillaStopping);
+        return !ReduceVanillaMotion() && GetToggle(Option::VanillaStopping);
     }
 
     bool VanillaCrouching()
@@ -758,7 +768,7 @@ namespace Settings
 
     float VanillaJumping()
     {
-        return GetNumber(Option::VanillaJumping);
+        return GetNumber(Option::VanillaJumping) * (ReduceVanillaMotion() ? 0.35f : 1.0f);
     }
 
     bool VanillaGunDown()

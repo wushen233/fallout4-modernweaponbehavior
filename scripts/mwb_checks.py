@@ -15,6 +15,8 @@ import pefile
 
 ROOT = Path(__file__).resolve().parents[1]
 DLL = "f4se/plugins/mwb.dll"
+VIEWMODEL_DEFAULTS = ("ViewmodelInertia", "WallProximity", "HitReaction")
+TUNING = {"ProfileInertia": 1, "ProfileReaction": 1, "ModInertia": 1, "ModStability": 1, "ReduceVanillaMotion": 0}
 WHEEL = "interface/mwb_ammoswitchwheel.swf"
 SCRIPTS = {"MWB": "Papyrus/Papyrus.cpp", "MWBOModSwitch": "Core/OModSwitch.cpp"}
 
@@ -85,11 +87,22 @@ def official_layout(files):
     return main, folders, groups[1:]
 
 
+def viewmodel_defaults(data):
+    for section in VIEWMODEL_DEFAULTS:
+        pattern = rb"(?m)^\[" + section.encode() + rb"\]\r?\n(?:;[^\n]*\n)*bEnabled=false(?=\r?$)"
+        data, count = re.subn(pattern, lambda m: m[0].replace(b"OFF by default", b"ON by default")
+                              .replace(b"bEnabled=false", b"bEnabled=true"), data)
+        require(count == 1, f"Review official {section} defaults")
+    return data
+
+
 def check_overlay(layout, delta):
     main, folders, groups = layout
+    ini = "f4se/plugins/mwb.ini"
+    require(delta.get(ini) == viewmodel_defaults(main[ini]), "Unexpected changes to MWB.ini")
     replaced = main.keys() & delta.keys()
     for name in replaced:
-        require(name in (DLL, "scripts/mwb.pex", "scripts/source/user/mwb.psc")
+        require(name in (DLL, ini, "scripts/mwb.pex", "scripts/source/user/mwb.psc")
                 or name.startswith("interface/translations/"), f"Unexpected replacement: {name}")
         require(main[name] != delta[name], f"Unchanged official file: {name}")
     combinations = []
@@ -186,7 +199,9 @@ def check_settings(main, version):
                 for s in ini.sections() for k, v in ini.items(s)}
     settings = {(s, k, float(v.rstrip("f"))) for s, k, v in re.findall(
         r'\{\s*"(\w+)",\s*"(\w+)",\s*(?:true|false),\s*([^,]+),', source("Settings/Settings.cpp"))}
-    covers(settings, defaults, "Official INI settings/defaults")
+    covers(settings, defaults, "Overlay INI settings/defaults")
+    covers(defaults, {(s, "bEnabled", 1) for s in VIEWMODEL_DEFAULTS}, "Viewmodel defaults")
+    covers(settings, {("ViewmodelTuning", "b" + k, v) for k, v in TUNING.items()}, "Tuning defaults")
     panel = source("Panel/Panel.cpp")
     options = set(re.findall(r'Option::(\w+), "', panel))
     require(len(settings) == len(options) >= 46, "Check MWB settings and panel options")
@@ -194,6 +209,7 @@ def check_settings(main, version):
                   "AmmoRicochet": 0, "ArrowInstantHit": 0}
     covers(settings, {("Ballistics", "b" + k, v) for k, v in ballistics.items()}, "Ballistics defaults")
     covers(options, ballistics, "Ballistics panel controls")
+    covers(options, TUNING, "Viewmodel panel controls")
     pattern = r'"mwb\.([a-z-]+)"'
     keys = set(re.findall(pattern, panel + source("Panel/OverlayPage.cpp")))
     fusion = source("Panel/FusionSettings.inl")
@@ -246,6 +262,31 @@ def check_ballistics(configs, ammo):
     return {"overpenetration": len(penetrating), "ricochet": len(bouncing)}
 
 
+def check_viewmodel(payload, configs):
+    name = "f4se/plugins/mwb/vanilla_viewmodel.json"
+    require(name in payload, "Missing Vanilla_Viewmodel.json")
+    weapons, slots = set(), {}
+    for entry in json.loads(decode(payload[name]))["entries"]:
+        rule = entry["viewmodelTuning"]
+        require(0.25 <= rule["weight"] <= 4 and 0 <= rule["strength"] <= 4, f"Invalid tuning: {entry}")
+        if "weapon" in entry:
+            key = (entry["plugin"].lower(), int(entry["weapon"], 16) & 0xffffff)
+            require(key not in weapons and "slot" not in rule and "keyword" not in entry, f"Invalid weapon: {entry}")
+            weapons.add(key)
+        else:
+            group = slots.setdefault(rule["slot"], [])
+            require(entry["keyword"] not in group, f"Duplicate modifier: {entry}")
+            group.append(entry["keyword"])
+    modes = {(e["plugin"].lower(), int(e["weapon"], 16) & 0xffffff)
+             for c in configs for e in c.get("entries", []) if e.get("fireModeSwitch") and "weapon" in e}
+    covers(weapons, modes, "Missing fire mode weapon profiles")
+    require(len(weapons) >= 34 and set(slots) == {"barrel", "muzzle", "magazine", "grip"}, "Incomplete tuning")
+    for slot, special, generic in (("grip", "dn_HasGrip_StockMarksmans", "dn_HasGrip_Rifle"),
+                                   ("magazine", "dn_HasMag_ExtraLarge", "dn_HasMag_Large")):
+        require(slots[slot].index(special) < slots[slot].index(generic), f"Check {slot} priority")
+    return {"weapons": len(weapons), "keywords": {k: len(v) for k, v in slots.items()}}
+
+
 def check_assets(payload):
     check_fire_modes(payload)
     raw = {}
@@ -278,7 +319,7 @@ def check_assets(payload):
     covers(symbols, {aliases.get(k, k) for k in icons}, "Ammo wheel icons")
     keys = {k.decode() for b in raw.values() for k in re.findall(rb"\$MWB_\w+", b)}
     keys.update(re.findall(r"\$MWB_AmmoDamage_\w+", source("Core/OModSwitch.cpp")))
-    return keys, {"ballistics": ballistics, "json": len(configs), "profiles": len(profiles), "ammo": len(ammo),
+    return keys, {"viewmodel": check_viewmodel(payload, configs), "ballistics": ballistics, "json": len(configs), "profiles": len(profiles), "ammo": len(ammo),
                   "fire_modes": len(modes), "icons": sorted(icons), "swf": sorted(raw)}
 
 
@@ -333,5 +374,7 @@ def check_translations(main, payload, swf_keys):
     covers(english[dmui], {"$MWB_" + k for k in keys if k.startswith(("Page_Ballistics", "Group_Ballistic",
            "Option_QuickMagazine", "Option_AmmoOverpenetration", "Option_PiercingReceiver",
            "Option_AmmoRicochet", "Option_ArrowInstantHit", "Source_AmmoProfile"))}, "DMUI ballistics text")
+    tuning = {"Group_ViewmodelTuning"} | {"Option_" + k + suffix for k in TUNING for suffix in ("", "_Info")}
+    covers(english[dmui], {"$MWB_" + k for k in tuning}, "DMUI viewmodel text")
     covers(english[fallback], swf_keys, "Scaleform text")
     return counts

@@ -186,7 +186,7 @@ def verify(path, layout, exports, expected, champollion, work, report):
     payload = main | files
     report["dll"] = checks.check_dll(main, payload, exports)
     report["papyrus"] = checks.check_scripts(main, payload, champollion, work)
-    report["settings"] = checks.check_settings(main, report["version"])
+    report["settings"] = checks.check_settings(payload, report["version"])
     swf_keys, report["assets"] = checks.check_assets(payload)
     report["translations"] = checks.check_translations(main, payload, swf_keys)
     report["files"] = len(files)
@@ -237,6 +237,7 @@ def main():
     project = assets()
     main_files = layout[0]
     expected = {k: b for k, b in project.items() if b != main_files.get(k.casefold())}
+    expected["F4SE/Plugins/MWB.ini"] = checks.viewmodel_defaults(main_files["f4se/plugins/mwb.ini"])
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         work = Path(tmp)
         if args.verify:

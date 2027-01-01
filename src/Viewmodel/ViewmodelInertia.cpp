@@ -125,7 +125,9 @@ namespace
             Settings::ViewmodelInertiaMovementTilt(), Lag(Settings::ViewmodelInertiaFalling()) };
     }
 
-    void UpdateWeapon(RE::PlayerCharacter* Player)
+    float RuleRefresh{ 0.0f };
+
+    void UpdateWeapon(RE::PlayerCharacter* Player, float Delta)
     {
         std::optional<Core::EquippedWeapon> Weapon;
 
@@ -135,16 +137,21 @@ namespace
         const auto Base = Weapon ? Weapon->Base : nullptr;
         const auto Instance = Weapon ? Weapon->Instance : nullptr;
 
-        if (SeenWeapon && Base == LastBase && Instance == LastInstance && LastGeneration == WeaponConfig::Generation())
+        const bool Changed = !SeenWeapon || Base != LastBase || Instance != LastInstance || LastGeneration != WeaponConfig::Generation();
+        // A workbench edit can replace keywords in place without replacing the instance.
+        RuleRefresh -= Delta;
+        if (!Changed && RuleRefresh > 0.0f)
             return;
 
+        RuleRefresh = 0.1f;
+        const auto Previous = Rule;
         SeenWeapon = true;
         LastBase = Base;
         LastInstance = Instance;
         LastGeneration = WeaponConfig::Generation();
         Rule = WeaponConfig::MatchViewmodelInertia(Base, Instance);
 
-        if (Settings::VerboseLog())
+        if (Settings::VerboseLog() && (Changed || Rule != Previous))
             REX::INFO("Viewmodel inertia: {:08X} {}", Base ? Base->GetFormID() : 0u, Rule ? std::format("weighs {:.2f}{}", Rule->Weight, !Rule->Lead ? "" : *Rule->Lead ? ", leads" : ", lags") : "is excluded"s);
     }
 
@@ -250,7 +257,7 @@ namespace ViewmodelInertia
 
         Running = true;
         Delta = (std::min)(Delta, MaximumDelta);
-        UpdateWeapon(Player);
+        UpdateWeapon(Player, Delta);
 
         const float Yaw = Player->data.angle.z;
         const float Pitch = Player->data.angle.x;

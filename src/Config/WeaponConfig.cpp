@@ -101,6 +101,13 @@ namespace
         std::optional<bool>  Lead;
     };
 
+    struct ViewmodelTuning
+    {
+        float Weight{ 1.0f };
+        float Strength{ 1.0f };
+        std::string Slot;
+    };
+
     struct WallProximityOptions
     {
         std::optional<float> Length;
@@ -306,6 +313,7 @@ namespace
         bool                           OptionalInstantHit{ false };
         std::optional<std::vector<std::string>> OModSwitchProfiles;
 
+        std::optional<ViewmodelTuning>         Tuning;
         FeatureValue<ViewmodelInertiaOptions> ViewmodelInertia;
         FeatureValue<WallProximityOptions>    WallProximity;
         FeatureValue<HitReactionOptions>      HitReaction;
@@ -455,6 +463,13 @@ struct glz::meta<ViewmodelInertiaOptions>
 };
 
 template <>
+struct glz::meta<ViewmodelTuning>
+{
+    using T = ViewmodelTuning;
+    static constexpr auto value = object("weight", &T::Weight, "strength", &T::Strength, "slot", &T::Slot);
+};
+
+template <>
 struct glz::meta<WallProximityOptions>
 {
     using T = WallProximityOptions;
@@ -479,6 +494,7 @@ struct glz::meta<WeaponEntry>
         "fireModeSwitch", &T::FireModeSwitch, "aimDownSight", &T::AimDownSight, "slide", &T::Slide,
         "fireLast", &T::FireLast, "overpenetration", &T::Overpenetration, "ricochet", &T::Ricochet, "instantHit", &T::InstantHit,
         "quickReload", &T::QuickReload, "viewmodelInertia", &T::ViewmodelInertia, "wallProximity", &T::WallProximity, "hitReaction", &T::HitReaction,
+        "viewmodelTuning", &T::Tuning,
         "quickMagazine", &T::QuickMagazine, "piercingReceiver", &T::PiercingReceiver,
         "optionalInstantHit", &T::OptionalInstantHit, "omodSwitchProfiles", &T::OModSwitchProfiles,
         "animationReplacements", &T::AnimationReplacements);
@@ -819,6 +835,10 @@ namespace
     RuleList<SightedRule>   QuickMagazineRules;
     RuleList<SightedRule>   PiercingReceiverRules;
     RuleList<SightedRule>   OptionalInstantHitRules;
+
+    constexpr std::array TuningSlots{ "barrel"sv, "muzzle"sv, "magazine"sv, "grip"sv };
+    RuleList<ViewmodelTuning> WeaponTuning;
+    std::array<RuleList<ViewmodelTuning>, TuningSlots.size()> AttachmentTuning;
 
     RuleList<ViewmodelInertiaRule> ViewmodelInertiaRules;
     RuleList<WallProximityRule>    WallProximityRules;
@@ -1547,6 +1567,11 @@ namespace
         }
 
         return Rule;
+    }
+
+    [[nodiscard]] std::string Describe(const ViewmodelTuning& Rule)
+    {
+        return std::format(", {} weight {:.2f}, hit strength {:.2f}", Rule.Slot.empty() ? "weapon" : Rule.Slot, Rule.Weight, Rule.Strength);
     }
 
     [[nodiscard]] std::string Describe(const HitReactionRule& Rule)
@@ -2295,6 +2320,30 @@ namespace
     }
 
     template <class T>
+    void AddTuning(const ViewmodelTuning& Rule, const T* Form, std::string_view Where)
+    {
+        if (!(Rule.Weight >= LightestWeight && Rule.Weight <= HeaviestWeight &&
+              Rule.Strength >= 0.0f && Rule.Strength <= StrongestReaction))
+        {
+            REX::WARN("  {}: invalid viewmodelTuning weight or strength", Where);
+            return;
+        }
+
+        if constexpr (std::is_same_v<T, RE::TESObjectWEAP>)
+        {
+            if (Rule.Slot.empty())
+                return AddRule(WeaponTuning, Form, Rule, Where);
+        }
+        else if constexpr (std::is_same_v<T, RE::BGSKeyword>)
+        {
+            const auto Slot = std::ranges::find(TuningSlots, Rule.Slot);
+            if (Slot != TuningSlots.end())
+                return AddRule(AttachmentTuning[Slot - TuningSlots.begin()], Form, Rule, Where);
+        }
+        REX::WARN("  {}: viewmodelTuning needs a weapon without a slot or a keyword with a barrel, muzzle, magazine or grip slot", Where);
+    }
+
+    template <class T>
     void AddFeatures(const WeaponEntry& Entry, const T* Form, std::string_view Where)
     {
         if (Entry.AnimationReplacements)
@@ -2511,6 +2560,9 @@ namespace
         if (Entry.OptionalInstantHit)
             AddRule(OptionalInstantHitRules, Form, SightedRule{}, std::format("{} optionalInstantHit", Where));
 
+        if (Entry.Tuning)
+            AddTuning(*Entry.Tuning, Form, Where);
+
         if (const auto Options = Resolve(Entry.ViewmodelInertia))
         {
             const auto FeatureWhere = std::format("{} viewmodelInertia", Where);
@@ -2544,7 +2596,7 @@ namespace
                                           Entry.AimDownSight.value_or(false) || Resolve(Entry.Slide) || Resolve(Entry.FireLast) ||
                                           Entry.Overpenetration.value_or(false) || Entry.Ricochet.value_or(false) || Entry.InstantHit.value_or(false) ||
                                           Entry.QuickReload.value_or(false) || Entry.QuickMagazine || Entry.PiercingReceiver || Entry.OptionalInstantHit ||
-                                          Resolve(Entry.ViewmodelInertia) || Resolve(Entry.WallProximity) ||
+                                          Entry.Tuning || Resolve(Entry.ViewmodelInertia) || Resolve(Entry.WallProximity) ||
                                           Resolve(Entry.HitReaction);
         const bool ReplacesAnimations = Entry.AnimationReplacements && !Entry.AnimationReplacements->empty();
         const bool Global = !Entry.Keyword && !Entry.Weapon && !Entry.FormList;
@@ -3252,6 +3304,9 @@ namespace WeaponConfig
         PiercingReceiverRules.clear();
         OptionalInstantHitRules.clear();
 
+        WeaponTuning.clear();
+        for (auto& Slot : AttachmentTuning)
+            Slot.clear();
         ViewmodelInertiaRules.clear();
         WallProximityRules.clear();
         HitReactionRules.clear();
@@ -3322,6 +3377,8 @@ namespace WeaponConfig
         REX::INFO("Overpenetration / ricochet / instant hit / quick reload: {} / {} / {} / {} entries", OverpenetrationRules.size(), RicochetRules.size(),
             InstantHitRules.size(), QuickReloadRules.size());
 
+        REX::INFO("Viewmodel tuning: {} weapons, {} barrels, {} muzzles, {} magazines, {} grips", WeaponTuning.size(),
+            AttachmentTuning[0].size(), AttachmentTuning[1].size(), AttachmentTuning[2].size(), AttachmentTuning[3].size());
         REX::INFO("Viewmodel inertia weights: {} entries", ViewmodelInertiaRules.size());
         REX::INFO("Wall proximity lengths: {} entries", WallProximityRules.size());
         REX::INFO("Hit reaction strengths: {} entries", HitReactionRules.size());
@@ -3683,6 +3740,60 @@ namespace WeaponConfig
         return MatchBallistics(QuickReloadRules, Feature::QuickReload, Base, Instance);
     }
 
+    namespace
+    {
+        using SlotRules = std::array<std::optional<ViewmodelTuning>, TuningSlots.size()>;
+
+        float TunedValue(const ViewmodelTuning& Profile, const SlotRules& Mods, bool Inertia)
+        {
+            using Settings::Option;
+            const auto Field = Inertia ? &ViewmodelTuning::Weight : &ViewmodelTuning::Strength;
+            float Value = Settings::GetToggle(Inertia ? Option::ProfileInertia : Option::ProfileReaction) ? Profile.*Field : 1.0f;
+            if (Settings::GetToggle(Inertia ? Option::ModInertia : Option::ModStability))
+            {
+                for (const auto& Mod : Mods)
+                    if (Mod)
+                        Value *= (*Mod).*Field;
+            }
+            return Inertia ? std::clamp(Value, LightestWeight, HeaviestWeight) : std::clamp(Value, 0.0f, StrongestReaction);
+        }
+
+        float MatchTuning(Feature Which, RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
+        {
+            const auto Profile = WeaponTuning.MatchWeapon(Base);
+            if (!Profile)
+                return 1.0f;
+
+            // A marksman's stock also carries the ordinary rifle stock keyword. Apply only the first match per slot.
+            SlotRules Mods{};
+            if (Instance)
+                for (std::size_t Index = 0; Index < Mods.size(); ++Index)
+                    Mods[Index] = AttachmentTuning[Index].Match(Base, Instance);
+
+            return TunedValue(*Profile, Mods, Which == Feature::ViewmodelInertia);
+        }
+
+        std::optional<RuleSource> TuningSource(Feature Which, RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
+        {
+            using Settings::Option;
+            if (!WeaponTuning.MatchWeapon(Base))
+                return std::nullopt;
+
+            const bool Inertia = Which == Feature::ViewmodelInertia;
+            if (Settings::GetToggle(Inertia ? Option::ProfileInertia : Option::ProfileReaction))
+                return WeaponTuning.SourceOf(Base);
+
+            if (!Instance || !Settings::GetToggle(Inertia ? Option::ModInertia : Option::ModStability))
+                return std::nullopt;
+
+            for (const auto& Slot : AttachmentTuning)
+                if (const auto Form = Slot.MatchForm(Base, Instance))
+                    return Slot.SourceOf(Form);
+
+            return std::nullopt;
+        }
+    }
+
     std::optional<ViewmodelInertiaRule> MatchViewmodelInertia(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
     {
         if (!Base)
@@ -3691,7 +3802,10 @@ namespace WeaponConfig
         if (IsExcluded(Feature::ViewmodelInertia, Base, Instance))
             return std::nullopt;
 
-        return MatchUnlessExcluded(ViewmodelInertiaRules, Feature::ViewmodelInertia, Base, Instance).value_or(ViewmodelInertiaRule{});
+        if (const auto Explicit = ViewmodelInertiaRules.Match(Base, Instance))
+            return Explicit;
+
+        return ViewmodelInertiaRule{ .Weight = MatchTuning(Feature::ViewmodelInertia, Base, Instance) };
     }
 
     std::optional<WallProximityRule> MatchWallProximity(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
@@ -3713,7 +3827,10 @@ namespace WeaponConfig
         if (IsExcluded(Feature::HitReaction, Base, Instance))
             return std::nullopt;
 
-        return MatchUnlessExcluded(HitReactionRules, Feature::HitReaction, Base, Instance).value_or(HitReactionRule{}).Strength;
+        if (const auto Explicit = HitReactionRules.Match(Base, Instance))
+            return Explicit->Strength;
+
+        return MatchTuning(Feature::HitReaction, Base, Instance);
     }
 
     bool Excluded(Feature TargetFeature, RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
@@ -3797,8 +3914,10 @@ namespace WeaponConfig
                         OptionOn = Settings::ManualReload();
                         break;
                     case Feature::ViewmodelInertia:
-                    case Feature::WallProximity:
                     case Feature::HitReaction:
+                        Raw = TuningSource(Which, Base, Instance).value_or(RuleSource{ .Kind = SourceKind::PlayerOption });
+                        break;
+                    case Feature::WallProximity:
                         Raw = RuleSource{ .Kind = SourceKind::PlayerOption };
                         break;
                     default:
