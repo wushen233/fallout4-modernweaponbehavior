@@ -39,6 +39,13 @@ namespace
         std::optional<bool> TacticalStop;
     };
 
+    struct SlideOptions
+    {
+        std::optional<bool> Start;
+        std::optional<bool> Loop;
+        std::optional<bool> End;
+    };
+
     struct FireLastOptions
     {
         std::optional<bool> Ready;
@@ -86,6 +93,22 @@ namespace
         std::optional<std::string>              ReleaseSound;
         std::optional<std::vector<std::string>> HideBones;
         std::optional<std::vector<std::string>> ShowBones;
+    };
+
+    struct ViewmodelInertiaOptions
+    {
+        std::optional<float> Weight;
+        std::optional<bool>  Lead;
+    };
+
+    struct WallProximityOptions
+    {
+        std::optional<float> Length;
+    };
+
+    struct HitReactionOptions
+    {
+        std::optional<float> Strength;
     };
 
     struct OModReferenceOptions
@@ -272,7 +295,7 @@ namespace
         FeatureValue<SlideLockOptions> SlideLock;
         FeatureValue<FireModeOptions>  FireModeSwitch;
         std::optional<bool>            AimDownSight;
-        std::optional<bool>            Slide;
+        FeatureValue<SlideOptions>     Slide;
         FeatureValue<FireLastOptions>  FireLast;
         std::optional<bool>            Overpenetration;
         std::optional<bool>            Ricochet;
@@ -282,6 +305,10 @@ namespace
         bool                           PiercingReceiver{ false };
         bool                           OptionalInstantHit{ false };
         std::optional<std::vector<std::string>> OModSwitchProfiles;
+
+        FeatureValue<ViewmodelInertiaOptions> ViewmodelInertia;
+        FeatureValue<WallProximityOptions>    WallProximity;
+        FeatureValue<HitReactionOptions>      HitReaction;
 
         std::optional<std::vector<AnimationOptions>> AnimationReplacements;
     };
@@ -355,6 +382,13 @@ struct glz::meta<SprintOptions>
 };
 
 template <>
+struct glz::meta<SlideOptions>
+{
+    using T = SlideOptions;
+    static constexpr auto value = object("start", &T::Start, "loop", &T::Loop, "end", &T::End);
+};
+
+template <>
 struct glz::meta<FireLastOptions>
 {
     using T = FireLastOptions;
@@ -414,6 +448,27 @@ struct glz::meta<FireModeOptions>
 };
 
 template <>
+struct glz::meta<ViewmodelInertiaOptions>
+{
+    using T = ViewmodelInertiaOptions;
+    static constexpr auto value = object("weight", &T::Weight, "lead", &T::Lead);
+};
+
+template <>
+struct glz::meta<WallProximityOptions>
+{
+    using T = WallProximityOptions;
+    static constexpr auto value = object("length", &T::Length);
+};
+
+template <>
+struct glz::meta<HitReactionOptions>
+{
+    using T = HitReactionOptions;
+    static constexpr auto value = object("strength", &T::Strength);
+};
+
+template <>
 struct glz::meta<WeaponEntry>
 {
     using T = WeaponEntry;
@@ -423,7 +478,8 @@ struct glz::meta<WeaponEntry>
         "inspect", &T::Inspect, "ammoCheck", &T::AmmoCheck, "specialAttack", &T::SpecialAttack, "slideLock", &T::SlideLock,
         "fireModeSwitch", &T::FireModeSwitch, "aimDownSight", &T::AimDownSight, "slide", &T::Slide,
         "fireLast", &T::FireLast, "overpenetration", &T::Overpenetration, "ricochet", &T::Ricochet, "instantHit", &T::InstantHit,
-        "quickReload", &T::QuickReload, "quickMagazine", &T::QuickMagazine, "piercingReceiver", &T::PiercingReceiver,
+        "quickReload", &T::QuickReload, "viewmodelInertia", &T::ViewmodelInertia, "wallProximity", &T::WallProximity, "hitReaction", &T::HitReaction,
+        "quickMagazine", &T::QuickMagazine, "piercingReceiver", &T::PiercingReceiver,
         "optionalInstantHit", &T::OptionalInstantHit, "omodSwitchProfiles", &T::OModSwitchProfiles,
         "animationReplacements", &T::AnimationReplacements);
 };
@@ -538,7 +594,7 @@ namespace
 
     using WeaponConfig::Feature;
 
-    constexpr std::array<std::pair<std::string_view, Feature>, 19> FeatureNames{ {
+    constexpr std::array<std::pair<std::string_view, Feature>, 22> FeatureNames{ {
         { "loopedReload"sv, Feature::LoopedReload },
         { "sprintTransitions"sv, Feature::SprintTransitions },
         { "sightedReload"sv, Feature::SightedReload },
@@ -558,6 +614,9 @@ namespace
         { "ricochet"sv, Feature::Ricochet },
         { "instantHit"sv, Feature::InstantHit },
         { "quickReload"sv, Feature::QuickReload },
+        { "viewmodelInertia"sv, Feature::ViewmodelInertia },
+        { "wallProximity"sv, Feature::WallProximity },
+        { "hitReaction"sv, Feature::HitReaction },
     } };
 
     constexpr glz::opts ReadOptions{ .comments = true };
@@ -574,6 +633,10 @@ namespace
     using WeaponConfig::OModSwitchGroup;
     using WeaponConfig::SightedRule;
     using WeaponConfig::SlideLockRule;
+    using WeaponConfig::ViewmodelInertiaRule;
+    using WeaponConfig::WallProximityRule;
+    using WeaponConfig::HitReactionRule;
+    using WeaponConfig::SlideRule;
     using WeaponConfig::SprintRule;
     using WeaponConfig::TacticalRule;
 
@@ -747,7 +810,7 @@ namespace
     RuleList<FireModeRule>  FireModeRules;
     RuleList<std::vector<OModSwitchGroup>> OModSwitchRules;
     RuleList<SightedRule>   AimDownSightRules;
-    RuleList<SightedRule>   SlideRules;
+    RuleList<SlideRule>     SlideRules;
     RuleList<FireLastRule>  FireLastRules;
     RuleList<SightedRule>   OverpenetrationRules;
     RuleList<SightedRule>   RicochetRules;
@@ -756,6 +819,10 @@ namespace
     RuleList<SightedRule>   QuickMagazineRules;
     RuleList<SightedRule>   PiercingReceiverRules;
     RuleList<SightedRule>   OptionalInstantHitRules;
+
+    RuleList<ViewmodelInertiaRule> ViewmodelInertiaRules;
+    RuleList<WallProximityRule>    WallProximityRules;
+    RuleList<HitReactionRule>      HitReactionRules;
 
     std::array<RuleList<SightedRule>, static_cast<std::size_t>(Feature::Count)> ExclusionRules;
 
@@ -1005,6 +1072,19 @@ namespace
         };
 
         if (Rule == SprintRule{ .Start = false, .Stop = false })
+        {
+            REX::WARN("  {}: every clip is off, it does nothing", Where);
+            return std::nullopt;
+        }
+
+        return Rule;
+    }
+
+    [[nodiscard]] std::optional<SlideRule> MakeRule(const SlideOptions& Options, std::string_view Where)
+    {
+        const SlideRule Rule{ .Start = Options.Start.value_or(true), .Loop = Options.Loop.value_or(false), .End = Options.End.value_or(false) };
+
+        if (!Rule.Start && !Rule.Loop && !Rule.End)
         {
             REX::WARN("  {}: every clip is off, it does nothing", Where);
             return std::nullopt;
@@ -1328,6 +1408,13 @@ namespace
             OnOff(Rule.Equip), OnOff(Rule.TacticalStart), OnOff(Rule.Tactical), OnOff(Rule.TacticalStop));
     }
 
+    [[nodiscard]] std::string Describe(const SlideRule& Rule)
+    {
+        const auto OnOff = [](bool Value) { return Value ? "on" : "off"; };
+
+        return std::format(", start {}, loop {}, end {}", OnOff(Rule.Start), OnOff(Rule.Loop), OnOff(Rule.End));
+    }
+
     [[nodiscard]] std::string Describe(const FireLastRule& Rule)
     {
         const auto OnOff = [](bool Value) { return Value ? "on" : "off"; };
@@ -1406,6 +1493,65 @@ namespace
         return std::format("{}{}{}, blend in {:.3f}s, out {:.3f}s{}{}{}{}", DescribeBones(Rule.Bones, "bones"sv),
             Rule.DisableInEmptyReloads ? ", off in empty reloads" : "", Rule.DisableInFireLast ? ", off in the last shot" : "", Rule.BlendIn, Rule.BlendOut, Sound("lock sound"sv, Rule.LockSound),
             Sound("release sound"sv, Rule.ReleaseSound), DescribeNodes(Rule.HideNodes, "hides"sv), DescribeNodes(Rule.ShowNodes, "shows"sv));
+    }
+
+    constexpr float LightestWeight = 0.25f;
+    constexpr float HeaviestWeight = 4.0f;
+
+    [[nodiscard]] std::optional<ViewmodelInertiaRule> MakeRule(const ViewmodelInertiaOptions& Options, std::string_view Where)
+    {
+        const ViewmodelInertiaRule Rule{ .Weight = Options.Weight.value_or(1.0f), .Lead = Options.Lead };
+
+        if (Rule.Weight < LightestWeight || Rule.Weight > HeaviestWeight)
+        {
+            REX::WARN("  {}: weight {} is not between {} and {}", Where, Rule.Weight, LightestWeight, HeaviestWeight);
+            return std::nullopt;
+        }
+
+        return Rule;
+    }
+
+    [[nodiscard]] std::string Describe(const ViewmodelInertiaRule& Rule)
+    {
+        return std::format(", weight {:.2f}{}", Rule.Weight, !Rule.Lead ? "" : *Rule.Lead ? ", leads" : ", lags");
+    }
+
+    constexpr float LongestWeapon = 150.0f;
+
+    [[nodiscard]] std::optional<WallProximityRule> MakeRule(const WallProximityOptions& Options, std::string_view Where)
+    {
+        if (Options.Length && (*Options.Length < 0.0f || *Options.Length > LongestWeapon))
+        {
+            REX::WARN("  {}: length {} is not between 0 and {}", Where, *Options.Length, LongestWeapon);
+            return std::nullopt;
+        }
+
+        return WallProximityRule{ .Length = Options.Length };
+    }
+
+    [[nodiscard]] std::string Describe(const WallProximityRule& Rule)
+    {
+        return Rule.Length ? std::format(", length {:.1f}", *Rule.Length) : ", measured length"s;
+    }
+
+    constexpr float StrongestReaction = 4.0f;
+
+    [[nodiscard]] std::optional<HitReactionRule> MakeRule(const HitReactionOptions& Options, std::string_view Where)
+    {
+        const HitReactionRule Rule{ .Strength = Options.Strength.value_or(1.0f) };
+
+        if (Rule.Strength < 0.0f || Rule.Strength > StrongestReaction)
+        {
+            REX::WARN("  {}: strength {} is not between 0 and {}", Where, Rule.Strength, StrongestReaction);
+            return std::nullopt;
+        }
+
+        return Rule;
+    }
+
+    [[nodiscard]] std::string Describe(const HitReactionRule& Rule)
+    {
+        return std::format(", strength {:.2f}", Rule.Strength);
     }
 
     [[nodiscard]] std::string Describe(const FireModeRule& Rule)
@@ -2330,8 +2476,13 @@ namespace
         if (Entry.AimDownSight.value_or(false))
             AddRule(AimDownSightRules, Form, SightedRule{}, std::format("{} aimDownSight", Where));
 
-        if (Entry.Slide.value_or(false))
-            AddRule(SlideRules, Form, SightedRule{}, std::format("{} slide", Where));
+        if (const auto Options = Resolve(Entry.Slide))
+        {
+            const auto FeatureWhere = std::format("{} slide", Where);
+
+            if (const auto Rule = MakeRule(*Options, FeatureWhere))
+                AddRule(SlideRules, Form, *Rule, FeatureWhere);
+        }
 
         if (const auto Options = Resolve(Entry.FireLast))
         {
@@ -2359,6 +2510,30 @@ namespace
             AddRule(PiercingReceiverRules, Form, SightedRule{}, std::format("{} piercingReceiver", Where));
         if (Entry.OptionalInstantHit)
             AddRule(OptionalInstantHitRules, Form, SightedRule{}, std::format("{} optionalInstantHit", Where));
+
+        if (const auto Options = Resolve(Entry.ViewmodelInertia))
+        {
+            const auto FeatureWhere = std::format("{} viewmodelInertia", Where);
+
+            if (const auto Rule = MakeRule(*Options, FeatureWhere))
+                AddRule(ViewmodelInertiaRules, Form, *Rule, FeatureWhere);
+        }
+
+        if (const auto Options = Resolve(Entry.WallProximity))
+        {
+            const auto FeatureWhere = std::format("{} wallProximity", Where);
+
+            if (const auto Rule = MakeRule(*Options, FeatureWhere))
+                AddRule(WallProximityRules, Form, *Rule, FeatureWhere);
+        }
+
+        if (const auto Options = Resolve(Entry.HitReaction))
+        {
+            const auto FeatureWhere = std::format("{} hitReaction", Where);
+
+            if (const auto Rule = MakeRule(*Options, FeatureWhere))
+                AddRule(HitReactionRules, Form, *Rule, FeatureWhere);
+        }
     }
 
     void AddEntry(const WeaponEntry& Entry, std::string_view Where)
@@ -2366,9 +2541,11 @@ namespace
         const bool TurnsWeaponFeatureOn = Resolve(Entry.LoopedReload) || Resolve(Entry.SprintTransitions) || Entry.SightedReload.value_or(false) ||
                                           Resolve(Entry.TacticalReload) || Resolve(Entry.Inspect) || Resolve(Entry.AmmoCheck) ||
                                           Entry.SpecialAttack.value_or(false) || Resolve(Entry.SlideLock) || Resolve(Entry.FireModeSwitch) ||
-                                          Entry.AimDownSight.value_or(false) || Entry.Slide.value_or(false) || Resolve(Entry.FireLast) ||
+                                          Entry.AimDownSight.value_or(false) || Resolve(Entry.Slide) || Resolve(Entry.FireLast) ||
                                           Entry.Overpenetration.value_or(false) || Entry.Ricochet.value_or(false) || Entry.InstantHit.value_or(false) ||
-                                          Entry.QuickReload.value_or(false) || Entry.QuickMagazine || Entry.PiercingReceiver || Entry.OptionalInstantHit;
+                                          Entry.QuickReload.value_or(false) || Entry.QuickMagazine || Entry.PiercingReceiver || Entry.OptionalInstantHit ||
+                                          Resolve(Entry.ViewmodelInertia) || Resolve(Entry.WallProximity) ||
+                                          Resolve(Entry.HitReaction);
         const bool ReplacesAnimations = Entry.AnimationReplacements && !Entry.AnimationReplacements->empty();
         const bool Global = !Entry.Keyword && !Entry.Weapon && !Entry.FormList;
 
@@ -2774,6 +2951,15 @@ namespace
             case Feature::QuickReload:
                 Visit(QuickReloadRules);
                 break;
+            case Feature::ViewmodelInertia:
+                Visit(ViewmodelInertiaRules);
+                break;
+            case Feature::WallProximity:
+                Visit(WallProximityRules);
+                break;
+            case Feature::HitReaction:
+                Visit(HitReactionRules);
+                break;
             default:
                 break;
         }
@@ -3065,6 +3251,10 @@ namespace WeaponConfig
         QuickMagazineRules.clear();
         PiercingReceiverRules.clear();
         OptionalInstantHitRules.clear();
+
+        ViewmodelInertiaRules.clear();
+        WallProximityRules.clear();
+        HitReactionRules.clear();
         AnimationRuleList.clear();
         AnimationTargets.clear();
         SkippedAnimationList.clear();
@@ -3113,7 +3303,8 @@ namespace WeaponConfig
                                           SpecialAttackRules.FormLists.size() + SlideLockRules.FormLists.size() + FireModeRules.FormLists.size() +
                                           AimDownSightRules.FormLists.size() + SlideRules.FormLists.size() + FireLastRules.FormLists.size() +
                                           OverpenetrationRules.FormLists.size() + RicochetRules.FormLists.size() + InstantHitRules.FormLists.size() +
-                                          QuickReloadRules.FormLists.size();
+                                          QuickReloadRules.FormLists.size() + ViewmodelInertiaRules.FormLists.size() +
+                                          WallProximityRules.FormLists.size() + HitReactionRules.FormLists.size();
 
         REX::INFO("Form lists: {} feature(s) turned on by a form list", FormListCount);
 
@@ -3130,6 +3321,10 @@ namespace WeaponConfig
 
         REX::INFO("Overpenetration / ricochet / instant hit / quick reload: {} / {} / {} / {} entries", OverpenetrationRules.size(), RicochetRules.size(),
             InstantHitRules.size(), QuickReloadRules.size());
+
+        REX::INFO("Viewmodel inertia weights: {} entries", ViewmodelInertiaRules.size());
+        REX::INFO("Wall proximity lengths: {} entries", WallProximityRules.size());
+        REX::INFO("Hit reaction strengths: {} entries", HitReactionRules.size());
 
         REX::INFO("Animation replacements: {} rule(s)", AnimationRuleList.size());
 
@@ -3283,9 +3478,9 @@ namespace WeaponConfig
         return MatchUnlessExcluded(AimDownSightRules, Feature::AimDownSight, Base, Instance).has_value();
     }
 
-    bool MatchSlide(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
+    std::optional<SlideRule> MatchSlide(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
     {
-        return MatchUnlessExcluded(SlideRules, Feature::Slide, Base, Instance).has_value();
+        return MatchUnlessExcluded(SlideRules, Feature::Slide, Base, Instance);
     }
 
     std::optional<FireLastRule> MatchFireLast(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
@@ -3488,6 +3683,39 @@ namespace WeaponConfig
         return MatchBallistics(QuickReloadRules, Feature::QuickReload, Base, Instance);
     }
 
+    std::optional<ViewmodelInertiaRule> MatchViewmodelInertia(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
+    {
+        if (!Base)
+            return ViewmodelInertiaRule{};
+
+        if (IsExcluded(Feature::ViewmodelInertia, Base, Instance))
+            return std::nullopt;
+
+        return MatchUnlessExcluded(ViewmodelInertiaRules, Feature::ViewmodelInertia, Base, Instance).value_or(ViewmodelInertiaRule{});
+    }
+
+    std::optional<WallProximityRule> MatchWallProximity(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
+    {
+        if (!Base)
+            return WallProximityRule{};
+
+        if (IsExcluded(Feature::WallProximity, Base, Instance))
+            return std::nullopt;
+
+        return MatchUnlessExcluded(WallProximityRules, Feature::WallProximity, Base, Instance).value_or(WallProximityRule{});
+    }
+
+    std::optional<float> MatchHitReaction(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
+    {
+        if (!Base)
+            return 1.0f;
+
+        if (IsExcluded(Feature::HitReaction, Base, Instance))
+            return std::nullopt;
+
+        return MatchUnlessExcluded(HitReactionRules, Feature::HitReaction, Base, Instance).value_or(HitReactionRule{}).Strength;
+    }
+
     bool Excluded(Feature TargetFeature, RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
     {
         return IsExcluded(TargetFeature, Base, Instance);
@@ -3539,7 +3767,8 @@ namespace WeaponConfig
                     Raw = List.SourceOf(Form);
             });
 
-            bool OptionOn = true;
+            bool OptionOn = (Which != Feature::ViewmodelInertia || Settings::ViewmodelInertia()) && (Which != Feature::WallProximity || Settings::WallProximity()) &&
+                            (Which != Feature::HitReaction || Settings::HitReaction());
 
             if (!Raw)
             {
@@ -3566,6 +3795,11 @@ namespace WeaponConfig
                     case Feature::ManualReload:
                         Raw = RuleSource{ .Kind = SourceKind::PlayerOption };
                         OptionOn = Settings::ManualReload();
+                        break;
+                    case Feature::ViewmodelInertia:
+                    case Feature::WallProximity:
+                    case Feature::HitReaction:
+                        Raw = RuleSource{ .Kind = SourceKind::PlayerOption };
                         break;
                     default:
                         break;

@@ -3,97 +3,196 @@ $MWB_Page_Reload	装填
 $MWB_Page_Reload_Summary	膛内留弹、剩余弹药与手动装填。
 $MWB_Group_Reload	装填
 $MWB_Option_BulletInChamber	膛内留弹
-$MWB_Option_BulletInChamber_Info	弹匣还有余弹时换弹，装填量为弹匣容量加膛内的 1 发。空仓装填时只装满弹匣。逐发装填武器、单发武器、核融合核心和排除列表中的武器（如左轮手枪）不适用。
+$MWB_Option_BulletInChamber_Info	弹匣还有余弹时换弹，膛内保留一发，装填量为弹匣容量加一。空仓装填只装满弹匣。逐发装填武器、单发武器、核融合核心和排除列表中的武器（如左轮手枪）不适用。
 $MWB_Option_BulletInChamberTacticalOnly	仅限战术换弹
-$MWB_Option_BulletInChamberTacticalOnly_Info	只有支持第一人称战术换弹的武器才能额外保留 1 发。
+$MWB_Option_BulletInChamberTacticalOnly_Info	仅支持第一人称战术换弹的武器可额外保留一发。
 $MWB_Option_DropUnspentAmmo	换弹时丢弃余弹
-$MWB_Option_DropUnspentAmmo_Info	换弹时将弹匣内剩余的弹药合并为一组丢在地上。开启膛内留弹时保留膛内的 1 发。
+$MWB_Option_DropUnspentAmmo_Info	换弹时将弹匣内剩余的弹药丢在地上。启用膛内留弹时，膛内的一发仍会保留。
 $MWB_Option_ManualReload	手动装填
-$MWB_Option_ManualReload_Info	只有按下装填键才会装填。打空弹匣后不会自动装填，扣动扳机只会空击。
+$MWB_Option_ManualReload_Info	只有按下装填键才会装填。弹匣打空后扣动扳机会播放空击音效。
 $MWB_Page_Weapons	武器
-$MWB_Page_Weapons_Summary	空仓挂机、射击模式切换、瞄准与战斗。
+$MWB_Page_Weapons_Summary	空仓挂机、射击模式切换、武器惯性、靠墙收枪、受击反馈、原版武器动作、瞄准与战斗。
 $MWB_Group_Weapon	武器
 $MWB_Option_SlideLock	空仓挂机
-$MWB_Option_SlideLock_Info	弹匣打空后，套筒或枪机会保持在后方。具体骨骼由武器 JSON 指定。
+$MWB_Option_SlideLock_Info	弹匣打空后，套筒或枪机会保持在后方。仅对已配置此功能的武器生效。
 $MWB_Option_FireModeSwitch	切换射击模式
-$MWB_Option_FireModeSwitch_Info	在全自动与半自动之间切换，选择随存档保存。关闭后，读档时恢复武器改装件指定的模式。下次启动游戏时生效。
+$MWB_Option_FireModeSwitch_Info	在全自动与半自动之间切换，选择随存档保存。关闭后读档会将所有武器恢复到原有射击模式。更改将在下次启动游戏时生效。
 $MWB_Option_FireModeEveryGun	所有枪械均可切换射击模式（实验性）
-$MWB_Option_FireModeEveryGun_Info	未配置射击模式切换的枪械也可使用快捷键立即切换，不播放动画。每半秒最多切换一次。
+$MWB_Option_FireModeEveryGun_Info	允许未适配的枪械即时切换射击模式，不播放动画，每半秒最多切换一次。此功能尚处于实验阶段。
 $MWB_Option_FullEquipOnSwitch	切换武器时播放完整装备动画
-$MWB_Option_FullEquipOnSwitch_Info	持械切换武器时播放完整装备动画，取代快速装备动画。
+$MWB_Option_FullEquipOnSwitch_Info	切换武器时播放完整装备动画，替代快速装备动画。
+$MWB_Group_ViewmodelInertia	武器惯性
+$MWB_Option_ViewmodelInertia	武器惯性
+$MWB_Option_ViewmodelInertia_Info	第一人称下，武器会随视角转动、移动、起跳和落地平滑摆动。仅改变视觉效果，不影响射击方向。
+$MWB_Option_ViewmodelInertiaTurning	转动视角时的偏移
+$MWB_Option_ViewmodelInertiaTurning_Info	转动视角时武器的偏移幅度。负值让武器滞后于视角，正值让武器超前，设为 0 则关闭此效果。
+$MWB_Option_ViewmodelInertiaTurningTilt	转动视角时的倾斜
+$MWB_Option_ViewmodelInertiaTurningTilt_Info	左右转动视角时武器的倾斜幅度。正值向转动方向倾斜，负值向反方向倾斜，设为 0 则关闭此效果。
+$MWB_Option_ViewmodelInertiaMovement	移动时的偏移
+$MWB_Option_ViewmodelInertiaMovement_Info	行走时武器的偏移幅度。负值让武器滞后于移动，正值让武器超前，设为 0 则关闭此效果。
+$MWB_Option_ViewmodelInertiaMovementTilt	移动时的倾斜
+$MWB_Option_ViewmodelInertiaMovementTilt_Info	横向移动时武器的倾斜幅度。正值向移动方向倾斜，负值向反方向倾斜，设为 0 则关闭此效果。
+$MWB_Option_ViewmodelInertiaFalling	跳跃与落地
+$MWB_Option_ViewmodelInertiaFalling_Info	起跳、下落和落地时武器的偏移幅度。负值使武器在下落时上抬、落地时下沉，正值效果相反。设为 0 则关闭此效果。
+$MWB_Option_ViewmodelInertiaAiming	瞄准时
+$MWB_Option_ViewmodelInertiaAiming_Info	瞄准时保留的惯性比例。武器摆动会使瞄具偏离屏幕中心，设为 0 可保持瞄具稳定。
+$MWB_Option_ViewmodelInertiaSprinting	冲刺时
+$MWB_Option_ViewmodelInertiaSprinting_Info	冲刺和滑铲时保留的惯性比例。
+$MWB_Option_ViewmodelInertiaReloading	装填时
+$MWB_Option_ViewmodelInertiaReloading_Info	装填、投掷手榴弹和枪托打击时保留的惯性比例。
+$MWB_Option_ViewmodelInertiaInspecting	检视时
+$MWB_Option_ViewmodelInertiaInspecting_Info	检视武器或检查弹药时保留的惯性比例。
+$MWB_Option_ViewmodelInertiaSmoothness	平滑度
+$MWB_Option_ViewmodelInertiaSmoothness_Info	设为 0 时武器迅速跟上动作，设为 1 时跟随缓慢，漂浮感更明显。
+$MWB_Group_WallProximity	靠墙收枪
+$MWB_Option_WallProximity	靠墙收枪
+$MWB_Option_WallProximity_Info	第一人称下，靠近墙壁或物体时武器会向后收，仍可正常射击。靠近角色时不会触发。
+$MWB_Option_WallProximityDistance	额外距离
+$MWB_Option_WallProximityDistance_Info	枪口与墙面的距离小于此值时开始收枪。武器长度会自动测量。
+$MWB_Option_WallProximityPullBack	后收距离
+$MWB_Option_WallProximityPullBack_Info	武器向后收起的最大距离。数值过大可能露出手臂模型的末端。
+$MWB_Option_WallProximityRaise	上下偏转
+$MWB_Option_WallProximityRaise_Info	紧贴物体时武器向上（正值）或向下（负值）偏转的角度。
+$MWB_Option_WallProximityTurn	左右偏转
+$MWB_Option_WallProximityTurn_Info	紧贴物体时武器向右（正值）或向左（负值）偏转的角度。
+$MWB_Option_WallProximityTilt	倾斜角度
+$MWB_Option_WallProximityTilt_Info	紧贴物体时武器向右（正值）或向左（负值）倾斜的角度。
+$MWB_Option_WallProximityAiming	瞄准时
+$MWB_Option_WallProximityAiming_Info	瞄准时保留的收枪幅度比例。设为 0 可保持瞄具稳定。
+$MWB_Option_WallProximitySprinting	冲刺时
+$MWB_Option_WallProximitySprinting_Info	冲刺和滑铲时保留的收枪幅度比例。
+$MWB_Option_WallProximityReloading	装填时
+$MWB_Option_WallProximityReloading_Info	装填、投掷手榴弹和枪托打击时保留的收枪幅度比例。
+$MWB_Option_WallProximityInspecting	检视时
+$MWB_Option_WallProximityInspecting_Info	检视武器或检查弹药时保留的收枪幅度比例。
+$MWB_Option_WallProximitySmoothness	平滑度
+$MWB_Option_WallProximitySmoothness_Info	设为 0 时武器反应迅速，设为 1 时动作缓慢平滑。
+$MWB_Group_HitReaction	受击反馈
+$MWB_Option_HitReaction	受击反馈
+$MWB_Option_HitReaction_Info	第一人称下，受到攻击时武器会向远离攻击来源的方向偏移。中毒、辐射、流血和摔落伤害不会触发。
+$MWB_Option_HitReactionPush	推移距离
+$MWB_Option_HitReactionPush_Info	受击时武器被推开的距离。
+$MWB_Option_HitReactionRotation	偏转幅度
+$MWB_Option_HitReactionRotation_Info	受击时武器偏离攻击方向的幅度。
+$MWB_Option_HitReactionTilt	倾斜幅度
+$MWB_Option_HitReactionTilt_Info	从侧面受到攻击时武器的倾斜幅度。
+$MWB_Option_HitReactionWeakest	轻微受击
+$MWB_Option_HitReactionWeakest_Info	受到最轻攻击时的反馈强度。强度随伤害提高，单次攻击扣除四分之一生命值时达到 1。
+$MWB_Option_HitReactionExplosions	爆炸
+$MWB_Option_HitReactionExplosions_Info	爆炸相对于其他攻击的反馈强度。
+$MWB_Option_HitReactionShake	爆炸震动
+$MWB_Option_HitReactionShake_Info	爆炸后武器短暂震动的幅度。设为 0 则关闭此效果。
+$MWB_Option_HitReactionBlocking	格挡时
+$MWB_Option_HitReactionBlocking_Info	成功格挡攻击时保留的受击反馈比例。
+$MWB_Option_HitReactionPowerArmor	穿戴动力装甲时
+$MWB_Option_HitReactionPowerArmor_Info	穿戴动力装甲时保留的受击反馈比例。
+$MWB_Option_HitReactionAiming	瞄准时
+$MWB_Option_HitReactionAiming_Info	瞄准时保留的受击反馈比例。
+$MWB_Option_HitReactionSprinting	冲刺时
+$MWB_Option_HitReactionSprinting_Info	冲刺和滑铲时保留的受击反馈比例。
+$MWB_Option_HitReactionReloading	装填时
+$MWB_Option_HitReactionReloading_Info	装填、投掷手榴弹和枪托打击时保留的受击反馈比例。
+$MWB_Option_HitReactionInspecting	检视时
+$MWB_Option_HitReactionInspecting_Info	检视武器或检查弹药时保留的受击反馈比例。
+$MWB_Option_HitReactionSmoothness	平滑度
+$MWB_Option_HitReactionSmoothness_Info	设为 0 时反馈迅速强烈，设为 1 时反馈缓慢柔和。
+$MWB_Group_VanillaMovement	原版武器动作
+$MWB_Option_VanillaTurning	转动视角时
+$MWB_Option_VanillaTurning_Info	转动视角时保留的原版武器摆动比例。设为 0 则关闭此效果。
+$MWB_Option_VanillaTurningAiming	瞄准并转动视角时
+$MWB_Option_VanillaTurningAiming_Info	瞄准并转动视角时保留的原版武器摆动比例。
+$MWB_Option_VanillaStopping	停止移动时的震动
+$MWB_Option_VanillaStopping_Info	停止移动、落地或完成部分动作时的原版武器震动。
+$MWB_Option_VanillaCrouching	蹲伏时的震动
+$MWB_Option_VanillaCrouching_Info	蹲下和起身时的原版武器震动。
+$MWB_Option_VanillaJumping	跳跃时
+$MWB_Option_VanillaJumping_Info	起跳、下落和落地时保留的原版武器摆动比例。设为 0 则关闭此效果。
+$MWB_Option_VanillaGunDown	靠近物体时放低武器
+$MWB_Option_VanillaGunDown_Info	靠近物体时自动放低武器。关闭后也会停用原版瞄准时在墙角侧身探出的动作。与人交谈时仍会放低武器。
+$MWB_Features_ViewmodelInertia	武器惯性
+$MWB_Features_ViewmodelInertia_Info	第一人称下，武器会随视角转动、移动、起跳和落地平滑摆动。
+$MWB_Features_WallProximity	靠墙收枪
+$MWB_Features_WallProximity_Info	第一人称下，靠近墙壁或物体时武器会向后收。
+$MWB_Features_HitReaction	受击反馈
+$MWB_Features_HitReaction_Info	第一人称下，受到攻击时武器会向远离攻击来源的方向偏移。
+$MWB_Features_VanillaMovement	原版武器动作
+$MWB_Features_VanillaMovement_Info	可减弱或关闭转动视角、停止移动、蹲伏和跳跃时的原版武器动作，也可关闭靠近物体时自动放低武器的动作。
+$MWB_Feature_ViewmodelInertia	武器惯性
+$MWB_Feature_WallProximity	靠墙收枪
+$MWB_Feature_HitReaction	受击反馈
 $MWB_Group_Aiming	瞄准
 $MWB_Option_SightedFireJiggle	瞄准射击抖动
-$MWB_Option_SightedFireJiggle_Info	第一人称瞄准射击时，每次开火后武器都会轻微抖动，效果与原版相同。
+$MWB_Option_SightedFireJiggle_Info	第一人称瞄准射击时，每次开火后武器都会产生原版的轻微震动。
 $MWB_Option_AimWobbleVanillaScopes	普通瞄准镜晃动
 $MWB_Option_AimWobbleVanillaScopes_Info	使用原版瞄准镜时准星会晃动，按住屏息键（Alt / L3）可稳定准星。
 $MWB_Option_AimWobble3DScopes	3D 瞄准镜晃动
-$MWB_Option_AimWobble3DScopes_Info	为 See Through Scopes 等模组的 3D 瞄准镜启用相同的晃动效果。
+$MWB_Option_AimWobble3DScopes_Info	使用 See Through Scopes 等模组提供的 3D 瞄准镜时，准星也会晃动。
 $MWB_Option_AimWobbleNoScope	无瞄准镜时晃动
-$MWB_Option_AimWobbleNoScope_Info	机械瞄具和反射式瞄具也会像 3D 瞄准镜一样晃动。原版没有此效果。
+$MWB_Option_AimWobbleNoScope_Info	为原版没有瞄准晃动的机械瞄具和反射式瞄具启用晃动效果。
 $MWB_Option_HoldBreathCenters	屏息时准星回中
-$MWB_Option_HoldBreathCenters_Info	屏息时晃动会在半秒内逐渐消失，准星回到中央。松开后逐渐恢复。关闭时沿用原版效果，准星停在当前位置。建议搭配无瞄准镜时晃动使用。
+$MWB_Option_HoldBreathCenters_Info	屏息时准星在半秒内平滑回到中心，松开后恢复晃动。原版只会让准星停在当前位置。使用无瞄准镜晃动时建议开启。
 $MWB_Option_ViewmodelZoomMatchesWorld	武器与场景同步缩放
-$MWB_Option_ViewmodelZoomMatchesWorld_Info	武器与场景视野不同时，瞄准放大会让武器、瞄准镜和场景按相同比例缩放。关闭时沿用原版效果，场景视野较大时武器会过度放大。两种视野相同时无差异。
+$MWB_Option_ViewmodelZoomMatchesWorld_Info	修复场景视野大于武器视野时，瞄准会过度放大武器和瞄准镜的问题。两者相同时无影响。
 $MWB_Group_Combat	战斗
 $MWB_Option_HoldBlock	按住格挡
-$MWB_Option_HoldBlock_Info	使用近战武器时，按住格挡键可持续格挡。移动速度降低 50%，行动点数停止恢复。
+$MWB_Option_HoldBlock_Info	使用近战武器时，按住格挡键可持续格挡。格挡期间移动速度降低 50%，行动点数停止恢复。
 $MWB_Option_FireWhileSprinting	冲刺时射击
-$MWB_Option_FireWhileSprinting_Info	第一人称持枪冲刺时可以开火，射击后自动继续冲刺。
+$MWB_Option_FireWhileSprinting_Info	第一人称冲刺时可开火，射击后立即恢复冲刺。
 $MWB_Option_FusionCharge	蓄力完成时自动射击
-$MWB_Option_FusionCharge_Info	按住扳机蓄力的武器会在蓄满后自动开火，提前松开则取消射击。
+$MWB_Option_FusionCharge_Info	按住扳机蓄力的武器会在蓄满后自动开火，效果类似《命运 2》的融合步枪。提前松开扳机会取消射击。
 $MWB_Option_SemiAutoHold	按住扳机连续射击（半自动）
-$MWB_Option_SemiAutoHold_Info	使用半自动枪械时，按住扳机会以武器允许的最快速度连续射击。
+$MWB_Option_SemiAutoHold_Info	使用半自动枪械时，按住扳机即可连续射击，无需反复按键。
 $MWB_Page_Movement	移动
 $MWB_Page_Movement_Summary	战术冲刺、滑铲、潜行碰撞与冲刺视角。
 $MWB_Group_TacticalSprint	战术冲刺
 $MWB_Option_TacticalSprint	战术冲刺
-$MWB_Option_TacticalSprint_Info	第一人称冲刺时再次按下冲刺键可进入战术冲刺，速度更快，消耗的行动点数也更多。
+$MWB_Option_TacticalSprint_Info	冲刺时再次按下冲刺键可进入战术冲刺，速度更快，消耗更多行动点数。
 $MWB_Option_TacticalSprintSpeed	速度
 $MWB_Option_TacticalSprintSpeed_Info	战术冲刺速度相对于普通冲刺的倍率。
 $MWB_Option_TacticalSprintActionPoints	行动点数消耗
-$MWB_Option_TacticalSprintActionPoints_Info	战术冲刺消耗的行动点数或动力装甲电量相对于普通冲刺的倍率。
+$MWB_Option_TacticalSprintActionPoints_Info	战术冲刺消耗的行动点数相对于普通冲刺的倍率。穿戴动力装甲时改为消耗核融合核心的电量。
 $MWB_Option_TacticalSprintAnimation	动画速度
-$MWB_Option_TacticalSprintAnimation_Info	未配备专用战术冲刺动画的武器使用此冲刺动画速度。
+$MWB_Option_TacticalSprintAnimation_Info	武器没有专用战术冲刺动画时，原有冲刺动画的播放速度。
 $MWB_Option_TacticalSprintOnlyDrains	仅战术冲刺消耗行动点数
-$MWB_Option_TacticalSprintOnlyDrains_Info	普通冲刺不消耗行动点数，穿着动力装甲时也一样。经过原版延迟后，行动点数会以较低速度恢复。战术冲刺耗尽行动点数时仍会疲劳。
+$MWB_Option_TacticalSprintOnlyDrains_Info	普通冲刺不再消耗行动点数，穿戴动力装甲时也一样，但冲刺时恢复较慢。战术冲刺耗尽行动点数仍会引发疲劳。
 $MWB_Option_TacticalSprintRegen	冲刺时行动点数恢复速度
-$MWB_Option_TacticalSprintRegen_Info	仅战术冲刺消耗行动点数时，普通冲刺期间保留的恢复速率比例。0 为不恢复，1 为正常恢复。
+$MWB_Option_TacticalSprintRegen_Info	仅战术冲刺消耗行动点数时，普通冲刺期间的行动点数恢复速度。0 为不恢复，1 为正常速度。
 $MWB_Group_Slide	滑铲
 $MWB_Option_Slide	滑铲
-$MWB_Option_Slide_Info	第一人称冲刺时按潜行键可向前滑铲。开始后短时间内无法瞄准、射击、装填或起身，之后再按潜行键即可起身。
+$MWB_Option_Slide_Info	第一人称冲刺时蹲下可向前滑铲。刚开始时无法瞄准、开火、装填或起身，之后再次蹲伏即可起身。
 $MWB_Option_SlideDuration	持续时间
 $MWB_Option_SlideDuration_Info	滑铲持续的秒数。
 $MWB_Option_SlideCommittedTime	动作锁定时间
-$MWB_Option_SlideCommittedTime_Info	滑铲开始后无法瞄准、射击、装填或起身的秒数，最长为滑铲持续时间。
+$MWB_Option_SlideCommittedTime_Info	滑铲开始后无法瞄准、开火、装填或起身的时间（秒），不能超过滑铲持续时间。
 $MWB_Option_SlideSpeed	速度
 $MWB_Option_SlideSpeed_Info	滑铲初速度相对于开始前冲刺速度的倍率。
 $MWB_Option_SlideSlopeSpeed	下坡速度
-$MWB_Option_SlideSlopeSpeed_Info	下坡越陡，滑铲加速越快。此值为相对初速度的最高倍率。下坡加速期间可超过滑铲持续时间，上坡则会结束滑铲。
+$MWB_Option_SlideSlopeSpeed_Info	下坡会加快并延长滑铲，坡度越陡加速越快。此值为最高速度相对于滑铲初速度的倍率。上坡会结束滑铲。
 $MWB_Option_SlideUphillGrace	上坡宽限期
-$MWB_Option_SlideUphillGrace_Info	从滑铲开始算起，上坡不会中断滑铲的时间占总时长的比例。
+$MWB_Option_SlideUphillGrace_Info	从滑铲开始算起，允许上坡而不中断滑铲的时长占比。
 $MWB_Option_SlideSteerResistance	转向阻力
-$MWB_Option_SlideSteerResistance_Info	滑铲时用左右键调整方向。0 为立即转向，1 为保持初始方向。
+$MWB_Option_SlideSteerResistance_Info	滑铲时向左右转向的阻力。0 为立即转向，1 为保持起始方向。
 $MWB_Group_Crouch	潜行
 $MWB_Option_CrouchCollision	潜行碰撞
-$MWB_Option_CrouchCollision_Info	蹲下时降低碰撞体高度，可从低矮障碍物下方通过。空间不足时会保持蹲姿。关闭时沿用原版站立高度。
+$MWB_Option_CrouchCollision_Info	蹲下时降低碰撞体高度，使玩家能通过低矮障碍物。上方空间足够时才能起身。原版在蹲下时仍保持站立的碰撞高度。
 $MWB_Group_Camera	视角
 $MWB_Option_ThirdPersonSprintFOV	第三人称冲刺视野
-$MWB_Option_ThirdPersonSprintFOV_Info	第三人称冲刺时扩大视野。
+$MWB_Option_ThirdPersonSprintFOV_Info	第三人称冲刺时扩大视野的原版效果。
 $MWB_Page_Interface	界面
 $MWB_Page_Interface_Summary	武器状态显示与弹药检查。
 $MWB_Group_HUD	抬头显示
 $MWB_Option_WeaponHUD	武器状态显示
-$MWB_Option_WeaponHUD_Info	用武器信息栏替换原版弹药计数器，显示武器名称、弹药、射击模式、手榴弹和弹匣数量。
+$MWB_Option_WeaponHUD_Info	用武器信息栏替换原版弹药计数器，显示武器名称、弹药、射击模式、手榴弹和弹匣内的余弹数量。
 $MWB_Option_WeaponHUDAlwaysVisible	始终显示
-$MWB_Option_WeaponHUDAlwaysVisible_Info	持枪时武器信息栏不再自动淡出。收起武器或游戏隐藏弹药计数器时（如穿着动力装甲）仍会隐藏。
+$MWB_Option_WeaponHUDAlwaysVisible_Info	持枪时武器信息栏不再自动淡出。收起武器或游戏隐藏弹药计数器时（如穿戴动力装甲）仍会隐藏。
 $MWB_Option_AmmoCheckEveryGun	所有枪械均可检查弹药
-$MWB_Option_AmmoCheckEveryGun_Info	未配置弹药检查动画的枪械也能检查弹药，仅显示弹匣余量。
+$MWB_Option_AmmoCheckEveryGun_Info	没有弹药检查动画的枪械也能检查弹药，仅显示弹匣内的余弹量。
 $MWB_Page_Debug	调试
 $MWB_Page_Debug_Summary	供模组作者使用的详细日志。
 $MWB_Group_ModAuthors	模组作者
 $MWB_Option_VerboseLog	详细日志
-$MWB_Option_VerboseLog_Info	将各功能的执行步骤写入 Documents\My Games\Fallout4\F4SE 下的 MWB.log，供模组作者测试武器。
-$MWB_Home_About	全面调整《辐射 4》第一人称与第三人称武器行为。设置即时生效并保存到 Data\F4SE\Plugins\MWB_Custom.ini。各武器启用的功能由 Data\F4SE\Plugins\MWB 中的 JSON 文件指定。
+$MWB_Option_VerboseLog_Info	将 MWB 的详细运行信息写入 Documents\My Games\Fallout4\F4SE 下的 MWB.log，供测试武器或反馈问题时使用。
+$MWB_Home_About	为武器模组提供多种射击和动作功能。设置即时应用并保存到 Data\F4SE\Plugins\MWB_Custom.ini。Data\F4SE\Plugins\MWB 中的 JSON 文件指定每种武器启用的功能。
 $MWB_Home_Version	版本
 $MWB_Home_GameRuntime	游戏运行时版本
 $MWB_Common_On	开
@@ -105,13 +204,13 @@ $MWB_Category_Authors	模组作者
 $MWB_Page_Home	首页
 $MWB_Page_Home_Summary	版本、游戏运行时与相关链接。
 $MWB_Page_Features	功能一览
-$MWB_Page_Features_Summary	查看现代武器行为的全部功能。
+$MWB_Page_Features_Summary	查看 MWB 的全部功能。
 $MWB_Page_Exclusions	排除列表
-$MWB_Page_Exclusions_Summary	按武器或关键词禁用特定功能。
+$MWB_Page_Exclusions_Summary	为指定武器或带有指定关键词的武器禁用功能。
 $MWB_Common_WeaponInHand	当前武器
-$MWB_Page_WeaponInHand_Summary	查看现代武器行为读取的当前武器信息。
+$MWB_Page_WeaponInHand_Summary	查看 MWB 读取到的当前武器信息。
 $MWB_Page_AnimationReplacer	动画替换
-$MWB_Page_AnimationReplacer_Summary	查看替换规则、当前满足的条件和各动画片段的播放记录。
+$MWB_Page_AnimationReplacer_Summary	查看替换规则、当前满足的条件和实际播放的动画。
 $MWB_Page_Log	日志
 $MWB_Page_Log_Summary	实时查看和搜索 MWB.log。
 $MWB_Page_Changelog	更新日志
@@ -122,89 +221,89 @@ $MWB_Hotkey_SwitchFireMode	切换射击模式
 $MWB_Hotkey_LowerWeapon	放低或举起武器
 $MWB_FeatureGroup_Reload	装填
 $MWB_Features_LoopedReload	逐发装填
-$MWB_Features_LoopedReload_Info	霰弹枪等逐发装填的武器会重复装填，直到弹匣装满或手动中止，效果与《辐射 76》相同。
+$MWB_Features_LoopedReload_Info	逐发装填武器会反复播放装填动作，直到弹匣装满或玩家中断装填。
 $MWB_Features_SightedReload	瞄准装填
-$MWB_Features_SightedReload_Info	瞄准时装填会保持瞄准姿势，并播放武器专用动画。
+$MWB_Features_SightedReload_Info	装填时可保持瞄准。
 $MWB_Features_TacticalReload	战术换弹
-$MWB_Features_TacticalReload_Info	弹匣内有余弹时播放更快的战术换弹动画。
+$MWB_Features_TacticalReload_Info	弹匣仍有余弹时，播放不同的装填动画。
 $MWB_Features_BulletInTheChamber	膛内留弹
-$MWB_Features_BulletInTheChamber_Info	有余弹时换弹，装填量比弹匣容量多 1 发。
+$MWB_Features_BulletInTheChamber_Info	弹匣仍有余弹时换弹，装填量为弹匣容量加一。
 $MWB_Features_DropUnspentAmmo	丢弃余弹
-$MWB_Features_DropUnspentAmmo_Info	换弹时将剩余弹药丢在地上。
+$MWB_Features_DropUnspentAmmo_Info	换弹时将弹匣内剩余的弹药丢在地上。
 $MWB_Features_ManualReload	手动装填
-$MWB_Features_ManualReload_Info	仅装填键可装填，空仓扣动扳机只会空击。
+$MWB_Features_ManualReload_Info	只有按下装填键才会装填。
 $MWB_FeatureGroup_Movement	移动
 $MWB_Features_SprintTransitions	冲刺过渡
-$MWB_Features_SprintTransitions_Info	开始冲刺、停止冲刺以及冲刺时拔出武器的动画。
+$MWB_Features_SprintTransitions_Info	支持自定义冲刺起步、停止和冲刺中装备武器的动画。
 $MWB_Features_TacticalSprint	战术冲刺
-$MWB_Features_TacticalSprint_Info	冲刺时再次按冲刺键可提高速度，同时消耗更多行动点数。
+$MWB_Features_TacticalSprint_Info	冲刺时再次按下冲刺键可加速。
 $MWB_Features_Slide	滑铲
-$MWB_Features_Slide_Info	冲刺时蹲下可向前滑铲，不同地面有各自的音效。下坡延长滑铲，上坡缩短滑铲。
+$MWB_Features_Slide_Info	冲刺时蹲下可向前滑铲。下坡会加速，上坡会结束滑铲。
 $MWB_Features_CrouchCollision	潜行碰撞
-$MWB_Features_CrouchCollision_Info	蹲下时降低碰撞体高度，可通过低矮障碍。空间不足时会保持蹲姿。
+$MWB_Features_CrouchCollision_Info	蹲下时降低碰撞体高度，可通过低矮障碍物。
 $MWB_Features_ThirdPersonSprintFieldOfView	第三人称冲刺视野
 $MWB_Features_ThirdPersonSprintFieldOfView_Info	第三人称冲刺时扩大视野。
 $MWB_Features_FullEquipOnWeaponSwitch	切换武器时播放完整装备动画
 $MWB_Features_FullEquipOnWeaponSwitch_Info	切换武器时播放完整装备动画，取代快速装备动画。
 $MWB_FeatureGroup_Weapon	武器
 $MWB_Features_InspectAmmoCheckAndSpecialAttack	检视、弹药检查与特殊攻击
-$MWB_Features_InspectAmmoCheckAndSpecialAttack_Info	通过快捷键或脚本播放动画。弹药检查会显示弹匣余量。
+$MWB_Features_InspectAmmoCheckAndSpecialAttack_Info	可通过快捷键或模组脚本调用专用动画。检查弹药时还会显示弹匣内的余弹量。
 $MWB_Features_FireModeSwitch	切换射击模式
-$MWB_Features_FireModeSwitch_Info	在全自动与半自动之间切换，各模式有独立的动画和姿势。选择随存档保存。
+$MWB_Features_FireModeSwitch_Info	播放自定义动画，在全自动与半自动之间切换。
 $MWB_Features_SlideLock	空仓挂机
-$MWB_Features_SlideLock_Info	弹匣打空后套筒或枪机保持在后方，直到重新装填。
+$MWB_Features_SlideLock_Info	弹匣打空后，套筒或枪机会保持在后方。
 $MWB_Features_LastShot	最后一发
-$MWB_Features_LastShot_Info	射出弹匣中最后一发时播放专用动画。
+$MWB_Features_LastShot_Info	发射弹匣中最后一发时播放专用射击动画。
 $MWB_Features_AimInAndAimOut	进入与退出瞄准
-$MWB_Features_AimInAndAimOut_Info	举起和放下瞄具的动画。
+$MWB_Features_AimInAndAimOut_Info	支持自定义进入和退出瞄准的动画。
 $MWB_Features_LowerAndRaiseTheWeapon	放低与举起武器
-$MWB_Features_LowerAndRaiseTheWeapon_Info	使用快捷键放低或重新举起武器。
+$MWB_Features_LowerAndRaiseTheWeapon_Info	可用快捷键放低或举起武器。
 $MWB_Features_ActionsCutTheEquip	动作中断拔枪
-$MWB_Features_ActionsCutTheEquip_Info	第一人称下，射击、瞄准、枪托打击、投掷手榴弹、装填或武器动作可提前结束拔枪动画。拔枪时也可跳跃和冲刺。
+$MWB_Features_ActionsCutTheEquip_Info	无需等待装备动画结束即可开火、瞄准、枪托打击或装填。
 $MWB_Features_SightedFireJiggle	瞄准射击抖动
-$MWB_Features_SightedFireJiggle_Info	瞄准射击时，每次开火后武器都会轻微抖动。
+$MWB_Features_SightedFireJiggle_Info	瞄准射击时，每次开火后武器都会产生原版的轻微震动。
 $MWB_Features_WeaponZoomMatchesTheWorld	武器与场景同步缩放
-$MWB_Features_WeaponZoomMatchesTheWorld_Info	即使武器视野不同，瞄准时武器和瞄准镜也会与场景按相同比例放大。
+$MWB_Features_WeaponZoomMatchesTheWorld_Info	修复场景视野与武器视野不同时，瞄准会过度放大武器和瞄准镜的问题。
 $MWB_Features_AimSwayAndHoldBreath	瞄准晃动与屏息
-$MWB_Features_AimSwayAndHoldBreath_Info	瞄准时准星会晃动，屏息可稳定准星。支持原版与 3D 瞄准镜，也可为无镜瞄具启用。
+$MWB_Features_AimSwayAndHoldBreath_Info	瞄准时准星会晃动，屏息可稳定准星。支持原版瞄准镜、3D 瞄准镜和无瞄准镜的武器。
 $MWB_FeatureGroup_Combat	战斗
 $MWB_Features_HoldToBlock	按住格挡
 $MWB_Features_HoldToBlock_Info	使用近战武器时，按住格挡键可持续格挡。
 $MWB_Features_FireWhileSprinting	冲刺时射击
-$MWB_Features_FireWhileSprinting_Info	射击不会中断冲刺。
+$MWB_Features_FireWhileSprinting_Info	冲刺时可开火。
 $MWB_Features_FireChargedShotOnFullCharge	蓄力完成时自动射击
-$MWB_Features_FireChargedShotOnFullCharge_Info	蓄力武器蓄满后自动开火。
+$MWB_Features_FireChargedShotOnFullCharge_Info	蓄力武器在蓄满后自动开火，效果类似《命运 2》的融合步枪。
 $MWB_Features_HoldToFireSemiAutomatic	按住扳机连续射击（半自动）
 $MWB_Features_HoldToFireSemiAutomatic_Info	半自动枪械按住扳机即可连续射击。
 $MWB_FeatureGroup_Animation	动画
 $MWB_Features_AnimationReplacer	动画替换
-$MWB_Features_AnimationReplacer_Info	满足弹药、瞄准、移动、特殊能力等条件时，为动画片段换用其他文件。
+$MWB_Features_AnimationReplacer_Info	根据条件实时替换动画，功能类似《上古卷轴 5》的 Open Animation Replacer。
 $MWB_Features_ArmAnimations	手臂动画
-$MWB_Features_ArmAnimations_Info	持械时单独播放一侧手臂的动画，例如左手使用治疗针。
+$MWB_Features_ArmAnimations_Info	只使用一侧手臂播放动画，持械的手仍留在画面中，例如用左手注射治疗针。
 $MWB_Features_AnimationAnnotations	动画注释
-$MWB_Features_AnimationAnnotations_Info	通过动画让武器或左手发射其他弹药、使用物品、施放法术或发送自定义事件。
+$MWB_Features_AnimationAnnotations_Info	模组可以在动画中发射指定弹药、使用物品或施放法术。
 $MWB_Features_QuickReload	快速装填
 $MWB_Features_QuickReload_Info	弹匣中的剩余弹药越少，装填速度越快。
 $MWB_Features_Overpenetration	弹丸穿透
-$MWB_Features_Overpenetration_Info	弹丸最多可连续穿透三个目标，遇到墙壁就会停止。
+$MWB_Features_Overpenetration_Info	弹丸最多可连续命中三个目标，遇墙停止。
 $MWB_Features_Ricochet	跳弹
-$MWB_Features_Ricochet_Info	弹丸击中墙壁或地面后可反弹一次，反弹后的伤害减半。
+$MWB_Features_Ricochet_Info	弹丸击中墙壁或地面后可反弹一次，造成一半伤害。
 $MWB_Features_InstantHit	即时命中
-$MWB_Features_InstantHit_Info	原本会附着在命中位置的弹射物可像子弹一样瞬间命中，无需飞行时间。
+$MWB_Features_InstantHit_Info	命中后会留在落点的投射物可像子弹一样立即命中。
 $MWB_Features_ThirdPersonFixes	第三人称修复
-$MWB_Features_ThirdPersonFixes_Info	修复原版第三人称装填动画、枪机动作时机和全自动射速。
+$MWB_Features_ThirdPersonFixes_Info	修复第三人称下与装填、栓动武器和全自动射速有关的原版问题。
 $MWB_FeatureGroup_Interface	界面
 $MWB_Features_WeaponHUD	武器状态显示
-$MWB_Features_WeaponHUD_Info	用武器信息栏替换弹药计数器，显示名称、弹药、射击模式、手榴弹和弹匣。
+$MWB_Features_WeaponHUD_Info	用武器信息栏替换原版弹药计数器，显示更多当前武器信息。
 $MWB_Features_Exclusions	排除列表
 $MWB_Features_Exclusions_Info	在“工具 > 排除列表”中为指定武器或带有指定关键词的所有武器禁用某项功能。
-$MWB_Features_FromWeapons	适用于模组已启用此功能的武器
+$MWB_Features_FromWeapons	适用于已支持此功能的武器
 $MWB_Features_FromMods	适用于使用此功能的模组
 $MWB_Features_AlwaysOn	始终开启
 $MWB_Features_Settings	设置
 $MWB_Features_SettingOn	设置已开启
 $MWB_Features_SettingOff	设置已关闭
-$MWB_Features_About	现代武器行为的全部功能。武器功能由对应模组的 JSON 配置启用，可在设置页面调整。
+$MWB_Features_About	查看 MWB 的全部功能。部分武器功能需要武器模组支持，其余功能可在设置页面调整。
 $MWB_Feature_LoopedReload	逐发装填
 $MWB_Feature_SprintTransitions	冲刺过渡
 $MWB_Feature_SightedReload	瞄准装填
@@ -245,7 +344,7 @@ $MWB_Source_PlayerOption	玩家设置
 $MWB_Exclusions_ThisWeapon	当前武器
 $MWB_Exclusions_Keyword	关键词 {}
 $MWB_Exclusions_NoWeapon	装备武器后可查看其启用的功能。
-$MWB_Exclusions_About	可为当前武器或带有指定关键词的所有武器排除某项功能。修改立即生效，点击“恢复”可重新启用。
+$MWB_Exclusions_About	可为当前武器或带有指定关键词的所有武器禁用某项功能。更改立即生效，选择“恢复”即可重新启用。
 $MWB_Exclusions_ExcludeFor	排除对象
 $MWB_Column_Feature	功能
 $MWB_Column_State	状态
@@ -275,15 +374,15 @@ $MWB_Weapon_Ammo	弹药
 $MWB_Common_Magazine	弹匣
 $MWB_Weapon_MagazineValue	{} / {}（备用 {}）
 $MWB_Weapon_Keywords	相关关键词
-$MWB_Weapon_Keywords_Info	武器的 Anims 关键词，以及 JSON 条目或排除列表使用的关键词。
+$MWB_Weapon_Keywords_Info	武器的 Anims 关键词，以及 JSON 条目或排除规则使用的所有关键词。
 $MWB_Common_None	无。
-$MWB_Weapon_Features_Info	查看为该武器启用各项功能的 JSON 文件与条目。在“工具 > 排除列表”中可禁用功能。
+$MWB_Weapon_Features_Info	查看为该武器启用各项功能的 JSON 文件与条目。可在“工具 > 排除列表”中禁用功能。
 $MWB_Common_AnimationReplacer	动画替换
-$MWB_Weapon_NoRules	没有适用于此武器的 animationReplacements 规则。
-$MWB_Weapon_Rules	共有 {} 条规则适用于此武器。在“模组作者 > 动画替换”中查看当前满足条件的规则。
+$MWB_Weapon_NoRules	当前武器没有适用的 animationReplacements 规则。
+$MWB_Weapon_Rules	当前武器有 {} 条替换规则。在“动画替换”页面可查看当前满足条件的规则。
 $MWB_Weapon_ShowOverlay	显示调试信息
-$MWB_Weapon_ShowOverlay_Info	在游戏画面中显示正在播放的动画片段、替换和动画事件。可在 Dear Modding UI 快捷键管理器中设置“调试信息”快捷键。
-$MWB_Weapon_NoWeapon	装备武器后可查看读取到的武器信息。
+$MWB_Weapon_ShowOverlay_Info	在游戏画面中显示当前动画、动画替换和动画事件。可在 Dear Modding UI 的快捷键管理器中设置快捷键。
+$MWB_Weapon_NoWeapon	装备武器后可查看武器信息。
 $MWB_Replacer_Weight	（权重 {}）
 $MWB_Replacer_Sequential	顺序
 $MWB_Replacer_Random	随机
@@ -292,29 +391,29 @@ $MWB_Replacer_Recheck	播放时重新检查
 $MWB_Replacer_Blend	混合 {} 秒
 $MWB_Replacer_Chance	概率 {}%
 $MWB_Replacer_Graphs	动画图 {}
-$MWB_Replacer_Off	未加载有效的 animationReplacements 规则，模块已关闭。加载规则后会自动开启。
+$MWB_Replacer_Off	未加载有效的 animationReplacements 规则，动画替换模块已关闭。加载有效规则后将自动启用。
 $MWB_Replacer_Rules	规则
 $MWB_Replacer_Files	替换文件
 $MWB_Replacer_Replace	替换动画
-$MWB_Replacer_Replace_Info	关闭后可与原始动画对比。正在播放的片段会在下次播放时切换文件。此设置不会保存，重启游戏后会重新开启。
-$MWB_Replacer_NoConditions	无条件，规则始终生效。
-$MWB_Replacer_NoWeaponGlobal	未手持武器，仅全局规则可生效（未指定武器、关键词或表单列表的条目）。
-$MWB_Replacer_NoRule	没有适用于此武器的规则。
-$MWB_Replacer_NoGlobalRule	没有全局规则。
-$MWB_Replacer_OrderGlobal	依次检查当前武器、包含该武器的表单列表、关键词、包含这些关键词的表单列表，最后检查全局规则。每个片段采用首条满足条件的规则，同时受概率和动画图中文件可用性的限制。
+$MWB_Replacer_Replace_Info	关闭后可对比原始动画。正在播放的动画会在下次开始时更改。此选项不会保存，下次启动游戏时会重新开启。
+$MWB_Replacer_NoConditions	此规则没有条件，始终生效。
+$MWB_Replacer_NoWeaponGlobal	当前未装备武器，只会播放全局规则指定的动画。全局规则不指定武器、关键词或表单列表。
+$MWB_Replacer_NoRule	当前武器没有替换规则。
+$MWB_Replacer_NoGlobalRule	没有全局替换规则。
+$MWB_Replacer_OrderGlobal	依次检查当前武器、包含该武器的表单列表、武器关键词、包含这些关键词的表单列表和全局规则。播放首条满足条件且当前动画图有对应文件的规则。此处不考虑概率。
 $MWB_Replacer_PlaysNow	正在播放
 $MWB_Replacer_EarlierWins	满足条件，但优先采用前面的规则
 $MWB_Replacer_DoesNotPass	未满足条件
 $MWB_Replacer_Options	选项
 $MWB_Replacer_LastPlayed	上次播放
-$MWB_Replacer_NoPlays	尚未播放任何规则涉及的片段。
-$MWB_Column_Clip	片段
+$MWB_Replacer_NoPlays	尚未播放任何涉及替换规则的动画。
+$MWB_Column_Clip	动画
 $MWB_Column_Played	播放内容
 $MWB_Column_When	时间
 $MWB_Replacer_Original	原始动画（没有规则满足条件）
 $MWB_Replacer_SecondsAgo	{} 秒前
 $MWB_Replacer_AllRules	全部规则（已加载 {}，已跳过 {}）
-$MWB_Replacer_Skipped	已跳过（在日志页面搜索相同开头的 MWB.log 行可查看原因）
+$MWB_Replacer_Skipped	以下规则已跳过，可在日志页面搜索相同文本查看原因。
 $MWB_Column_Plays	播放内容
 $MWB_Column_For	适用对象
 $MWB_Column_Where	位置
@@ -328,14 +427,14 @@ $MWB_Log_ManyMatches	至少 {} 条匹配
 $MWB_Log_Matches	{} 条匹配
 $MWB_Overlay_NoWeapon	未装备武器
 $MWB_Overlay_ReplacerPaused	动画替换已暂停
-$MWB_Overlay_Clips	正在播放的片段
+$MWB_Overlay_Clips	当前动画
 $MWB_Overlay_Original	{}：原始动画
 $MWB_Overlay_NoRule	过去 10 秒内未检查任何规则。
 $MWB_Overlay_Events	动画事件
 $MWB_Overlay_NoneYet	暂无。
-$MWB_Overlay_Waiting	等待游戏。
+$MWB_Overlay_Waiting	正在等待游戏……
 $MWB_Overlay_Name	调试信息
-$MWB_Overlay_Summary	游戏中的动画片段、替换与动画事件。
+$MWB_Overlay_Summary	游戏中的动画、替换和动画事件。
 $MWB_Hotkey_DebugOverlay	调试信息（模组作者）
 $MWB_MCM_Pipboy_ammo_switch_reload_animation	Pip-Boy 点击弹药时播放装填动画
 $MWB_MCM_When_enabled_clicking_ammo_in_the_Pip_Boy_plays_a_full_reload_animation_Default_OFF	开启后，在 Pip-Boy 点击切换弹种时会播放完整装填动画；关闭后会立即装入弹匣，不播放装填动画。（默认：关闭）
@@ -362,135 +461,137 @@ $MWB_Hotkey_SwitchSightOMod	切换瞄准镜
 $MWB_Hotkey_SwitchAmmunitionOMod	切换弹种
 $MWB_Hotkey_SwitchUnderbarrelOMod	切换下挂配件
 $MWB_Group_AmmoSwitch	弹药切换轮盘
-$MWB_Change_3.4_1	修复了第三人称下单次射击会触发两次开火事件的问题，部分武器的枪口焰等特效现在只会播放一次。
-$MWB_Change_3.4_2	新增弹丸穿透、跳弹、即时命中和快速装填，由武器模组按需启用。Destiny 2 - Weapon Perks 现已改用这些功能，无需单独的插件。
-$MWB_Change_3.4_3	模组作者可用 MWB.LoadRounds 将备用弹药装入弹匣，用 MWB.NotifyWeaponGraph 向武器自身的行为图发送动画事件。
-$MWB_Change_3.4_4	移除了动态循环功能，包括 MWB_dyn_StartLoop、MWB_dyn_EndLoop 两个动画标记和三个相关脚本接口。此前这些接口无法正常工作，且没有已知模组使用该功能。
-$MWB_Change_3.3_1	滑铲结束后，武器专属动画 WPNSlide 会继续播放至结束。起身、射击、瞄准或装填仍可打断动画。
-$MWB_Change_3.3_2	滑铲撞墙时不再中断，默认时长从 0.6 秒调整为 0.75 秒。
-$MWB_Change_3.3_3	冲刺拔枪时若停止冲刺，将打断 WPNEquipSprinting 并播放停止冲刺动画。武器没有该动画时转入待机或行走。
-$MWB_Change_3.2_1	修复部分骨骼模组导致潜行时镜头缓慢上升的问题。
-$MWB_Change_3.2_2	启用满蓄力自动射击后，高斯步枪等武器开火后即使继续按住扳机，也会关闭本次蓄力的灯光和特效。
-$MWB_Change_3.2_3	武器 HUD 新增“始终显示”，默认关闭。启用后，持枪时界面会持续显示。
-$MWB_Change_3.2_4	MWB.ini 恢复原键名 [WeaponHUD] bEnabled 和 [AimWobble] b3DScopes，保留菜单中的选择。
-$MWB_Change_3.1_1	新增动画标记 MWB_Reload.RemoveShell，作用与 InsertShell 相反，从弹匣取出一发弹药。空弹匣不受影响。
-$MWB_Change_3.1_2	第一人称下，射击、瞄准、枪托攻击、投掷手榴弹、有效装填或武器动作均可打断拔枪，也可在拔出武器（含近战武器）时跳跃和冲刺。
-$MWB_Change_3.1_3	“移动”中的“潜行”新增潜行碰撞开关，默认关闭。部分玩家使用此功能时镜头会缓慢上升。
-$MWB_Change_3.1_4	修复马萨诸塞州议会大厦楼梯等处的隐形触发区域被视为低矮障碍，导致角色无法起身的问题。
-$MWB_Change_3.0_1	近战武器支持 WPNInspect 检视动画，可使用与枪械相同的检视键、快捷键和 MWB.Inspect()。
-$MWB_Change_3.0_2	屏息时取消快速倒放晃动动画，消除镜头抖动。新增“屏息时瞄准回中”，默认关闭，启用后会在半秒内平稳消除晃动，建议搭配无镜晃动使用。此设置取代原有的屏息回中时间。
-$MWB_Change_3.0_3	使用 See Through Scopes 等 3D 瞄准镜时，射击后武器重新保持稳定，不再自动转入瞄准待机动画。此前仅栓动武器如此。
-$MWB_Change_3.0_4	缩放瞄准时，即使武器与场景使用不同视野，武器、瞄准镜和场景也按相同比例放大，修复大视野下过度放大的问题。新增“武器缩放与场景一致”，默认开启。
-$MWB_Change_3.0_5	Dear Modding UI 支持翻译，词表位于 Interface\Translations\lubucake.modern-weapon-behavior_<语言>.txt，原版提供英语和巴西葡萄牙语。
-$MWB_Change_3.0_6	潜行时降低角色碰撞高度，可从低矮障碍下穿过。头顶空间不足时，潜行键、冲刺和跳跃都不会让角色起身。
-$MWB_Change_3.0_7	武器 HUD 和 3D 瞄准镜晃动改为默认关闭，可在设置中启用。
-$MWB_Change_3.0_8	动画替换规则不再强制指定武器。未指定武器、关键词和表单列表的规则也适用于所有武器和徒手动画。
-$MWB_Change_2.9_1	设置菜单从 MCM 迁移到 Dear Modding UI，自动继承旧设置。包括配件切换在内的快捷键需重新绑定。
-$MWB_Change_2.9_2	新增功能列表、排除列表编辑器、更新日志，以及供作者使用的武器信息、实时日志和调试叠加层。
-$MWB_Change_2.9_3	新增动画替换功能。武器模组可按剩余弹药、瞄准、冲刺或特殊能力等条件随机或依次替换动画。
-$MWB_Change_2.9_4	第三人称下，栓动武器与第一人称一致，等待射击动画播放后再拉栓。
-$MWB_Change_2.9_5	动画触发的 MWB_WeaponFireAmmo 射击不再产生后坐力，新增 MWB_WeaponLeftFireAmmo 支持左手开火。
-$MWB_Change_2.9_6	修复聚变式蓄力自行重新开始或过早结束的问题。
-$MWB_Change_2.9_7	下坡滑铲会持续加速，坡度越大速度越快。上坡或撞墙会停止滑铲，滑行时可左右转向。新增下坡速度、上坡宽限时间和转向阻力设置。
-$MWB_Change_2.9_8	新增“仅战术冲刺消耗行动点数”。普通冲刺在动力装甲内外均不消耗行动点数，经过常规延迟后按设定比例恢复，默认 0.33。
-$MWB_Change_2.9_9	使用 3D 瞄准镜或无镜瞄准时，屏息会使准星平滑回中。新增屏息回中时间设置。
-$MWB_Change_2.9_10	作者指南从 F4SE\Plugins\MWB\README.md 移至 ESP 同目录下的 Modern Weapon Behavior - Authors Guide.md。
-$MWB_Change_2.8_1	新增第一人称放低或举起武器的快捷键。
-$MWB_Change_2.8_2	放低武器时，奔跑动画速度随移动速度变化。
-$MWB_Change_2.8_3	战术冲刺时再次按冲刺键会切换到普通冲刺。
-$MWB_Change_2.8_4	瞄准装填结束后直接转入瞄准待机，避免动画混合吞掉第一枪。请让装填动画以瞄准待机姿势结束。
-$MWB_Change_2.7_1	空仓挂机时，隐藏和显示的骨骼随锁定骨骼变化。启用 disableInEmptyReloads 后，空仓装填时骨骼恢复正常，新弹匣不会从手中消失。
-$MWB_Change_2.6_1	修复禁用第三人称冲刺视野后，冲刺中切换到第三人称或收起武器仍改变视野的问题。
-$MWB_Change_2.6_2	新增“满蓄力自动射击”，默认关闭。蓄满后自动射击，提前松开取消，持续按住则再次蓄力。
-$MWB_Change_2.6_3	新增“按住扳机连续半自动射击”，默认关闭。
-$MWB_Change_2.6_4	新增 MWB_dyn_StartLoop 和 MWB_dyn_EndLoop 动画标记，可循环播放任意动画片段，直至 Papyrus 调用结束或解除循环。
-$MWB_Change_2.6_5	修复安装 Tactical Reload 后，动力装甲第一人称瞄准及其他 MWB 功能异常的问题。
-$MWB_Change_2.6_6	修复聚变式蓄力武器自动射击后立即松开扳机会提前开火的问题。
-$MWB_Change_2.6_7	修复启用半自动连续射击后，正常单击会多射一发的问题。
-$MWB_Change_2.5_1	修复旧版游戏安装 See Through Scopes 后读档崩溃的问题。
-$MWB_Change_2.5_2	切换武器时播放完整装备动画的功能现已支持近战武器。
-$MWB_Change_2.5_3	新增实验性选项“所有枪械均可切换射击模式”，默认关闭。无专属切换功能的枪械可用快捷键即时切换，每 0.5 秒最多一次。
-$MWB_Change_2.4_1	循环装填改用 MWB_Reload 标记，InsertShell 装入一发，CallLoop 开始下一轮。同步更新杠杆式步枪修复动画。
-$MWB_Change_2.4_2	未启用 loopedReload 时也可使用 InsertShell。弹匣已满时跳到本轮最后一个 InsertShell。NPC 也支持循环装填。
-$MWB_Change_2.4_3	第三人称支持战术冲刺，速度与第一人称一致。
-$MWB_Change_2.4_4	冲刺跳跃时播放过渡动画并保留战术冲刺状态。
-$MWB_Change_2.4_5	修复使用 See Through Scopes 瞄准拉栓时开头闪烁的问题。
-$MWB_Change_2.4_6	MWB 为游戏加载的所有行为文件添加事件和变量，改善兼容性。随附行为文件从 38 个减少为 7 个，移除动力装甲第一人称根行为文件。
-$MWB_Change_2.4_7	Creation Kit 不再列出手臂动画事件，作者请在 FO4Edit 中设置对应 IDLE 的事件。
-$MWB_Change_2.4_8	修复战术冲刺中射击会退回普通冲刺的问题。
-$MWB_Change_2.4_9	修复 Vanilla Reanimation Project 的战术装填。
-$MWB_Change_2.4_10	冲刺起止动画改为在 0.25 秒内平滑过渡。
-$MWB_Change_2.3_1	修复瞄准拉栓期间或刚结束时开火会播放腰射动画且过渡异常的问题。
-$MWB_Change_2.3_2	修复轻按瞄准键导致循环装填收尾动画跳过的问题。
-$MWB_Change_2.3_3	射击中断循环装填时保留收尾动画。
-$MWB_Change_2.2_1	未锁定的手臂动画可在同一手臂上重新播放，修复快速拾取物品时武器偏向一侧的问题。
-$MWB_Change_2.2_2	启用手动装填后，空弹匣扣动扳机会空击。
-$MWB_Change_2.2_3	默认排除原版双管霰弹枪，修复其可装入三发的问题。
-$MWB_Change_2.1_1	空仓挂机新增 disableInFireLast。默认弹匣清空后立即锁定，开启后等待最后一发的射击动画结束。
-$MWB_Change_2.1_2	修复瞄准拉栓期间开始冲刺造成瞄准卡住和冲刺减速的问题。
-$MWB_Change_2.1_3	修复使用自定义 GunBehavior 的武器在瞄准射击后无法继续瞄准开火的问题。
-$MWB_Change_2.0_1	瞄准时开始装填不再短暂退出瞄准，消除 See Through Scopes 的闪烁。
-$MWB_Change_2.0_2	冲刺起止动画增加脚步声。
-$MWB_Change_2.0_3	战术冲刺期间跳跃会恢复普通冲刺。
-$MWB_Change_2.0_4	空仓挂机等待最后一发的射击动画播放完毕。
-$MWB_Change_2.0_5	第三人称最后一发支持 WPNFireLastReadySlave 动画，在 fireLast 中新增 thirdPerson 键。
-$MWB_Change_2.0_6	进一步修复 1.7 版修复后仍可能出现的读档瞄准卡住问题。
-$MWB_Change_2.0_7	重做手臂动画。双臂各自播放动画，只有忙碌的手臂会拒绝新动作。锁定动画始终播放，修复可选治疗针动画使玩家卡在战斗状态的问题。
-$MWB_Change_2.0_8	瞄准拉栓时切换瞄准不会重新播放拉栓动画或音效，射击后的拉栓动作始终播放。
-$MWB_Change_2.0_9	瞄准装填和瞄准拉栓期间保持 See Through Scopes 瞄准镜开启。
-$MWB_Change_2.0_10	修复第三人称自动射击时，解除瞄准、行走、潜行或转身等状态变化导致射速提高的问题。
-$MWB_Change_1.9_1	修复搭配 FP Gunplay Overhaul 滑铲时崩溃的问题。
-$MWB_Change_1.8_1	新增战术冲刺选项，默认关闭。冲刺时再次按冲刺键可提升移动和动画速度，同时消耗更多行动点数。
-$MWB_Change_1.8_2	新增滑铲选项，默认关闭。冲刺时按潜行键向前滑行，按地面材质播放音效，再次按潜行键起身。
-$MWB_Change_1.8_3	可调整战术冲刺和滑铲参数，作者可为每件武器添加专属战术冲刺和滑铲动画。
-$MWB_Change_1.8_4	最后一发可播放 WPNFireLastReady 和 WPNFireLastSighted 动画，新增 fireLast 配置键和对应排除项。
-$MWB_Change_1.8_5	新增游戏内排除面板，可按武器或关键词排除功能，立即生效，无需编辑 JSON。
-$MWB_Change_1.8_6	MCM 重整为装填、武器、移动、界面、排除列表、快捷键和调试页，保留已保存的选择。
-$MWB_Change_1.8_7	检查弹药时，图标会匹配武器类型并显示剩余弹量。
-$MWB_Change_1.8_8	新增“所有枪械均可检查弹药”，默认关闭。没有专属检查动画的武器将显示弹药检查部件 2.5 秒。
-$MWB_Change_1.8_9	膛内留弹新增子选项，可限定为支持第一人称战术装填的武器。
-$MWB_Change_1.8_10	修复加载画面中的武器 HUD 和关闭弹药检查部件时的崩溃。绑定骨骼移出屏幕时，部件会移至 HUD 弹药计数器处。
-$MWB_Change_1.7_1	手臂动画支持近战武器。锁定动画期间禁止攻击和格挡。
-$MWB_Change_1.7_2	修复读档后立即出现瞄准卡住的问题。
-$MWB_Change_1.6_1	新增 manualReload 排除项，让指定武器在启用手动装填时仍可自动装填。
-$MWB_Change_1.6_2	空仓挂机新增锁定和释放音效，可在锁定时隐藏或显示骨骼，例如弹匣中的子弹。
-$MWB_Change_1.6_3	修复武器 HUD 备用弹药计数错误，并显示在工作台为武器设置的名称。
-$MWB_Change_1.6_4	新增“切换武器时播放完整装备动画”，默认关闭。通过收藏或快捷键切换武器时播放完整动画。
-$MWB_Change_1.6_5	切换武器时重置瞄准装填的瞄准锁定状态。
-$MWB_Change_1.6_6	默认排除列表改为独立的推荐安装选项。
-$MWB_Change_1.5_1	可自动加载 AnimTextData 中缺失的动画片段，AnimTextData 改为推荐安装。
-$MWB_Change_1.5_2	新增 aimDownSight 键，进入和退出瞄准的动画时长与武器瞄准时间同步。
-$MWB_Change_1.5_3	新增瞄准射击抖动选项，默认开启。
-$MWB_Change_1.5_4	修复搭配 Addictol 的 Sprint Speed Mult 时冲刺过快的问题。
-$MWB_Change_1.5_5	使用 3D 瞄准镜或无镜瞄准时，射击不再解除屏息。
-$MWB_Change_1.5_6	修复瞄准射击识别失败对瞄准晃动、屏息、切换射击模式和冲刺射击的影响。
-$MWB_Change_1.5_7	按住格挡时的减速幅度从 30% 提高到 50%。
-$MWB_Change_1.4_1	第三人称战术装填支持武器部件动画。
-$MWB_Change_1.3_1	武器 JSON 配置和排除列表支持表单列表。
-$MWB_Change_1.3_2	武器 HUD 隐藏弹药名中的分类标签，支持显示超过 999 的弹药数量。
-$MWB_Change_1.3_3	第三人称双腿残废时，装填也会按条件选择战术装填。
-$MWB_Change_1.3_4	修复玩家和 NPC 的头部追踪。
-$MWB_Change_1.2_1	修复旧版游戏瞄准时及安装 See Through Scopes 后读档时的崩溃，并修复 HUD 错误显示 8 枚手榴弹的问题。
-$MWB_Change_1.2_2	新增按住格挡、冲刺射击和手动装填选项，默认关闭。
-$MWB_Change_1.2_3	整合另一款 Nexus 模组的第三人称武器行为修复。
-$MWB_Change_1.1_1	MWB 内置战术装填、冲刺装填和冲刺拉栓，可独立运行，并转换 Tactical Reload 的动画事件。
-$MWB_Change_1.1_2	支持单独配置武器 JSON 文件和排除列表。
-$MWB_Change_1.1_3	新增动画标记，可发射弹药、使用物品、施放法术和发送事件。
-$MWB_Change_1.1_4	支持带镜头和不带镜头的手臂动画，并提供在左臂使用治疗针的可选插件。
-$MWB_Change_1.1_5	新增检视和检查弹药快捷键、空仓检视和空仓检查动画。检查文字跟随骨骼并支持 11 种语言。第三人称禁用第一人称专属动作。
-$MWB_Change_1.1_6	新增空仓挂机、射击模式切换和各模式专属姿势。切换射击模式需要 Modern Weapon Behavior.esp。
-$MWB_Change_1.1_7	新增膛内留弹和丢弃剩余弹药选项，默认关闭。
-$MWB_Change_1.1_8	新增武器 HUD。
-$MWB_Change_1.1_9	支持冲刺中装备武器、装填后返回待机、可选的第三人称冲刺视野及冲刺动画速度调整。
-$MWB_Change_1.1_10	See Through Scopes 瞄准镜支持瞄准晃动和屏息，新增三项瞄准晃动设置，修复瞄准镜缓慢漂移的问题。
-$MWB_Change_1.1_11	修复切换视角时拉栓动作中断的问题。
-$MWB_Change_1.0_1	第一人称和第三人称均支持循环装填。
-$MWB_Change_1.0_2	第一人称支持冲刺起止动画及冲刺中装备武器。
-$MWB_Change_1.0_3	第一人称支持瞄准装填。
-$MWB_Change_1.0_4	通过 JSON 设置战术装填，无需关键词。
-$MWB_Change_1.0_5	通过 Papyrus 调用检视、检查弹药和特殊攻击。
-$MWB_Change_1.0_6	整合原版、Tactical Reload、Sprint Reload 和 See Through Scopes 的行为文件。
-$MWB_Change_1.0_7	安装程序新增《远港惊魂》杠杆式步枪修复选项。
+$MWB_Change_3.5_1	新增第一人称武器惯性，默认关闭。转动视角、移动、起跳和落地时，武器可滞后或超前，各项效果可单独调整。
+$MWB_Change_3.5_2	新增第一人称靠墙收枪，默认关闭。靠近墙壁或物体时武器会向后收。
+$MWB_Change_3.5_3	新增第一人称受击反馈，默认关闭。受击时武器会向远离攻击来源的方向偏移，各项效果可单独调整。
+$MWB_Change_3.5_4	可减弱或关闭第一人称下转动视角、停止移动、蹲伏和跳跃时的原版武器动作。
+$MWB_Change_3.5_5	可关闭靠近物体时自动放低武器的动作。
+$MWB_Change_3.5_6	支持可选动画 WPNSlideLoop 和 WPNSlideEnd，分别在滑铲过程中和滑铲结束时播放。
+$MWB_Change_3.5_7	修复其他模组挂接同一动画函数后，空仓挂机和射击模式姿势失效的问题。
+$MWB_Change_3.4_1	从 D2 Weapon Perks 移入弹丸穿透、跳弹和即时命中等功能，其他武器无需额外安装该模组即可使用。
+$MWB_Change_3.4_2	新增 Papyrus 函数 MWB.LoadRounds 和 MWB.NotifyWeaponGraph。
+$MWB_Change_3.4_3	修复第三人称开火动画与自身混合，导致开火效果重复播放的问题。
+$MWB_Change_3.4_4	移除没有实际使用记录的实验性动态循环动画注释。
+$MWB_Change_3.3_1	滑铲结束时不再截断 WPNSlide 动画。
+$MWB_Change_3.3_2	滑铲撞到障碍物时不再提前结束。
+$MWB_Change_3.3_3	播放 WPNEquipSprinting 或 WPNEquipFastSprinting 时停止冲刺，会立即过渡到 WPNSprintStop、待机或跑步动画。
+$MWB_Change_3.2_1	修复使用某些骨骼模组时，蹲伏碰撞调整会使玩家缓慢上移的问题。
+$MWB_Change_3.2_2	新增武器信息栏常显选项，可关闭数秒后的自动淡出。
+$MWB_Change_3.2_3	修复自动蓄力射击后仍保留蓄力特效的问题。
+$MWB_Change_3.1_1	新增 MWB_Reload.RemoveShell 动画注释，每次调用从弹匣取出一发并放回备用弹药。
+$MWB_Change_3.1_2	拔出武器时不再锁定动画图的战斗状态。装备动画期间也能跳跃、瞄准和射击。
+$MWB_Change_3.1_3	蹲伏碰撞检测会忽略原本就不与玩家碰撞的物体。
+$MWB_Change_3.1_4	新增蹲伏碰撞调整开关，默认关闭。
+$MWB_Change_3.0_1	近战武器支持 WPNInspect 检视动画。
+$MWB_Change_3.0_2	新增屏息时准星回中选项，默认关闭。
+$MWB_Change_3.0_3	为 DMUI 菜单添加翻译支持，可翻译全部界面。
+$MWB_Change_3.0_4	新增瞄准视野修正，避免原版计算错误导致第一人称武器过度放大。
+$MWB_Change_3.0_5	修复使用 STS 3D 瞄准镜且无需拉栓的半自动武器在瞄准射击后播放瞄准待机动画，导致准星偏离中心的问题。
+$MWB_Change_3.0_6	蹲伏时缩小玩家碰撞体，可蹲下或滑铲通过低矮障碍物。
+$MWB_Change_3.0_7	动画替换支持全局规则，无需指定关键词或武器。
+$MWB_Change_3.0_8	武器信息栏和 3D 瞄准镜晃动改为默认关闭。
+$MWB_Change_2.9_1	新增实时动画替换模块，功能类似《上古卷轴 5》的 Open Animation Replacer。
+$MWB_Change_2.9_2	新增 MWB_WeaponLeftFireAmmo 动画注释，允许从左手发射指定弹药。
+$MWB_Change_2.9_3	滑铲时可沿下坡加速，并新增相关设置。
+$MWB_Change_2.9_4	新增仅战术冲刺消耗行动点数的选项，默认关闭。
+$MWB_Change_2.9_5	修复 3D 瞄准镜和无瞄准镜武器使用原版瞄准晃动时的多个问题。
+$MWB_Change_2.9_6	修复第三人称下自定义栓动武器开火后立即拉栓、缺少延迟的问题。
+$MWB_Change_2.9_7	修复自动蓄力武器过早再次发射满蓄力弹的问题。
+$MWB_Change_2.9_8	使用 DMUI 替代 MCM，旧设置会自动迁移。包括 OMOD 切换在内的所有快捷键都需在 DMUI 常规设置中重新设置。
+$MWB_Change_2.9_9	改进拉栓逻辑，切换视角或在第三人称下瞄准时无法再跳过拉栓。
+$MWB_Change_2.8_1	新增通过 MCM 快捷键放低或举起当前武器的选项。
+$MWB_Change_2.8_2	WPNRunGunDown 动画会随玩家移动速度变化，与向前跑步等动画一致。
+$MWB_Change_2.8_3	战术冲刺时再次按冲刺键不再完全停止冲刺。
+$MWB_Change_2.8_4	瞄准装填结束后立即过渡到待机动画。
+$MWB_Change_2.7_1	修复空仓挂机期间隐藏的骨骼必须等到关闭该功能后才会重新显示的问题。
+$MWB_Change_2.6_1	新增蓄满自动射击选项，效果类似《命运 2》的融合步枪和线性融合步枪。
+$MWB_Change_2.6_2	新增按住扳机连续射击半自动武器的选项，默认关闭。
+$MWB_Change_2.6_3	新增可用于动态动画的 MWB_dyn_StartLoop 和 MWB_dyn_EndLoop 注释。
+$MWB_Change_2.6_4	支持向战术换弹的 PowerArmorFirstRoot 等异常行为文件注入事件和变量，修复穿着动力装甲时部分第一人称瞄准动作失效的问题。
+$MWB_Change_2.6_5	修复禁用第三人称冲刺视野选项后，从第一人称切换到第三人称仍会触发该效果的问题。
+$MWB_Change_2.5_1	近战武器也支持切换时播放完整装备动画。
+$MWB_Change_2.5_2	新增即时切换多数武器射击模式的实验性选项。默认关闭。
+$MWB_Change_2.5_3	修复旧版游戏读取存档时可能发生的崩溃。
+$MWB_Change_2.4_1	扩展逐发装填系统并调整动画注释。单次循环可装入多发，若中途装满弹匣，动画会跳至最后一次装弹。
+$MWB_Change_2.4_2	第三人称现已支持战术冲刺，滑铲仍需配套动画。
+$MWB_Change_2.4_3	跳跃不再中断战术冲刺。
+$MWB_Change_2.4_4	修复瞄准拉栓或瞄准装填时 STS 透视瞄准效果短暂失效的问题。
+$MWB_Change_2.4_5	修复跑动射击后不播放冲刺过渡动画的问题。
+$MWB_Change_2.4_6	运行时注入 MWB 的事件和变量，仅附带实际修改过的行为文件，改善与 Merged RootBehavior 和 Vanilla Reanimation Project 等模组的兼容性。
+$MWB_Change_2.3_1	修复瞄准拉栓行为的其余问题。
+$MWB_Change_2.3_2	改进取消逐发装填的过渡，避免装填动画突然中断。
+$MWB_Change_2.2_1	将双管霰弹枪加入膛内留弹的默认排除列表。
+$MWB_Change_2.2_2	启用手动装填后，只有按下装填键才会装填。空弹匣扣动扳机会播放空击音效。
+$MWB_Change_2.2_3	修复单臂动态动画错误发送默认 dyn_ActivationAllowMovement 事件的问题。
+$MWB_Change_2.1_1	新增在最后一发动画期间禁用空仓挂机的选项。
+$MWB_Change_2.1_2	修复使用自定义第一人称行为时，瞄准拉栓可能导致无法开火的问题。
+$MWB_Change_2.0_1	新增第三人称最后一发射击动画。
+$MWB_Change_2.0_2	修复第三人称瞄准过渡时的射速问题，感谢 BlueeeenMoonEater。
+$MWB_Change_2.0_3	修复瞄准装填动画的多个问题。
+$MWB_Change_2.0_4	修复瞄准拉栓动画的多个问题。
+$MWB_Change_2.0_5	修复单臂动态动画的多个问题。
+$MWB_Change_2.0_6	修复同时使用 STS 和 FTS 时可能出现的问题。
+$MWB_Change_2.0_7	修复部分玩家读档后无法举枪瞄准的问题。
+$MWB_Change_2.0_8	改进冲刺过渡，在合适的时机播放脚步声。
+$MWB_Change_2.0_9	改进空仓挂机逻辑，避免在最后一发动画期间触发。
+$MWB_Change_2.0_10	跳跃时结束战术冲刺，避免落地时出现异常动画混合。
+$MWB_Change_1.9_1	修复同时使用 FP Gunplay Overhaul 和 MWB 滑铲时可能发生的崩溃。
+$MWB_Change_1.8_1	新增允许所有武器检查弹药的选项。
+$MWB_Change_1.8_2	弹药检查可根据武器的弹药类型显示四种不同的弹匣图标。
+$MWB_Change_1.8_3	新增仅对已适配战术换弹的武器启用膛内留弹的选项。
+$MWB_Change_1.8_4	新增战术冲刺和滑铲，默认关闭。两者均可调整参数并支持武器专用动画。滑铲可提前取消。
+$MWB_Change_1.8_5	新增可选的最后一发射击动画，暂不支持全自动武器。
+$MWB_Change_1.8_6	可通过 MCM 菜单随时管理个人排除列表。
+$MWB_Change_1.8_7	重新整理 MCM 菜单。
+$MWB_Change_1.8_8	修复进入加载画面时可能由 Scaleform 引起的崩溃。
+$MWB_Change_1.7_1	单臂动态动画支持近战武器。
+$MWB_Change_1.7_2	战术换弹 JSON 改为按名称查找关键词，避免依赖 FormID。
+$MWB_Change_1.7_3	修复读档后有时必须先执行其他动作才能使用瞄准键的问题。
+$MWB_Change_1.6_1	排除列表支持手动装填。
+$MWB_Change_1.6_2	空仓挂机期间可隐藏或显示骨骼。
+$MWB_Change_1.6_3	进入和解除空仓挂机时可播放音效。
+$MWB_Change_1.6_4	新增切换武器时强制播放首次装备动画的选项，可替代快速装备动画。
+$MWB_Change_1.6_5	修复从物品栏移除当前弹药后，武器信息栏错误显示备用弹药数量的问题。
+$MWB_Change_1.6_6	武器信息栏会显示武器的自定义名称。
+$MWB_Change_1.6_7	安装时可在 FOMOD 中选择是否安装 MWB 默认排除列表。
+$MWB_Change_1.5_1	新增进入和退出瞄准的过渡动画。
+$MWB_Change_1.5_2	在 MCM 中新增瞄准射击时武器震动的开关。
+$MWB_Change_1.5_3	修复与 Addictol 冲突导致冲刺速度过快的问题。
+$MWB_Change_1.5_4	修复未安装瞄准镜的武器瞄准晃动异常的问题。
+$MWB_Change_1.5_5	持续格挡时移动速度的降幅从 30% 调整为 50%。
+$MWB_Change_1.5_6	查找动画文件不再依赖预先生成的 AnimTextData。
+$MWB_Change_1.4_1	修复第三人称下备用装填动画在角色上半身播放异常的问题。
+$MWB_Change_1.3_1	JSON 支持通过表单列表启用武器功能。
+$MWB_Change_1.3_2	恢复玩家和非玩家角色的第三人称头部追踪。
+$MWB_Change_1.3_3	修复双腿残废时第三人称装填错误沿用上一次装填动画的问题。
+$MWB_Change_1.3_4	修复武器信息栏在弹药名称中显示分类标签的问题。
+$MWB_Change_1.3_5	武器信息栏的弹匣和备用弹药数量均支持显示四位数。
+$MWB_Change_1.2_1	新增手动装填。
+$MWB_Change_1.2_2	新增冲刺射击。
+$MWB_Change_1.2_3	新增近战武器持续格挡。
+$MWB_Change_1.2_4	重新实现多项社区第三人称行为修复，感谢 jarari 和 CarbonWaffle。
+$MWB_Change_1.2_5	修复举枪瞄准时可能发生的崩溃。
+$MWB_Change_1.2_6	修复安装 STS 后读档时可能发生的崩溃。
+$MWB_Change_1.2_7	修复读档时未装备爆炸物导致武器信息栏手榴弹数量不更新的问题。
+$MWB_Change_1.1_1	新增膛内留弹。
+$MWB_Change_1.1_2	新增换弹时丢弃剩余弹药的选项。
+$MWB_Change_1.1_3	新增可随时关闭的武器信息栏，关闭后恢复原版显示。兼容 FallUI，尚未测试 DEF_UI。
+$MWB_Change_1.1_4	新增带有自定义动画的射击模式切换。
+$MWB_Change_1.1_5	可为各种瞄准镜及机械瞄具单独开关瞄准晃动。
+$MWB_Change_1.1_6	可开关第三人称冲刺时的视野变化。
+$MWB_Change_1.1_7	新增武器和关键词排除列表，内含膛内留弹的默认排除项。
+$MWB_Change_1.1_8	新增旧版 BCR 依赖的装填至待机过渡。
+$MWB_Change_1.1_9	弹药检查正式集成到 MWB，检查期间显示专用界面。
+$MWB_Change_1.1_10	改进从冲刺起步到持续冲刺的动画衔接。
+$MWB_Change_1.1_11	调整杠杆步枪的 WPNReloadCropped.hkx，延后子弹模型出现的时机，使动画衔接更自然。
+$MWB_Change_1.0_1	新增第一和第三人称逐发装填。
+$MWB_Change_1.0_2	新增第一人称冲刺起步和停止动画。
+$MWB_Change_1.0_3	新增第一人称冲刺时装备武器的动画。
+$MWB_Change_1.0_4	新增第一人称瞄准装填。
+$MWB_Change_1.0_5	支持通过 JSON 启用战术换弹，无需关键词。
+$MWB_Change_1.0_6	新增可通过 Papyrus 调用的武器检视、弹药检查和特殊攻击动画。
+$MWB_Change_1.0_7	合并原版、Tactical Reload、Sprint Reload 和 See Through Scopes 的行为文件。
+$MWB_Change_1.0_8	FOMOD 安装程序新增可选的远港惊魂杠杆步枪动画。
 $MWB_Page_Ballistics	弹道与装填
 $MWB_Page_Ballistics_Summary	改件、弹药和箭矢类投射物的附加效果。武器和模组排除规则优先。
 $MWB_Group_BallisticMods	弹匣与机匣

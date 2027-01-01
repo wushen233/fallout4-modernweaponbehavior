@@ -311,7 +311,7 @@ namespace Panel::Fusion
     {
         if (!Compatible()) return false;
         if (!fusionui::Register(SettingsMenu, { .name = "MWB.Settings", .settings = true, .settingsLabel = ClientName,
-            .settingsCategory = "Fusion", .settingsVersion = "3.4", .settingsReset = ResetAll })) return false;
+            .settingsCategory = "Fusion", .settingsVersion = "3.5", .settingsReset = ResetAll })) return false;
         Active = true;
         if (!fusionui::Register(Trace, { .name = "MWB.Trace", .modal = false }))
             REX::WARN("Fusion settings: cannot register debug overlay");

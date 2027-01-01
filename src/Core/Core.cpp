@@ -66,6 +66,11 @@
 #include "Weapon/FireMode.h"
 #include "Weapon/FireModePose.h"
 #include "Weapon/ScopeSway.h"
+#include "Viewmodel/ViewmodelHits.h"
+#include "Weapon/VanillaMovement.h"
+#include "Viewmodel/ViewmodelInertia.h"
+#include "Viewmodel/ViewmodelMotion.h"
+#include "Viewmodel/ViewmodelWalls.h"
 #include "Weapon/SlideLock.h"
 #include "Weapon/WeaponGraphSights.h"
 #include "Weapon/ViewmodelZoom.h"
@@ -163,6 +168,7 @@ namespace Core
         AmmoFire::InstallEditorIDHook();
         MagicAnnotations::InstallEditorIDHooks();
         Hooks::InstallSubgraphAnimationHook();
+        Hooks::FindGraphGenerateCall();
         Overpenetration::FindCalls();
         Ricochet::FindCalls();
     }
@@ -209,6 +215,8 @@ namespace Core
         ManualReload::Install();
         ScopeSway::Install();
         ViewmodelZoom::Install();
+        ViewmodelHits::Install();
+        VanillaMovement::Install();
         HoldBlock::Install();
         SprintFire::Install();
         TacticalSprint::Install();
@@ -233,6 +241,10 @@ namespace Core
         AimDownSight::Reset();
         ArmAnimations::Reset();
         ArmSpace::Reset();
+        ViewmodelInertia::Reset();
+        ViewmodelWalls::Reset();
+        ViewmodelHits::Reset();
+        ViewmodelMotion::Reset();
         SlideLock::Reset();
         FireModePose::Reset();
         WeaponBones::Reset();

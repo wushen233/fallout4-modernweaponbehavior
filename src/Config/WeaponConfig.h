@@ -90,6 +90,9 @@ namespace WeaponConfig
         Ricochet,
         InstantHit,
         QuickReload,
+        ViewmodelInertia,
+        WallProximity,
+        HitReaction,
 
         Count
     };
@@ -109,6 +112,15 @@ namespace WeaponConfig
         bool TacticalStop{ false };
 
         bool operator==(const SprintRule&) const = default;
+    };
+
+    struct SlideRule
+    {
+        bool Start{ true };
+        bool Loop{ false };
+        bool End{ false };
+
+        bool operator==(const SlideRule&) const = default;
     };
 
     struct FireLastRule
@@ -159,6 +171,28 @@ namespace WeaponConfig
         const RE::BGSSoundDescriptorForm* ReleaseSound{ nullptr };
         std::vector<RE::BSFixedString>    HideNodes;
         std::vector<RE::BSFixedString>    ShowNodes;
+    };
+
+    struct ViewmodelInertiaRule
+    {
+        float               Weight{ 1.0f };
+        std::optional<bool> Lead;
+
+        bool operator==(const ViewmodelInertiaRule&) const = default;
+    };
+
+    struct WallProximityRule
+    {
+        std::optional<float> Length;
+
+        bool operator==(const WallProximityRule&) const = default;
+    };
+
+    struct HitReactionRule
+    {
+        float Strength{ 1.0f };
+
+        bool operator==(const HitReactionRule&) const = default;
     };
 
     struct FireModeRule
@@ -310,7 +344,7 @@ namespace WeaponConfig
     [[nodiscard]] std::optional<SprintRule>    MatchSprint(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] bool                         MatchSighted(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] bool                         MatchAimDownSight(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
-    [[nodiscard]] bool                         MatchSlide(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
+    [[nodiscard]] std::optional<SlideRule>     MatchSlide(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] std::optional<FireLastRule>  MatchFireLast(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] std::optional<TacticalRule>  MatchTactical(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] std::optional<FireModeRule>  MatchFireMode(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
@@ -324,6 +358,12 @@ namespace WeaponConfig
     [[nodiscard]] bool                         MatchRicochet(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] bool                         MatchInstantHit(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] bool                         MatchQuickReload(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
+
+    [[nodiscard]] std::optional<ViewmodelInertiaRule> MatchViewmodelInertia(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
+
+    [[nodiscard]] std::optional<WallProximityRule> MatchWallProximity(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
+
+    [[nodiscard]] std::optional<float> MatchHitReaction(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
 
     enum class WeaponAction
     {

@@ -1,99 +1,198 @@
-$MWB_Toast_FireModeRestart	Fire mode switch changes the next time you start the game.
+$MWB_Toast_FireModeRestart	The fire mode switch will change the next time you start the game.
 $MWB_Page_Reload	Reload
 $MWB_Page_Reload_Summary	Bullet in the chamber, unspent ammo and manual reload.
 $MWB_Group_Reload	Reload
 $MWB_Option_BulletInChamber	Bullet in the chamber
-$MWB_Option_BulletInChamber_Info	A reload with rounds left in the magazine fills it to its capacity plus one: the round in the chamber. A reload from empty fills it to the capacity. Not for looped reloads, single-shot weapons, fusion cores and the weapons in the exclusions (revolvers and other weapons without a chamber).
+$MWB_Option_BulletInChamber_Info	Reloading with rounds left in the magazine fills it to its capacity plus one, since there is still a round in the chamber. Reloading from empty only fills it to its capacity. Looped reloads, single-shot weapons, fusion cores and the weapons in the exclusions (like revolvers) don't use it.
 $MWB_Option_BulletInChamberTacticalOnly	Only with tactical reload
-$MWB_Option_BulletInChamberTacticalOnly_Info	Only weapons with the tactical reload in first person get the extra round.
+$MWB_Option_BulletInChamberTacticalOnly_Info	Only weapons with a first person tactical reload get the extra round.
 $MWB_Option_DropUnspentAmmo	Drop unspent ammo on reload
-$MWB_Option_DropUnspentAmmo_Info	A reload started with rounds left in the magazine drops them on the ground, in one stack. With Bullet in the chamber on, the round in the chamber stays.
+$MWB_Option_DropUnspentAmmo_Info	Reloading with rounds left in the magazine drops them on the ground. If Bullet in the chamber is on, the round in the chamber stays in the weapon.
 $MWB_Option_ManualReload	Manual reload
-$MWB_Option_ManualReload_Info	Only the reload button reloads: emptying the magazine no longer starts a reload, and pulling the trigger on an empty magazine dry fires.
+$MWB_Option_ManualReload_Info	Your weapon only reloads when you press the reload button. Pulling the trigger on an empty magazine plays the dry fire sound instead.
 $MWB_Page_Weapons	Weapons
-$MWB_Page_Weapons_Summary	Slide lock, fire mode switch, aiming and combat.
+$MWB_Page_Weapons_Summary	Slide lock, fire mode switch, weapon inertia, wall proximity, hit reaction, vanilla weapon movement, aiming and combat.
 $MWB_Group_Weapon	Weapon
 $MWB_Option_SlideLock	Slide lock
-$MWB_Option_SlideLock_Info	With an empty magazine, the slide or bolt stays back (the bones a weapon's JSON lists).
+$MWB_Option_SlideLock_Info	The slide or bolt stays back when the magazine is empty. It only works with weapons whose mods set it up.
 $MWB_Option_FireModeSwitch	Fire mode switch
-$MWB_Option_FireModeSwitch_Info	Switches the weapon in your hands between automatic and semi-automatic, and keeps the choice in the save. Off: loading a save takes the switched weapons back to the mode their mods give them. Applies the next time you start the game.
+$MWB_Option_FireModeSwitch_Info	Lets you switch the equipped weapon between automatic and semi-automatic. Your choice is kept in the save. If you turn this off, loading a save restores the original mode of every weapon. Takes effect the next time you start the game.
 $MWB_Option_FireModeEveryGun	Fire mode switch on every gun (experimental)
-$MWB_Option_FireModeEveryGun_Info	The hotkey also switches guns with no fire mode switch of their own: no animation, the switch is instant, at most one every half second.
+$MWB_Option_FireModeEveryGun_Info	Lets you switch the fire mode of guns that don't support it. The switch is instant and has no animation, with a limit of one every half second. This is experimental, so use it at your own risk.
 $MWB_Option_FullEquipOnSwitch	Full equip on weapon switch
-$MWB_Option_FullEquipOnSwitch_Info	Switching weapons while one is drawn plays the full equip animation instead of the quick one.
+$MWB_Option_FullEquipOnSwitch_Info	Switching from one weapon to another plays the full equip animation instead of the quick one.
+$MWB_Group_ViewmodelInertia	Weapon inertia
+$MWB_Option_ViewmodelInertia	Weapon inertia
+$MWB_Option_ViewmodelInertia_Info	Your weapon smoothly reacts when you look around, move, jump and land in first person. It is only visual and doesn't change where you shoot.
+$MWB_Option_ViewmodelInertiaTurning	Looking around
+$MWB_Option_ViewmodelInertiaTurning_Info	How much your weapon moves when you look around. It lags behind the camera below 0 and moves ahead of it above 0. 0 turns this part off.
+$MWB_Option_ViewmodelInertiaTurningTilt	Tilt when looking around
+$MWB_Option_ViewmodelInertiaTurningTilt_Info	How much your weapon tilts when you look to the sides. It tilts to the side you are turning to above 0 and to the other side below 0. 0 turns this part off.
+$MWB_Option_ViewmodelInertiaMovement	Movement
+$MWB_Option_ViewmodelInertiaMovement_Info	How much your weapon moves when you walk. It lags behind you below 0 and moves ahead of you above 0. 0 turns this part off.
+$MWB_Option_ViewmodelInertiaMovementTilt	Tilt when moving
+$MWB_Option_ViewmodelInertiaMovementTilt_Info	How much your weapon tilts when you walk sideways. It tilts to the side you are moving to above 0 and to the other side below 0. 0 turns this part off.
+$MWB_Option_ViewmodelInertiaFalling	Jumping and landing
+$MWB_Option_ViewmodelInertiaFalling_Info	How much your weapon moves when you jump, fall and land. Below 0 it lags behind, so it rises as you fall and dips when you land. Above 0 it does the opposite. 0 turns this part off.
+$MWB_Option_ViewmodelInertiaAiming	While aiming
+$MWB_Option_ViewmodelInertiaAiming_Info	How much of the inertia is kept while aiming. The sights leave the center of the screen as the weapon moves, so 0 keeps them still.
+$MWB_Option_ViewmodelInertiaSprinting	While sprinting
+$MWB_Option_ViewmodelInertiaSprinting_Info	How much of the inertia is kept while sprinting and sliding.
+$MWB_Option_ViewmodelInertiaReloading	While reloading
+$MWB_Option_ViewmodelInertiaReloading_Info	How much of the inertia is kept while reloading, throwing grenades and bashing.
+$MWB_Option_ViewmodelInertiaInspecting	While inspecting
+$MWB_Option_ViewmodelInertiaInspecting_Info	How much of the inertia is kept while inspecting your weapon or checking its ammo.
+$MWB_Option_ViewmodelInertiaSmoothness	Smoothness
+$MWB_Option_ViewmodelInertiaSmoothness_Info	0 makes your weapon catch up quickly, and 1 makes it slow and floaty.
+$MWB_Group_WallProximity	Wall proximity
+$MWB_Option_WallProximity	Wall proximity
+$MWB_Option_WallProximity_Info	Your weapon pulls back when you get too close to walls and objects in first person. You can still fire normally, and characters don't count.
+$MWB_Option_WallProximityDistance	Extra distance
+$MWB_Option_WallProximityDistance_Info	Your weapon starts to pull back when the muzzle is this close to a wall. The length of the weapon is measured on its own.
+$MWB_Option_WallProximityPullBack	Pull back
+$MWB_Option_WallProximityPullBack_Info	How far back your weapon can go. If it goes too far, you may see where the arms end.
+$MWB_Option_WallProximityRaise	Raise or lower
+$MWB_Option_WallProximityRaise_Info	How many degrees your weapon turns up (above 0) or down (below 0) when you are very close.
+$MWB_Option_WallProximityTurn	Turn to the side
+$MWB_Option_WallProximityTurn_Info	How many degrees your weapon turns to the right (above 0) or to the left (below 0) when you are very close.
+$MWB_Option_WallProximityTilt	Tilt
+$MWB_Option_WallProximityTilt_Info	How many degrees your weapon tilts to the right (above 0) or to the left (below 0) when you are very close.
+$MWB_Option_WallProximityAiming	While aiming
+$MWB_Option_WallProximityAiming_Info	How much of the effect is kept while aiming. 0 keeps your sights in place.
+$MWB_Option_WallProximitySprinting	While sprinting
+$MWB_Option_WallProximitySprinting_Info	How much of the effect is kept while sprinting and sliding.
+$MWB_Option_WallProximityReloading	While reloading
+$MWB_Option_WallProximityReloading_Info	How much of the effect is kept while reloading, throwing grenades and bashing.
+$MWB_Option_WallProximityInspecting	While inspecting
+$MWB_Option_WallProximityInspecting_Info	How much of the effect is kept while inspecting your weapon or checking its ammo.
+$MWB_Option_WallProximitySmoothness	Smoothness
+$MWB_Option_WallProximitySmoothness_Info	0 makes your weapon react quickly, and 1 makes it slow and smooth.
+$MWB_Group_HitReaction	Hit reaction
+$MWB_Option_HitReaction	Hit reaction
+$MWB_Option_HitReaction_Info	Your weapon is pushed away from the direction of the hits you take in first person. Poison, radiation, bleeding and falls don't count.
+$MWB_Option_HitReactionPush	Push
+$MWB_Option_HitReactionPush_Info	How far your weapon is pushed when you are hit.
+$MWB_Option_HitReactionRotation	Rotation
+$MWB_Option_HitReactionRotation_Info	How much your weapon turns away when you are hit.
+$MWB_Option_HitReactionTilt	Tilt
+$MWB_Option_HitReactionTilt_Info	How much your weapon tilts when you are hit from the sides.
+$MWB_Option_HitReactionWeakest	Weak hits
+$MWB_Option_HitReactionWeakest_Info	How strong the reaction to the weakest hits is. It grows with the damage, up to 1 when a hit takes a quarter of your health.
+$MWB_Option_HitReactionExplosions	Explosions
+$MWB_Option_HitReactionExplosions_Info	How strong the reaction to explosions is compared to other hits.
+$MWB_Option_HitReactionShake	Explosion shake
+$MWB_Option_HitReactionShake_Info	How much your weapon shakes for a moment after an explosion. 0 turns this part off.
+$MWB_Option_HitReactionBlocking	While blocking
+$MWB_Option_HitReactionBlocking_Info	How much of the reaction is kept when you block the hit.
+$MWB_Option_HitReactionPowerArmor	In Power Armor
+$MWB_Option_HitReactionPowerArmor_Info	How much of the reaction is kept while wearing Power Armor.
+$MWB_Option_HitReactionAiming	While aiming
+$MWB_Option_HitReactionAiming_Info	How much of the reaction is kept while aiming.
+$MWB_Option_HitReactionSprinting	While sprinting
+$MWB_Option_HitReactionSprinting_Info	How much of the reaction is kept while sprinting and sliding.
+$MWB_Option_HitReactionReloading	While reloading
+$MWB_Option_HitReactionReloading_Info	How much of the reaction is kept while reloading, throwing grenades and bashing.
+$MWB_Option_HitReactionInspecting	While inspecting
+$MWB_Option_HitReactionInspecting_Info	How much of the reaction is kept while inspecting your weapon or checking its ammo.
+$MWB_Option_HitReactionSmoothness	Smoothness
+$MWB_Option_HitReactionSmoothness_Info	0 makes the reaction quick and sharp, and 1 makes it slow and soft.
+$MWB_Group_VanillaMovement	Vanilla weapon movement
+$MWB_Option_VanillaTurning	While turning
+$MWB_Option_VanillaTurning_Info	How much your weapon follows the vanilla movement when you look around. 0 turns this part off.
+$MWB_Option_VanillaTurningAiming	While turning and aiming
+$MWB_Option_VanillaTurningAiming_Info	The same as the previous one, but while aiming.
+$MWB_Option_VanillaStopping	Shake when you stop
+$MWB_Option_VanillaStopping_Info	The vanilla shake that your weapon does when you stop moving, land or finish some actions.
+$MWB_Option_VanillaCrouching	Shake when you crouch
+$MWB_Option_VanillaCrouching_Info	The vanilla shake that your weapon does when you crouch and stand up.
+$MWB_Option_VanillaJumping	While jumping
+$MWB_Option_VanillaJumping_Info	How much your weapon follows the vanilla movement when you jump, fall and land. 0 turns this part off.
+$MWB_Option_VanillaGunDown	Lower the weapon near objects
+$MWB_Option_VanillaGunDown_Info	Your character lowers the weapon when you get too close to something. Turning it off also disables the vanilla lean around corners while aiming. The weapon is still lowered when you talk to someone.
+$MWB_Features_ViewmodelInertia	Weapon inertia
+$MWB_Features_ViewmodelInertia_Info	Your weapon smoothly reacts when you look around, move, jump and land in first person.
+$MWB_Features_WallProximity	Wall proximity
+$MWB_Features_WallProximity_Info	Your weapon pulls back when you get too close to walls and objects in first person.
+$MWB_Features_HitReaction	Hit reaction
+$MWB_Features_HitReaction_Info	Your weapon is pushed away from the direction of the hits you take in first person.
+$MWB_Features_VanillaMovement	Vanilla weapon movement
+$MWB_Features_VanillaMovement_Info	Lets you tone down or turn off the movement that the vanilla weapons already do when you turn, stop, crouch and jump, and stops them from lowering near objects.
+$MWB_Feature_ViewmodelInertia	Weapon inertia
+$MWB_Feature_WallProximity	Wall proximity
+$MWB_Feature_HitReaction	Hit reaction
 $MWB_Group_Aiming	Aiming
 $MWB_Option_SightedFireJiggle	Sighted fire jiggle
-$MWB_Option_SightedFireJiggle_Info	First person: the weapon shakes a little after each shot fired while aiming (the vanilla jiggle).
+$MWB_Option_SightedFireJiggle_Info	The vanilla shake that your weapon does after each shot while aiming in first person.
 $MWB_Option_AimWobbleVanillaScopes	Sway with regular scopes
-$MWB_Option_AimWobbleVanillaScopes_Info	The sway of the sights in the game's scope view. The breath key (Alt / L3) steadies it.
+$MWB_Option_AimWobbleVanillaScopes_Info	Your aim sways while using the vanilla scopes. Hold your breath (Alt / L3) to steady it.
 $MWB_Option_AimWobble3DScopes	Sway with 3D scopes
-$MWB_Option_AimWobble3DScopes_Info	The same sway with 3D scopes, such as See Through Scopes'.
+$MWB_Option_AimWobble3DScopes_Info	Your aim also sways while using 3D scopes, like the ones from See Through Scopes.
 $MWB_Option_AimWobbleNoScope	Sway without a scope
-$MWB_Option_AimWobbleNoScope_Info	Iron sights and reflex sights sway as a 3D scope does (the game has no sway there).
+$MWB_Option_AimWobbleNoScope_Info	Your aim also sways with iron sights and reflex sights, which never happens in vanilla.
 $MWB_Option_HoldBreathCenters	Holding breath centers the aim
-$MWB_Option_HoldBreathCenters_Info	Holding your breath fades the sway out in half a second, so the sights glide back to the center, and fades it back in when you let go. Off = the game's way: the sway only freezes where it is. Recommended with sway without a scope.
+$MWB_Option_HoldBreathCenters_Info	Holding your breath smoothly brings the aim back to the center in half a second, and the sway returns when you let go. In vanilla the sway just freezes where it is. Recommended if you use the sway without a scope.
 $MWB_Option_ViewmodelZoomMatchesWorld	Weapon zoom matches the world
-$MWB_Option_ViewmodelZoomMatchesWorld_Info	With a weapon field of view different from the world's, aiming with a zoom magnifies the weapon and the scope as much as the world. Off = the game's way, which zooms the weapon too much when the world's field of view is higher. Equal fields of view look the same either way.
+$MWB_Option_ViewmodelZoomMatchesWorld_Info	Fixes a vanilla issue that zooms your weapon and scope too much when aiming with a world field of view higher than the weapon's. Nothing changes if both are the same.
 $MWB_Group_Combat	Combat
 $MWB_Option_HoldBlock	Hold to block
-$MWB_Option_HoldBlock_Info	Melee: the block lasts while you hold the block button. You move 50% slower and your action points do not refill.
+$MWB_Option_HoldBlock_Info	With melee weapons, you keep blocking for as long as you hold the block button. While blocking, you move 50% slower and your action points don't recover.
 $MWB_Option_FireWhileSprinting	Fire while sprinting
-$MWB_Option_FireWhileSprinting_Info	Guns, first person: firing while you sprint does not stop the sprint; the sprint goes back on after the shot.
+$MWB_Option_FireWhileSprinting_Info	Lets you fire your guns while sprinting in first person. You go right back to sprinting after the shot.
 $MWB_Option_FusionCharge	Fire charged shot on full charge
-$MWB_Option_FusionCharge_Info	Weapons charged by holding the trigger fire by themselves when the charge is full; letting go before that cancels the shot.
+$MWB_Option_FusionCharge_Info	Weapons that charge while you hold the trigger fire on their own at full charge, similar to Destiny 2's fusion rifles. Releasing the trigger earlier cancels the shot.
 $MWB_Option_SemiAutoHold	Hold to fire semi-automatic
-$MWB_Option_SemiAutoHold_Info	Semi-automatic guns keep firing while you hold the trigger, as fast as a new press would be taken.
+$MWB_Option_SemiAutoHold_Info	Semi-automatic guns keep firing while you hold the trigger, so you don't have to press it for every shot.
 $MWB_Page_Movement	Movement
 $MWB_Page_Movement_Summary	Tactical sprint, slide, crouch collision and the sprint camera.
 $MWB_Group_TacticalSprint	Tactical sprint
 $MWB_Option_TacticalSprint	Tactical sprint
-$MWB_Option_TacticalSprint_Info	First person: pressing sprint again while you sprint turns on the tactical sprint, faster and draining more action points.
+$MWB_Option_TacticalSprint_Info	Press the sprint button again while sprinting to run even faster, just like in Call of Duty. It drains more action points.
 $MWB_Option_TacticalSprintSpeed	Speed
-$MWB_Option_TacticalSprintSpeed_Info	The tactical sprint's speed, times the sprint's.
+$MWB_Option_TacticalSprintSpeed_Info	How fast the tactical sprint is compared to the normal sprint.
 $MWB_Option_TacticalSprintActionPoints	Action points drain
-$MWB_Option_TacticalSprintActionPoints_Info	The action points (or power armor battery) it drains, times the sprint's.
+$MWB_Option_TacticalSprintActionPoints_Info	How many action points the tactical sprint drains compared to the normal sprint. In power armor it drains the fusion core instead.
 $MWB_Option_TacticalSprintAnimation	Animation speed
-$MWB_Option_TacticalSprintAnimation_Info	The speed of the sprint animation, for weapons without a tactical sprint animation of their own.
+$MWB_Option_TacticalSprintAnimation_Info	How fast the sprint animation plays with weapons that don't have their own tactical sprint animation.
 $MWB_Option_TacticalSprintOnlyDrains	Only tactical sprint drains AP
-$MWB_Option_TacticalSprintOnlyDrains_Info	The normal sprint no longer drains action points, also in power armor, but they come back slower while you sprint, after the game's usual delay. Running out during the tactical sprint tires you out as usual.
+$MWB_Option_TacticalSprintOnlyDrains_Info	The normal sprint no longer drains action points, even in power armor, but they recover more slowly while you sprint. Running out of them during the tactical sprint still tires you out.
 $MWB_Option_TacticalSprintRegen	Action points regen while sprinting
-$MWB_Option_TacticalSprintRegen_Info	With only the tactical sprint draining: how much of the usual action point regen you keep during the normal sprint. 0 is none, 1 is all of it.
+$MWB_Option_TacticalSprintRegen_Info	How fast your action points recover during the normal sprint when only the tactical sprint drains them. 0 means they don't recover and 1 is the usual speed.
 $MWB_Group_Slide	Slide
 $MWB_Option_Slide	Slide
-$MWB_Option_Slide_Info	First person: crouching while you sprint slides forward. For a moment you cannot aim, fire, reload or stand up; then crouching again stands you up.
+$MWB_Option_Slide_Info	Crouch while sprinting in first person to slide forward. You can't aim, fire, reload or stand up right at the start. After that, crouch again to stand up.
 $MWB_Option_SlideDuration	Duration
 $MWB_Option_SlideDuration_Info	How long the slide lasts, in seconds.
 $MWB_Option_SlideCommittedTime	Committed time
-$MWB_Option_SlideCommittedTime_Info	How long you cannot aim, fire, reload or stand up, in seconds (up to the slide's duration).
+$MWB_Option_SlideCommittedTime_Info	How long you can't aim, fire, reload or stand up after starting a slide, in seconds. It can't be longer than the slide.
 $MWB_Option_SlideSpeed	Speed
-$MWB_Option_SlideSpeed_Info	The slide's starting speed, times the sprint's it came from.
+$MWB_Option_SlideSpeed_Info	How fast the slide starts compared to the sprint you were doing.
 $MWB_Option_SlideSlopeSpeed	Downhill speed
-$MWB_Option_SlideSlopeSpeed_Info	Sliding down a slope speeds the slide up, the steeper the faster, up to this times its starting speed, and keeps it going past its duration while it does. Sliding uphill ends it.
+$MWB_Option_SlideSlopeSpeed_Info	Sliding downhill makes you go faster and keeps the slide going, and steeper slopes speed you up more. This is the maximum speed compared to the slide's starting speed. Sliding uphill ends the slide.
 $MWB_Option_SlideUphillGrace	Uphill grace
-$MWB_Option_SlideUphillGrace_Info	The share of the slide's duration, from its start, in which going uphill does not end it.
+$MWB_Option_SlideUphillGrace_Info	How much of the slide, from its start, can go uphill without ending.
 $MWB_Option_SlideSteerResistance	Steering resistance
-$MWB_Option_SlideSteerResistance_Info	Steering the slide with left and right: 0 turns at once, 1 keeps the direction it started in.
+$MWB_Option_SlideSteerResistance_Info	How hard it is to steer the slide left and right. 0 turns immediately and 1 keeps the direction that you started in.
 $MWB_Group_Crouch	Crouching
 $MWB_Option_CrouchCollision	Crouch collision
-$MWB_Option_CrouchCollision_Info	Crouching makes your body shorter, so you can get under low obstacles. Under one, you stay crouched until there is room to stand. Off = the game's way: your body keeps its standing height while you crouch.
+$MWB_Option_CrouchCollision_Info	Makes your collision shorter while crouched, so you can go under low obstacles. You stay crouched until there is enough room to stand up. In vanilla your collision keeps its standing height.
 $MWB_Group_Camera	Camera
 $MWB_Option_ThirdPersonSprintFOV	Third person sprint field of view
-$MWB_Option_ThirdPersonSprintFOV_Info	The wider field of view of the sprint in third person.
+$MWB_Option_ThirdPersonSprintFOV_Info	The vanilla effect that widens the field of view while sprinting in third person.
 $MWB_Page_Interface	Interface
 $MWB_Page_Interface_Summary	The weapon HUD and the ammo check.
 $MWB_Group_HUD	HUD
 $MWB_Option_WeaponHUD	Weapon HUD
-$MWB_Option_WeaponHUD_Info	Replaces the vanilla ammo counter with a weapon module: weapon name, ammo, fire mode, grenades and the magazine count.
+$MWB_Option_WeaponHUD_Info	Replaces the vanilla ammo counter with a new HUD that shows the weapon's name, ammo, fire mode, grenades and magazine count.
 $MWB_Option_WeaponHUDAlwaysVisible	Always visible
-$MWB_Option_WeaponHUDAlwaysVisible_Info	The weapon HUD no longer fades out after a few seconds: it stays on the screen while you have a gun out. It still hides with the weapon holstered and where the game hides the ammo counter, such as in power armor.
+$MWB_Option_WeaponHUDAlwaysVisible_Info	The weapon HUD stays on the screen while you have a gun out, without fading out after a few seconds. It is still hidden when the weapon is holstered and when the game hides the ammo counter, like in power armor.
 $MWB_Option_AmmoCheckEveryGun	Ammo check on every gun
-$MWB_Option_AmmoCheckEveryGun_Info	The ammo check also works with guns that have no ammo check of their own: no animation, only how full the magazine is.
+$MWB_Option_AmmoCheckEveryGun_Info	Lets you check the ammo of guns that don't have an ammo check animation. It only shows how full the magazine is.
 $MWB_Page_Debug	Debug
 $MWB_Page_Debug_Summary	Detailed log for mod authors.
 $MWB_Group_ModAuthors	Mod authors
 $MWB_Option_VerboseLog	Detailed log
-$MWB_Option_VerboseLog_Info	Logs every step of every feature to MWB.log (Documents\My Games\Fallout4\F4SE). For mod authors testing their weapons.
-$MWB_Home_About	All-in-one overhaul of Fallout 4's weapon behaviors, in first and third person. Settings apply at once and are saved to Data\F4SE\Plugins\MWB_Custom.ini; which weapons use each feature comes from the JSON files in Data\F4SE\Plugins\MWB.
+$MWB_Option_VerboseLog_Info	Logs everything that MWB does to MWB.log (Documents\My Games\Fallout4\F4SE). Only useful if you are testing your own weapons or reporting a problem.
+$MWB_Home_About	An all-in-one dependency for your weapon mods, featuring a plethora of new features to enhance Fallout 4's gunplay. Your settings are applied immediately and saved to Data\F4SE\Plugins\MWB_Custom.ini. The JSON files in Data\F4SE\Plugins\MWB define which weapons use each feature.
 $MWB_Home_Version	Version
 $MWB_Home_GameRuntime	Game runtime
 $MWB_Common_On	On
@@ -105,15 +204,15 @@ $MWB_Category_Authors	For mod authors
 $MWB_Page_Home	Home
 $MWB_Page_Home_Summary	Version, runtime and links.
 $MWB_Page_Features	Features
-$MWB_Page_Features_Summary	Everything Modern Weapon Behavior does.
+$MWB_Page_Features_Summary	Everything that MWB does.
 $MWB_Page_Exclusions	Exclusions
-$MWB_Page_Exclusions_Summary	Take features away from weapons and keywords.
+$MWB_Page_Exclusions_Summary	Remove features from the weapons and keywords you choose.
 $MWB_Common_WeaponInHand	Weapon in hand
-$MWB_Page_WeaponInHand_Summary	What Modern Weapon Behavior reads for the weapon you hold.
+$MWB_Page_WeaponInHand_Summary	Everything that MWB knows about your equipped weapon.
 $MWB_Page_AnimationReplacer	Animation Replacer
-$MWB_Page_AnimationReplacer_Summary	The rules, which pass right now and what each clip played.
+$MWB_Page_AnimationReplacer_Summary	The replacement rules, which ones pass right now and what each animation played.
 $MWB_Page_Log	Log
-$MWB_Page_Log_Summary	MWB.log as it is written, with search.
+$MWB_Page_Log_Summary	MWB.log in real time, with search.
 $MWB_Page_Changelog	Changelog
 $MWB_Page_Changelog_Summary	What changed in each version.
 $MWB_Hotkey_Inspect	Inspect weapon
@@ -122,89 +221,89 @@ $MWB_Hotkey_SwitchFireMode	Switch fire mode
 $MWB_Hotkey_LowerWeapon	Lower / raise weapon
 $MWB_FeatureGroup_Reload	Reload
 $MWB_Features_LoopedReload	Looped reload
-$MWB_Features_LoopedReload_Info	Shotguns and other weapons that load one round at a time loop the reload until the magazine is full or you stop it, as in Fallout 76.
+$MWB_Features_LoopedReload_Info	Weapons that load one round at a time loop the reload until the magazine is full or you stop it, just like in FO76 and Starfield.
 $MWB_Features_SightedReload	Sighted reload
-$MWB_Features_SightedReload_Info	Reloading while aiming keeps the sights up, with the weapon's own aimed reload clips.
+$MWB_Features_SightedReload_Info	Lets you keep aiming while reloading, just like in COD and similar games.
 $MWB_Features_TacticalReload	Tactical reload
-$MWB_Features_TacticalReload_Info	A reload with rounds left plays a faster tactical reload clip.
+$MWB_Features_TacticalReload_Info	Plays a different reload animation when there are still rounds in the magazine.
 $MWB_Features_BulletInTheChamber	Bullet in the chamber
-$MWB_Features_BulletInTheChamber_Info	A reload with rounds left fills the magazine to its capacity plus one.
+$MWB_Features_BulletInTheChamber_Info	Reloading with rounds left in the magazine fills it to its capacity plus one.
 $MWB_Features_DropUnspentAmmo	Drop unspent ammo
-$MWB_Features_DropUnspentAmmo_Info	A reload with rounds left drops them on the ground.
+$MWB_Features_DropUnspentAmmo_Info	Reloading with rounds left in the magazine drops them on the ground.
 $MWB_Features_ManualReload	Manual reload
-$MWB_Features_ManualReload_Info	Only the reload button reloads; the trigger dry fires on an empty magazine.
+$MWB_Features_ManualReload_Info	Your weapon only reloads when you press the reload button.
 $MWB_FeatureGroup_Movement	Movement
 $MWB_Features_SprintTransitions	Sprint transitions
-$MWB_Features_SprintTransitions_Info	Clips for starting and stopping the sprint, and for drawing a weapon while sprinting.
+$MWB_Features_SprintTransitions_Info	Custom animations for starting and stopping a sprint, and for equipping a weapon while sprinting.
 $MWB_Features_TacticalSprint	Tactical sprint
-$MWB_Features_TacticalSprint_Info	Pressing sprint again while sprinting runs faster, draining more action points.
+$MWB_Features_TacticalSprint_Info	Press the sprint button again while sprinting to run even faster.
 $MWB_Features_Slide	Slide
-$MWB_Features_Slide_Info	Crouching while sprinting slides forward, with its own sound for each surface. Slopes carry it on; climbs cut it short.
+$MWB_Features_Slide_Info	Crouch while sprinting to slide forward. You go faster downhill, and going uphill ends the slide.
 $MWB_Features_CrouchCollision	Crouch collision
-$MWB_Features_CrouchCollision_Info	Crouching makes your body shorter, so you can get under low obstacles. Under one, you stay crouched until there is room to stand.
+$MWB_Features_CrouchCollision_Info	Makes your collision shorter while crouched, so you can go under low obstacles.
 $MWB_Features_ThirdPersonSprintFieldOfView	Third person sprint field of view
-$MWB_Features_ThirdPersonSprintFieldOfView_Info	The wider field of view of the sprint in third person.
+$MWB_Features_ThirdPersonSprintFieldOfView_Info	The vanilla effect that widens the field of view while sprinting in third person.
 $MWB_Features_FullEquipOnWeaponSwitch	Full equip on weapon switch
 $MWB_Features_FullEquipOnWeaponSwitch_Info	Switching weapons plays the full equip animation instead of the quick one.
 $MWB_FeatureGroup_Weapon	Weapon
 $MWB_Features_InspectAmmoCheckAndSpecialAttack	Inspect, ammo check and special attack
-$MWB_Features_InspectAmmoCheckAndSpecialAttack_Info	Clips played from a hotkey or a mod's script. The ammo check shows how full the magazine is.
+$MWB_Features_InspectAmmoCheckAndSpecialAttack_Info	New animations that can be called from a hotkey or from a mod's script. The ammo check also shows how full the magazine is.
 $MWB_Features_FireModeSwitch	Fire mode switch
-$MWB_Features_FireModeSwitch_Info	Switches between automatic and semi-automatic with a clip and a pose for each mode; the choice stays in the save.
+$MWB_Features_FireModeSwitch_Info	Lets you switch between automatic and semi-automatic on the fly with a custom animation.
 $MWB_Features_SlideLock	Slide lock
-$MWB_Features_SlideLock_Info	With an empty magazine the slide or bolt stays back until the reload.
+$MWB_Features_SlideLock_Info	The slide or bolt stays back when the magazine is empty.
 $MWB_Features_LastShot	Last shot
-$MWB_Features_LastShot_Info	The last round of the magazine plays its own fire clip.
+$MWB_Features_LastShot_Info	A different firing animation for the last round in the magazine.
 $MWB_Features_AimInAndAimOut	Aim in and aim out
-$MWB_Features_AimInAndAimOut_Info	Clips for raising and lowering the sights.
+$MWB_Features_AimInAndAimOut_Info	Custom animations for entering and leaving ADS.
 $MWB_Features_LowerAndRaiseTheWeapon	Lower and raise the weapon
-$MWB_Features_LowerAndRaiseTheWeapon_Info	A hotkey lowers the weapon and raises it again.
+$MWB_Features_LowerAndRaiseTheWeapon_Info	Lets you lower and raise your weapon with a hotkey.
 $MWB_Features_ActionsCutTheEquip	Actions cut the equip
-$MWB_Features_ActionsCutTheEquip_Info	Firing, aiming, bashing, throwing a grenade, reloading or a weapon action cuts the draw animation short; jumping and sprinting carry on over it. First person.
+$MWB_Features_ActionsCutTheEquip_Info	You can fire, aim, bash, reload, etc. without waiting for the equip animation to finish. First person only.
 $MWB_Features_SightedFireJiggle	Sighted fire jiggle
-$MWB_Features_SightedFireJiggle_Info	The weapon shakes a little after each shot fired while aiming.
+$MWB_Features_SightedFireJiggle_Info	The vanilla shake that your weapon does after each shot while aiming.
 $MWB_Features_WeaponZoomMatchesTheWorld	Weapon zoom matches the world
-$MWB_Features_WeaponZoomMatchesTheWorld_Info	Aiming with a zoom magnifies the weapon and the scope as much as the world, even with a different weapon field of view.
+$MWB_Features_WeaponZoomMatchesTheWorld_Info	Fixes a vanilla issue that zooms your weapon and scope too much when the world and weapon fields of view are different.
 $MWB_Features_AimSwayAndHoldBreath	Aim sway and hold breath
-$MWB_Features_AimSwayAndHoldBreath_Info	Scopes sway, and the breath key steadies them, with the game's scopes, 3D scopes and, if you want, without a scope.
+$MWB_Features_AimSwayAndHoldBreath_Info	Your aim sways and you can hold your breath to steady it. Works with vanilla scopes, 3D scopes and even without a scope.
 $MWB_FeatureGroup_Combat	Combat
 $MWB_Features_HoldToBlock	Hold to block
-$MWB_Features_HoldToBlock_Info	Melee: the block lasts while you hold the button.
+$MWB_Features_HoldToBlock_Info	With melee weapons, you keep blocking for as long as you hold the button.
 $MWB_Features_FireWhileSprinting	Fire while sprinting
-$MWB_Features_FireWhileSprinting_Info	Firing while sprinting does not stop the sprint.
+$MWB_Features_FireWhileSprinting_Info	Lets you fire your guns while sprinting.
 $MWB_Features_FireChargedShotOnFullCharge	Fire charged shot on full charge
-$MWB_Features_FireChargedShotOnFullCharge_Info	Charged weapons fire by themselves when the charge is full.
+$MWB_Features_FireChargedShotOnFullCharge_Info	Charged weapons fire on their own at full charge, similar to Destiny 2's fusion rifles.
 $MWB_Features_HoldToFireSemiAutomatic	Hold to fire semi-automatic
 $MWB_Features_HoldToFireSemiAutomatic_Info	Semi-automatic guns keep firing while you hold the trigger.
 $MWB_FeatureGroup_Animation	Animation
 $MWB_Features_AnimationReplacer	Animation replacer
-$MWB_Features_AnimationReplacer_Info	Plays another animation file for a clip when the weapon's conditions pass: ammo, aiming, movement, perks and more.
+$MWB_Features_AnimationReplacer_Info	Replaces animations in real time based on a set of conditions, similar to Skyrim's Open Animation Replacer.
 $MWB_Features_ArmAnimations	Arm animations
-$MWB_Features_ArmAnimations_Info	Animations for one arm over the weapon, such as using a stimpak with the left hand.
+$MWB_Features_ArmAnimations_Info	Animations that only use one arm, so your weapon stays on the screen. Using a stimpak with the left hand, for example.
 $MWB_Features_AnimationAnnotations	Animation annotations
-$MWB_Features_AnimationAnnotations_Info	An animation can fire another ammo (from the weapon or the left hand), use an item, cast a spell or send its own events.
+$MWB_Features_AnimationAnnotations_Info	Mods can fire any ammo, use an item or cast a spell from any animation.
 $MWB_Features_QuickReload	Quick reload
 $MWB_Features_QuickReload_Info	The emptier the magazine, the faster the reload.
 $MWB_Features_Overpenetration	Overpenetration
-$MWB_Features_Overpenetration_Info	Shots go through up to three targets in a row and stop at the first wall.
+$MWB_Features_Overpenetration_Info	Shots go through up to three targets and stop at the first wall.
 $MWB_Features_Ricochet	Ricochet
-$MWB_Features_Ricochet_Info	Shots bounce once off walls and floors, with half the damage.
+$MWB_Features_Ricochet_Info	Shots bounce once off walls and floors, dealing half the damage.
 $MWB_Features_InstantHit	Instant hit
-$MWB_Features_InstantHit_Info	Projectiles that stick where they land hit at once, like a bullet, instead of flying there.
+$MWB_Features_InstantHit_Info	Projectiles that stick where they land hit instantly, like a bullet.
 $MWB_Features_ThirdPersonFixes	Third person fixes
-$MWB_Features_ThirdPersonFixes_Info	Fixes to the vanilla third person weapon animations: reloads, bolt action timing and the automatic fire rate.
+$MWB_Features_ThirdPersonFixes_Info	Fixes for vanilla third person issues related to reloads, bolt action weapons and the automatic fire rate.
 $MWB_FeatureGroup_Interface	Interface
 $MWB_Features_WeaponHUD	Weapon HUD
-$MWB_Features_WeaponHUD_Info	Replaces the ammo counter with a weapon module: name, ammo, fire mode, grenades and magazines.
+$MWB_Features_WeaponHUD_Info	Replaces the vanilla ammo counter with a new HUD that shows more information about your equipped weapon.
 $MWB_Features_Exclusions	Exclusions
-$MWB_Features_Exclusions_Info	Take any feature away from a weapon or from every weapon with a keyword, on Tools > Exclusions.
-$MWB_Features_FromWeapons	for the weapons whose mods turn it on
-$MWB_Features_FromMods	for the mods that use it
+$MWB_Features_Exclusions_Info	Lets you remove features from any weapon or keyword, in Tools > Exclusions.
+$MWB_Features_FromWeapons	for weapons with support for it
+$MWB_Features_FromMods	for mods that use it
 $MWB_Features_AlwaysOn	always on
 $MWB_Features_Settings	settings
 $MWB_Features_SettingOn	setting: on
 $MWB_Features_SettingOff	setting: off
-$MWB_Features_About	Everything Modern Weapon Behavior does. Weapon features work with the weapons whose mods turn them on in their JSON files; settings are on the Settings pages.
+$MWB_Features_About	Everything that MWB does. Weapon features only work with weapons whose mods support them. The others can be changed in the Settings pages.
 $MWB_Feature_LoopedReload	Looped reload
 $MWB_Feature_SprintTransitions	Sprint transitions
 $MWB_Feature_SightedReload	Sighted reload
@@ -244,8 +343,8 @@ $MWB_Source_EveryGun	every gun (player option)
 $MWB_Source_PlayerOption	player option
 $MWB_Exclusions_ThisWeapon	This weapon
 $MWB_Exclusions_Keyword	Keyword {}
-$MWB_Exclusions_NoWeapon	Equip a weapon to see what Modern Weapon Behavior does with it.
-$MWB_Exclusions_About	Exclude a feature to take it away from this weapon, or from every weapon with the chosen keyword. It applies at once; Restore brings it back.
+$MWB_Exclusions_NoWeapon	Equip a weapon to see which features it uses.
+$MWB_Exclusions_About	Exclude a feature to remove it from this weapon or from every weapon with the chosen keyword. It takes effect immediately, and you can bring it back with Restore.
 $MWB_Exclusions_ExcludeFor	Exclude for
 $MWB_Column_Feature	Feature
 $MWB_Column_State	State
@@ -253,7 +352,7 @@ $MWB_Column_From	From
 $MWB_Exclusions_Restore	Restore
 $MWB_Exclusions_Exclude	Exclude
 $MWB_Exclusions_Mine	My exclusions
-$MWB_Exclusions_None	You have not excluded anything yet.
+$MWB_Exclusions_None	You haven't excluded anything yet.
 $MWB_Exclusions_ColumnTarget	Weapon or keyword
 $MWB_Exclusions_ColumnFeatures	Excluded features (click to restore one)
 $MWB_Exclusions_PluginNotLoaded	{} (plugin not loaded)
@@ -275,15 +374,15 @@ $MWB_Weapon_Ammo	Ammo
 $MWB_Common_Magazine	Magazine
 $MWB_Weapon_MagazineValue	{} / {}  ({} in reserve)
 $MWB_Weapon_Keywords	Keywords that matter
-$MWB_Weapon_Keywords_Info	The weapon's Anims keywords and the keywords any JSON entry or exclusion uses.
+$MWB_Weapon_Keywords_Info	The weapon's Anims keywords and any keyword used by a JSON entry or an exclusion.
 $MWB_Common_None	None.
-$MWB_Weapon_Features_Info	Which JSON file and entry turn each feature on for this weapon. Exclude features on Tools > Exclusions.
+$MWB_Weapon_Features_Info	Which JSON file and entry enable each feature for this weapon. You can exclude features in Tools > Exclusions.
 $MWB_Common_AnimationReplacer	Animation replacer
-$MWB_Weapon_NoRules	No animationReplacements rule covers this weapon.
-$MWB_Weapon_Rules	{} rule(s) cover this weapon. See Authors > Animation Replacer for which pass right now.
+$MWB_Weapon_NoRules	This weapon doesn't have any animationReplacements rule.
+$MWB_Weapon_Rules	This weapon has {} rule(s). See the Animation Replacer page for the ones that pass right now.
 $MWB_Weapon_ShowOverlay	Show the debug overlay
-$MWB_Weapon_ShowOverlay_Info	Clips playing, animation replacements and animation events, on screen while you play. It also has a hotkey, Debug overlay, in Dear Modding UI's hotkey manager.
-$MWB_Weapon_NoWeapon	Equip a weapon to see what Modern Weapon Behavior reads for it.
+$MWB_Weapon_ShowOverlay_Info	Shows the current animations, replacements and animation events on the screen while you play. You can also set a hotkey for it in Dear Modding UI's hotkey manager.
+$MWB_Weapon_NoWeapon	Equip a weapon to see its information.
 $MWB_Replacer_Weight	(weight {})
 $MWB_Replacer_Sequential	sequential
 $MWB_Replacer_Random	random
@@ -292,29 +391,29 @@ $MWB_Replacer_Recheck	recheck while playing
 $MWB_Replacer_Blend	blend {}s
 $MWB_Replacer_Chance	chance {}%
 $MWB_Replacer_Graphs	graphs {}
-$MWB_Replacer_Off	No JSON file has a valid animationReplacements rule, so the module is off (it turns on by itself when a rule is loaded).
+$MWB_Replacer_Off	There isn't any valid animationReplacements rule loaded, so this module is off. It turns on by itself when a rule is loaded.
 $MWB_Replacer_Rules	Rules
 $MWB_Replacer_Files	Replacement files
 $MWB_Replacer_Replace	Replace animations
-$MWB_Replacer_Replace_Info	Turn off to compare with the original animations. Clips already playing keep their file until they start again. This switch is not saved: the replacer is on again the next time the game starts.
-$MWB_Replacer_NoConditions	No conditions: the rule always passes.
-$MWB_Replacer_NoWeaponGlobal	No weapon in hand: only global rules (entries without a weapon, keyword or form list) can play.
-$MWB_Replacer_NoRule	No rule covers this weapon.
-$MWB_Replacer_NoGlobalRule	There is no global rule.
-$MWB_Replacer_OrderGlobal	In the order the replacer tries them: rules for this weapon, then form lists with it, keywords, form lists with its keywords, and global rules last. For each clip, the first rule that passes plays (chance aside, and if its file is in the clip's graph).
+$MWB_Replacer_Replace_Info	Turn this off to compare with the original animations. Animations that are already playing only change when they start again. This isn't saved, so it will be on again the next time you start the game.
+$MWB_Replacer_NoConditions	This rule has no conditions, so it always passes.
+$MWB_Replacer_NoWeaponGlobal	You don't have a weapon equipped, so only global rules (entries without a weapon, keyword or form list) can play.
+$MWB_Replacer_NoRule	This weapon doesn't have any rule.
+$MWB_Replacer_NoGlobalRule	There isn't any global rule.
+$MWB_Replacer_OrderGlobal	The rules are tried in this order: this weapon, form lists with it, its keywords, form lists with its keywords and global rules. The first one that passes and has a file for the current graph plays. Chance is not considered here.
 $MWB_Replacer_PlaysNow	plays now
 $MWB_Replacer_EarlierWins	passes, but an earlier rule wins
 $MWB_Replacer_DoesNotPass	does not pass
 $MWB_Replacer_Options	Options
 $MWB_Replacer_LastPlayed	Last played
-$MWB_Replacer_NoPlays	No clip that a rule covers has started yet.
-$MWB_Column_Clip	Clip
+$MWB_Replacer_NoPlays	No animation with a rule has played yet.
+$MWB_Column_Clip	Animation
 $MWB_Column_Played	Played
 $MWB_Column_When	When
 $MWB_Replacer_Original	the original (no rule passed)
 $MWB_Replacer_SecondsAgo	{}s ago
 $MWB_Replacer_AllRules	All rules ({} loaded, {} skipped)
-$MWB_Replacer_Skipped	Skipped (the reason is in MWB.log, on the line that starts with the same text; search it on the Log page):
+$MWB_Replacer_Skipped	Skipped rules. Search for the same text on the Log page to see the reason:
 $MWB_Column_Plays	Plays
 $MWB_Column_For	For
 $MWB_Column_Where	Where
@@ -328,14 +427,14 @@ $MWB_Log_ManyMatches	{}+ matches
 $MWB_Log_Matches	{} match(es)
 $MWB_Overlay_NoWeapon	No weapon
 $MWB_Overlay_ReplacerPaused	Animation replacer paused
-$MWB_Overlay_Clips	Clips playing
+$MWB_Overlay_Clips	Current animations
 $MWB_Overlay_Original	{}: the original
-$MWB_Overlay_NoRule	No rule checked in the last 10 seconds.
+$MWB_Overlay_NoRule	No rules were checked in the last 10 seconds.
 $MWB_Overlay_Events	Animation events
 $MWB_Overlay_NoneYet	None yet.
-$MWB_Overlay_Waiting	Waiting for the game.
+$MWB_Overlay_Waiting	Waiting for the game...
 $MWB_Overlay_Name	Debug overlay
-$MWB_Overlay_Summary	Clips, replacements and animation events while you play.
+$MWB_Overlay_Summary	Animations, replacements and animation events while you play.
 $MWB_Hotkey_DebugOverlay	Debug overlay (mod authors)
 $MWB_MCM_Pipboy_ammo_switch_reload_animation	Play reload animation when switching ammo in Pip-Boy
 $MWB_MCM_When_enabled_clicking_ammo_in_the_Pip_Boy_plays_a_full_reload_animation_Default_OFF	When enabled, selecting another ammo type in the Pip-Boy plays a full reload animation. When disabled, the new ammo is loaded immediately without an animation. (Default: Off)
@@ -362,135 +461,137 @@ $MWB_Hotkey_SwitchSightOMod	Switch sight
 $MWB_Hotkey_SwitchAmmunitionOMod	Switch ammunition
 $MWB_Hotkey_SwitchUnderbarrelOMod	Switch underbarrel attachment
 $MWB_Group_AmmoSwitch	Ammo switch wheel
-$MWB_Change_3.4_1	Third person: a single shot no longer sends the weapon's fire event twice, which made some weapons play their muzzle flash or other firing effects again a moment after the shot.
-$MWB_Change_3.4_2	New weapon features, for the weapons whose mods turn them on: shots that go through several targets, shots that bounce off walls, projectiles that stick where they land and hit at once, and a reload that gets faster the emptier the magazine is. Destiny 2 - Weapon Perks now uses them instead of a plugin of its own.
-$MWB_Change_3.4_3	For mod authors: the scripts MWB.LoadRounds (puts more rounds in the magazine) and MWB.NotifyWeaponGraph (sends an animation event to the weapon's own behavior).
-$MWB_Change_3.4_4	For mod authors: dynamic loops were removed (the MWB_dyn_StartLoop and MWB_dyn_EndLoop annotations and their three scripts). No known mod used them, and the scripts were not working.
-$MWB_Change_3.3_1	Slide: a weapon's own slide animation (WPNSlide) now plays to its end, however long the slide lasts, instead of being cut when the slide is over. Standing up, firing, aiming or reloading still cuts it.
-$MWB_Change_3.3_2	Slide: running into a wall no longer ends it, and it now lasts 0.75 seconds by default (it was 0.6).
-$MWB_Change_3.3_3	Drawing a weapon while sprinting: if you stop sprinting, the weapon's sprinting draw animation (WPNEquipSprinting) is cut and goes into the sprint stop animation, or into the idle or walk if the weapon has none, instead of playing to its end.
-$MWB_Change_3.2_1	Crouch collision: fixed the camera slowly rising while crouched, which happened with some skeleton mods.
-$MWB_Change_3.2_2	Fire charged shot on full charge: charged weapons (such as the Gauss Rifle) no longer keep their charge lights and effects on after the shot while you hold the trigger.
-$MWB_Change_3.2_3	Weapon HUD: new setting, Always visible (off by default), keeps it on the screen while you have a gun out, instead of fading out after a few seconds.
-$MWB_Change_3.2_4	MWB.ini: the weapon HUD and the sway with 3D scopes are back to their old key names, bEnabled ([WeaponHUD]) and b3DScopes ([AimWobble]). What you chose in the menu is kept.
-$MWB_Change_3.1_1	For weapon authors: new MWB_Reload.RemoveShell annotation, the opposite of InsertShell: it takes one round out of the magazine (nothing happens if it is empty).
-$MWB_Change_3.1_2	First person: firing, aiming, bashing, throwing a grenade, reloading (when there is something to load) or a weapon action now cuts the weapon draw animation short, so you no longer wait for it to finish. You can also jump and sprint while drawing a weapon, melee ones included.
-$MWB_Change_3.1_3	Crouch collision (your body getting shorter while you crouch) is now a setting, off by default: Movement › Crouching. Some players saw the camera slowly rise while crouched with it.
-$MWB_Change_3.1_4	Crouching: invisible trigger areas (such as the one on the Massachusetts State House stairs) no longer count as a low ceiling, so you can stand up there again.
-$MWB_Change_3.0_1	For weapon authors: melee weapons can now have an inspect animation (WPNInspect), with the same inspect key, hotkey and MWB.Inspect() as guns.
-$MWB_Change_3.0_2	Holding your breath no longer centers the sights by rewinding the sway at high speed, which shook the camera. A new setting, Holding breath centers the aim (off by default; recommended with sway without a scope), now fades the sway out in half a second, so the sights glide back to the center, with any scope or none. It replaces Hold breath recenter time.
-$MWB_Change_3.0_3	3D scopes (such as See Through Scopes'): after a shot, the weapon now stays still in the sights again, instead of starting the aiming idle animation (it only stayed still after a bolt-action shot).
-$MWB_Change_3.0_4	Aiming with a zoom now magnifies your weapon and scope as much as the world, even when you use a different field of view for the weapon (with a FOV mod). Before, the weapon and 3D scopes zoomed in far too much with a high world field of view. New setting: Weapon zoom matches the world (on by default).
-$MWB_Change_3.0_5	The Dear Modding UI menu can now be translated: its text comes from Interface\Translations\lubucake.modern-weapon-behavior_<language>.txt, with English and Brazilian Portuguese included.
-$MWB_Change_3.0_6	Crouching now makes your body shorter, so you can get under low obstacles. Under one, you stay crouched (crouch, sprint and jump won't stand you up) until there is room above you.
-$MWB_Change_3.0_7	The weapon HUD and the sway with 3D scopes are now off by default, for everyone: turn them on in the settings if you want them.
-$MWB_Change_3.0_8	For weapon authors: Animation Replacer rules no longer need a weapon. An entry without a weapon, keyword or form list works with any weapon and with none, for animations every weapon shares or the unarmed ones.
-$MWB_Change_2.9_1	The MCM menu was replaced by Dear Modding UI, which is now required. Your old settings are brought over automatically; all hotkeys, including OMOD switches, need to be set again.
-$MWB_Change_2.9_2	New menu pages: a list of every feature, an exclusions editor, this changelog, and tools for weapon authors (weapon info, live log and an on-screen debug overlay).
-$MWB_Change_2.9_3	New Animation Replacer: weapon mods can swap any of their animations for others, picked at random or in order, depending on things like ammo left, aiming, sprinting or perks.
-$MWB_Change_2.9_4	Third person: bolt-action weapons now wait for the shot animation before working the bolt, just like in first person.
-$MWB_Change_2.9_5	For weapon authors: shots fired from an animation (MWB_WeaponFireAmmo) no longer kick, and the new MWB_WeaponLeftFireAmmo fires from the left hand.
-$MWB_Change_2.9_6	Fixed fusion-style charging starting new charges by itself or ending too early.
-$MWB_Change_2.9_7	Slide: going downhill keeps the slide going and speeds it up, the steeper the faster; going uphill ends it, and so does running into a wall. You can also steer it left and right. New settings: Downhill speed, Uphill grace and Steering resistance.
-$MWB_Change_2.9_8	New tactical sprint option, Only tactical sprint drains AP: the normal sprint no longer drains action points (also in power armor), but they come back slower while you sprint (Action points regen while sprinting, 0.33 by default), after the game's usual delay.
-$MWB_Change_2.9_9	Holding your breath while aiming with a 3D scope or without a scope now brings the sights back to the center, smoothly (new setting: Hold breath recenter time), instead of leaving them off center.
-$MWB_Change_2.9_10	For weapon authors: the authors' guide moved next to the ESP, as "Modern Weapon Behavior - Authors Guide.md" (it was F4SE\Plugins\MWB\README.md).
-$MWB_Change_2.8_1	New hotkey to lower and raise your weapon (first person).
-$MWB_Change_2.8_2	The running animation with the weapon lowered now follows your movement speed.
-$MWB_Change_2.8_3	During a tactical sprint, pressing sprint again goes back to the normal sprint instead of stopping.
-$MWB_Change_2.8_4	The end of a sighted reload now cuts straight to the sighted idle, so the first shot after the reload is no longer swallowed by the blend; authors: end the sighted reload clip in the sighted idle pose.
-$MWB_Change_2.7_1	Slide lock: hidden and shown bones now follow the locked bones, and with disableInEmptyReloads they return to normal during empty reloads, so a new magazine no longer disappears from the hand.
-$MWB_Change_2.6_1	Fixed the sprint FOV showing in third person with the option off, when switching to third person or holstering while sprinting.
-$MWB_Change_2.6_2	New option Fire charged shot on full charge (off by default): weapons that charge fire on their own at full charge, releasing early cancels, holding charges again.
-$MWB_Change_2.6_3	New option Hold to fire semi-automatic (off by default): holding the trigger keeps firing semi-automatic weapons.
-$MWB_Change_2.6_4	New animation annotations MWB_dyn_StartLoop and MWB_dyn_EndLoop loop part of any animation until a Papyrus call ends or releases the loop.
-$MWB_Change_2.6_5	Fixed aiming and other MWB features in Power Armor first person when Tactical Reload is installed.
-$MWB_Change_2.6_6	Fixed the fusion-style charge firing early after releasing right after an automatic shot.
-$MWB_Change_2.6_7	Fixed Hold to fire semi-automatic adding an extra shot to a normal click.
-$MWB_Change_2.5_1	Fixed a crash when loading a save on the old-gen game with See Through Scopes.
-$MWB_Change_2.5_2	Full equip on weapon switch now also works with melee weapons.
-$MWB_Change_2.5_3	New option Fire mode switch on every gun (experimental, off by default): the hotkey switches fire mode instantly on guns without their own fire mode switch, at most once every 0.5 seconds.
-$MWB_Change_2.4_1	Looped reloads now use the MWB_Reload annotations: InsertShell adds one round and CallLoop starts the next pass; the Lever Action fix animations were updated.
-$MWB_Change_2.4_2	InsertShell also works without loopedReload, a pass with extra InsertShell skips to the last one when the magazine is full, and NPCs now do looped reloads too.
-$MWB_Change_2.4_3	Tactical sprint now works in third person, at the same speed as in first person.
-$MWB_Change_2.4_4	Jumping while sprinting plays the sprint transitions and no longer ends the tactical sprint.
-$MWB_Change_2.4_5	See Through Scopes no longer flickers at the start of a sighted bolt charge.
-$MWB_Change_2.4_6	MWB now adds its events and variables to every behavior the game loads, for much better compatibility with other behavior mods; it ships 7 behavior files instead of 38 and no longer includes a Power Armor first-person root.
-$MWB_Change_2.4_7	Authors: set the event of arm animation IDLEs in FO4Edit, since the Creation Kit no longer lists them.
-$MWB_Change_2.4_8	Fixed firing during a tactical sprint dropping back to the normal sprint.
-$MWB_Change_2.4_9	Fixed the tactical reload of Vanilla Reanimation Project.
-$MWB_Change_2.4_10	Sprint start and stop clips now blend out over 0.25 seconds instead of ending abruptly.
-$MWB_Change_2.3_1	Fixed firing during and right after a sighted bolt charge playing the hip fire animation and blending oddly.
-$MWB_Change_2.3_2	Fixed the end of a looped reload being skipped after a quick tap on aim.
-$MWB_Change_2.3_3	Stopping a looped reload by firing no longer cuts its ending.
-$MWB_Change_2.2_1	Arm animations that are not Locked now restart on the same arm instead of being refused, fixing the weapon swinging aside when picking up items quickly.
-$MWB_Change_2.2_2	Manual reload: pulling the trigger on an empty magazine now dry fires instead of reloading.
-$MWB_Change_2.2_3	Default exclusions now cover the vanilla Double-Barrel Shotgun, which was loading 3 shells.
-$MWB_Change_2.1_1	New slide lock key disableInFireLast: the slide now locks as soon as the magazine is empty, or waits for the last-shot clip to finish when set to true.
-$MWB_Change_2.1_2	Fixed aim getting stuck and the sprint getting slow when sprinting in the middle of a sighted bolt charge.
-$MWB_Change_2.1_3	Fixed weapons with their own GunBehavior not firing while aiming after a sighted shot.
-$MWB_Change_2.0_1	A sighted reload started while aiming no longer leaves the sights for a moment, so See Through Scopes no longer flickers.
-$MWB_Change_2.0_2	Sprint start and stop clips now play footsteps.
-$MWB_Change_2.0_3	Jumping during a tactical sprint returns to the normal sprint.
-$MWB_Change_2.0_4	Slide lock waits for the last-shot clip to finish.
-$MWB_Change_2.0_5	Last shot in third person: the weapon's WPNFireLastReadySlave clip, with the new thirdPerson key in fireLast.
-$MWB_Change_2.0_6	Fixed aim getting stuck after loading a save even with the fix from 1.7.
-$MWB_Change_2.0_7	Arm animations reworked: each arm plays its own, only a busy arm refuses a new one, and Locked animations always play; fixes the optional stimpak locking the player in combat.
-$MWB_Change_2.0_8	Sighted bolt charge: toggling aim no longer restarts the bolt or its sound, and the bolt after a shot always plays.
-$MWB_Change_2.0_9	See Through Scopes stays on during sighted reloads and sighted bolt charges.
-$MWB_Change_2.0_10	Fixed the third-person automatic fire rate increasing on state changes (releasing aim while firing, walking, crouching, turning).
-$MWB_Change_1.9_1	Fixed a crash when sliding with FP Gunplay Overhaul.
-$MWB_Change_1.8_1	New Tactical sprint option (off by default): press sprint again while sprinting for faster movement and animation at a higher AP cost, like in Call of Duty.
-$MWB_Change_1.8_2	New Slide option (off by default): crouch while sprinting to slide forward, with sounds based on the ground material; crouch again to stand up.
-$MWB_Change_1.8_3	Tactical sprint and slide numbers can be tuned; authors can add optional tactical sprint clips and a slide clip per weapon.
-$MWB_Change_1.8_4	Last shot: optional WPNFireLastReady and WPNFireLastSighted clips play on the last round, with the new fireLast key and exclusion.
-$MWB_Change_1.8_5	New in-game exclusions panel: exclude features per weapon or keyword without writing JSON, applied immediately.
-$MWB_Change_1.8_6	MCM reorganized into Reload, Weapons, Movement, Interface, Exclusions, Hotkeys and Debug pages; saved choices are kept.
-$MWB_Change_1.8_7	Ammo check: the icon now matches the weapon type and shows the remaining rounds.
-$MWB_Change_1.8_8	New option Ammo check on every gun (off by default): shows the ammo check widget for 2.5 seconds on weapons without an ammo check animation.
-$MWB_Change_1.8_9	New sub-option for Bullet in the chamber: only on weapons with a first-person tactical reload.
-$MWB_Change_1.8_10	Fixed crashes with the weapon HUD on loading screens and when the ammo check display closes; the widget falls back to the HUD ammo counter when its bone is off screen.
-$MWB_Change_1.7_1	Arm animations now work with melee weapons; Locked ones block attacks and blocking.
-$MWB_Change_1.7_2	Fixed aim being stuck right after loading a save.
-$MWB_Change_1.6_1	New exclusion manualReload for weapons that should reload on their own with Manual reload on.
-$MWB_Change_1.6_2	Slide lock: new lock and release sounds, and bones that can be hidden or shown while locked (such as the rounds in the magazine).
-$MWB_Change_1.6_3	Weapon HUD: fixed a broken reserve count and shows the name you gave the weapon at the workbench.
-$MWB_Change_1.6_4	New option Full equip on weapon switch (off by default): the full equip animation plays when switching weapons from favorites or hotkeys.
-$MWB_Change_1.6_5	The sighted reload aim lock now resets when switching weapons.
-$MWB_Change_1.6_6	The default exclusions are now a separate, recommended installer option.
-$MWB_Change_1.5_1	Clips missing from AnimTextData now load on their own, so AnimTextData is recommended but no longer required.
-$MWB_Change_1.5_2	Animated aim in and out with the new aimDownSight key, timed to the weapon's aim time.
-$MWB_Change_1.5_3	New option Sighted fire jiggle (on by default).
-$MWB_Change_1.5_4	Fixed sprinting too fast with Addictol's Sprint Speed Mult.
-$MWB_Change_1.5_5	Hold breath no longer releases when firing with 3D scopes or without a scope.
-$MWB_Change_1.5_6	Fixed sighted fire not being recognized, which affected aim sway, hold breath, fire mode switching and Fire while sprinting.
-$MWB_Change_1.5_7	Hold to block now slows you by 50% instead of 30%.
-$MWB_Change_1.4_1	Third-person tactical reloads now animate the weapon parts.
-$MWB_Change_1.3_1	Form lists can be used in weapon JSON files and exclusions.
-$MWB_Change_1.3_2	Weapon HUD: ammo names without sorting tags and a counter above 999.
-$MWB_Change_1.3_3	Reloading with both legs crippled in third person now goes through the tactical reload choice.
-$MWB_Change_1.3_4	Fixed head tracking for the player and NPCs.
-$MWB_Change_1.2_1	Fixed crashes on the old-gen game when aiming and when loading a save with See Through Scopes, and 8 fake grenades on the HUD.
-$MWB_Change_1.2_2	New options, off by default: Hold to block, Fire while sprinting and Manual reload.
-$MWB_Change_1.2_3	Third-person weapon behavior fixes from another Nexus mod.
-$MWB_Change_1.1_1	MWB is now standalone: its own tactical reload, sprint reload and sprint bolt charge, without Tactical Reload or Sprint Reload, and it translates Tactical Reload's events.
-$MWB_Change_1.1_2	Per-weapon JSON files and exclusions.
-$MWB_Change_1.1_3	New animation annotations to fire ammo, use an item, cast a spell and send events.
-$MWB_Change_1.1_4	Arm animations, with or without camera, plus an optional plugin for a stimpak on the left arm.
-$MWB_Change_1.1_5	Weapon actions: inspect and ammo check hotkeys, empty inspect and empty ammo check, and ammo check text attached to a bone in 11 languages; first-person-only actions are refused in third person.
-$MWB_Change_1.1_6	Slide lock, fire mode switching (adds the required Modern Weapon Behavior.esp) and a pose per fire mode.
-$MWB_Change_1.1_7	New options Bullet in the chamber and Drop unspent ammo (off by default).
-$MWB_Change_1.1_8	New weapon HUD.
-$MWB_Change_1.1_9	Sprint: equip while sprinting, reload to idle, optional sprint FOV in third person and sprint animation speed.
-$MWB_Change_1.1_10	Aim sway and hold breath for See Through Scopes sights, three Aim sway options, and a fix for See Through Scopes sights slowly drifting.
-$MWB_Change_1.1_11	Fixed the bolt charge being cut when switching perspective.
-$MWB_Change_1.0_1	Looped reloads in first and third person.
-$MWB_Change_1.0_2	Sprint start and stop, and equip while sprinting, in first person.
-$MWB_Change_1.0_3	Sighted reloads in first person.
-$MWB_Change_1.0_4	Tactical reload set in JSON, without keywords.
-$MWB_Change_1.0_5	Inspect, ammo check and special attack through Papyrus.
-$MWB_Change_1.0_6	Merged behaviors combining vanilla, Tactical Reload, Sprint Reload and See Through Scopes.
-$MWB_Change_1.0_7	Installer option for the Far Harbor Lever Action fix.
+$MWB_Change_3.5_1	Added a new weapon inertia feature for first person, OFF by default. Your weapon lags behind or moves ahead when you look around, move, jump and land, and you can configure each part of it.
+$MWB_Change_3.5_2	Added a new wall proximity feature for first person, OFF by default. Your weapon pulls back when you get too close to walls and objects.
+$MWB_Change_3.5_3	Added a new hit reaction feature for first person, OFF by default. Your weapon is pushed away from the direction of the hits you take, and you can configure each part of it.
+$MWB_Change_3.5_4	Added new options to reduce or disable the movement that the vanilla weapons already do in first person when you look around, stop, crouch and jump.
+$MWB_Change_3.5_5	Added an option to disable the automatic lowering of your weapon when you get too close to something.
+$MWB_Change_3.5_6	Added support for the new optional WPNSlideLoop and WPNSlideEnd animations, which play while you are sliding and when the slide ends.
+$MWB_Change_3.5_7	Fixed an issue which caused the slide lock and fire mode pose features to stop working when another mod hooked the same animation function.
+$MWB_Change_3.4_1	Added multiple new features for weapon projectiles like overpenetration, ricochets and hitscan missiles. These were migrated from my D2 Weapon Perks so other weapons can make use of them without requiring an extra mod.
+$MWB_Change_3.4_2	Added "MWB.LoadRounds" and "MWB.NotifyWeaponGraph" Papyrus functions.
+$MWB_Change_3.4_3	Fixed an issue in the third person weapon behavior which caused the firing animation to blend into itself, re-firing the VFX events tied to the weaponFire annotation.
+$MWB_Change_3.4_4	Removed MWB's dynamic loop annotations since they were a proof of concept with no proven real usage.
+$MWB_Change_3.3_1	The WPNSlide animation is no longer cut when the slide ends.
+$MWB_Change_3.3_2	The slide no longer deactivates early when sliding into an obstacle.
+$MWB_Change_3.3_3	The WPNEquipSprinting and WPNEquipFastSprinting animations now transition to WPNSprintStop/Idle/Run immediately if the player stops sprinting while they are still playing.
+$MWB_Change_3.2_1	The crouch collision feature no longer slowly pulls the player upwards when using certain skeleton mods.
+$MWB_Change_3.2_2	Added a new option to the ammo HUD feature which disables the fade-out that happens after a few seconds without any action.
+$MWB_Change_3.2_3	Fixed an issue related to the fusion charge feature which made charge-based weapons keep their charged VFX after a successful shot.
+$MWB_Change_3.1_1	Added the "MWB_Reload.RemoveShell" animation annotation, which removes 1 round from the magazine and sends it directly to the reserve whenever called.
+$MWB_Change_3.1_2	Drawing a weapon no longer locks you out of the graph's combat state, meaning that you can now jump, aim, shoot, etc. while playing any equip animation.
+$MWB_Change_3.1_3	The crouch collision feature now correctly ignores objects that don't have collision with the player.
+$MWB_Change_3.1_4	The crouch collision feature now has a toggle which comes OFF by default.
+$MWB_Change_3.0_1	Added the WPNInspect animation to melee weapons.
+$MWB_Change_3.0_2	Added an option to center the aim when holding your breath, OFF by default.
+$MWB_Change_3.0_3	Added a translation layer to the DMUI menu, so translators can now translate the whole UI as they see fit. English and Portuguese are available by default.
+$MWB_Change_3.0_4	Added an option to fix a bad vanilla calculation which caused the viewmodel FOV to be extremely zoomed in when aiming while the world FOV and the viewmodel FOV are different, ON by default since the default behavior is detrimental to the gameplay.
+$MWB_Change_3.0_5	Fixed an issue which caused semi-automatic weapons with 3D scopes (STS only) and no bolt charge to start playing the sighted idle animation after a sighted shot, knocking the aim off center.
+$MWB_Change_3.0_6	MWB now rescales the collision box of the player when crouched, meaning that you can now both crouch and slide through obstacles that would, in theory, be too low for you. If you use Uneducated Shooter you should disable its own implementation of it.
+$MWB_Change_3.0_7	The animation replacement module now accepts global rules instead of requiring a keyword or a weapon to be specified.
+$MWB_Change_3.0_8	Both the ammo HUD and sway with 3D scopes are now OFF by default.
+$MWB_Change_2.9_1	Added a whole new submodule which allows realtime animation replacement, similar to Skyrim's Open Animation Replacer.
+$MWB_Change_2.9_2	Added a new animation annotation called "MWB_WeaponLeftFireAmmo" which allows any AMMO object to be fired from the "WeaponLeft" bone.
+$MWB_Change_2.9_3	Added a new feature to the slide, which now accelerates when sliding downhill. New settings were also added to configure how it behaves.
+$MWB_Change_2.9_4	Added a new option to make only the tactical sprint drain AP, OFF by default.
+$MWB_Change_2.9_5	Fixed a lot of annoying issues related to the native engine sway/wobble added to 3D scopes and non-scoped weapons.
+$MWB_Change_2.9_6	Fixed a vanilla issue which made custom bolt action weapons play the bolt charge animation right after firing without any delay in 3rd person.
+$MWB_Change_2.9_7	Fixed an issue related to the fusion charge which made charge-based weapons fire another fully charged shot too early.
+$MWB_Change_2.9_8	The MCM menu was replaced by DMUI, which is now a requirement. Old settings are brought over automatically but all hotkeys, including OMOD switches, need to be set under DMUI's general settings.
+$MWB_Change_2.9_9	The game's bolt charge logic was improved to make it an actually required event, so no more skipping it by changing perspectives or aiming in 3rd person.
+$MWB_Change_2.8_1	Added the option to lower/raise the equipped weapon via an MCM hotkey.
+$MWB_Change_2.8_2	The WPNRunGunDown animation now follows the player's velocity the same way animations like WPNRunForwardReady do.
+$MWB_Change_2.8_3	Pressing the sprint key during a tactical sprint no longer disables the sprint as a whole.
+$MWB_Change_2.8_4	Changed the blending time for the "sighted reload -> idle" to be instant.
+$MWB_Change_2.7_1	Fixed an issue where bones hidden during a slide lock weren't being shown again until the slide lock turned off.
+$MWB_Change_2.6_1	Added the option to fire charged shots automatically on full charge, similar to Destiny 2's fusion/linear fusion rifles, OFF by default.
+$MWB_Change_2.6_2	Added the option to keep firing semi-automatic weapons without having to release the fire button, OFF by default.
+$MWB_Change_2.6_3	Added MWB_dyn_StartLoop and MWB_dyn_EndLoop annotations that can be used in any dynamic animation.
+$MWB_Change_2.6_4	MWB can now inject its events and variables into messed up behaviors like TR's PowerArmorFirstRoot. This fixes an issue that prevented ADS and other stuff from working while playing in first person inside Power Armor.
+$MWB_Change_2.6_5	Fixed an issue where the third person sprinting FOV effect was being activated when switching from 1st to 3rd with MWB's 3rd person FOV option disabled.
+$MWB_Change_2.5_1	Added melee weapons to the full equip on weapon switch feature.
+$MWB_Change_2.5_2	Added the option to switch the fire mode of most weapons on the fly. This is highly experimental so use it at your own risk, OFF by default.
+$MWB_Change_2.5_3	Fixed a crash that would occur on OG when loading a save.
+$MWB_Change_2.4_1	Expanded the BCR system and changed the annotations used by it. It was already possible to create animations with more than one shell insertion per run/loop, but now MWB will advance the time of the animation to the last insertion whenever the magazine gets full in the middle of it.
+$MWB_Change_2.4_2	The tactical sprint now works in 3rd person. The slide will too once I get a proper animation for it in the future.
+$MWB_Change_2.4_3	The tactical sprint no longer turns off when jumping.
+$MWB_Change_2.4_4	The see-through effect from STS no longer briefly deactivates when doing a sighted bolt-charge or sighted reload.
+$MWB_Change_2.4_5	Fixed an issue which was causing the sprint transitions to not be called after firing while running.
+$MWB_Change_2.4_6	All of MWB's events and variables are now injected into the behavior files during runtime, and the redistributed behavior files are now restricted to only the ones that MWB makes actual changes to. This (finally) enables better compatibility with other popular mods like the Merged RootBehavior, Vanilla Reanimation Project and similar.
+$MWB_Change_2.3_1	Fixed all remaining issues related to the sighted bolt charge behavior.
+$MWB_Change_2.3_2	Improved how the BCR's loop cancel works so it doesn't end the reload animation abruptly.
+$MWB_Change_2.2_1	Added the Double Barrel Shotgun to the default exclusion list for bullet in the chamber.
+$MWB_Change_2.2_2	Improved how the manual reload works so it actually requires a reload press when enabled. The dry fire sound now plays instead when firing a weapon with an empty mag.
+$MWB_Change_2.2_3	Fixed an issue related to one-arm dynamic animations which was causing the default "dyn_ActivationAllowMovement" event to be sent instead.
+$MWB_Change_2.1_1	Added the option to disable the slide lock during fire last animations.
+$MWB_Change_2.1_2	Fixed a few issues related to sighted bolt charge that could prevent the player from firing when using custom 1st person behaviors.
+$MWB_Change_2.0_1	Added a fire last animation for 3rd person.
+$MWB_Change_2.0_2	Added 3rd person behavior fixes related to fire rate issues during sighted transitions, credits to BlueeeenMoonEater.
+$MWB_Change_2.0_3	Fixed some issues related to sighted reload animations.
+$MWB_Change_2.0_4	Fixed some issues related to sighted bolt charge animations.
+$MWB_Change_2.0_5	Fixed some issues related to the one-arm dynamic animations feature.
+$MWB_Change_2.0_6	Fixed some issues that could occur when using STS + FTS.
+$MWB_Change_2.0_7	Fixed an issue related to the aiming state which was preventing some players from entering ADS after loading a game.
+$MWB_Change_2.0_8	Improved how the sprint transition works so it plays footstep sounds whenever it makes sense.
+$MWB_Change_2.0_9	Improved the slide lock behavior so it doesn't activate during fire last animations.
+$MWB_Change_2.0_10	The tactical sprint is now deactivated when jumping, preventing some weird animation blending when landing on the ground.
+$MWB_Change_1.9_1	Fixed a crash that would occur when using FP Gunplay Overhaul with MWB's new slide feature enabled.
+$MWB_Change_1.8_1	Added an option to enable the ammo check in any weapon.
+$MWB_Change_1.8_2	Added new magazine icons to the ammo check feature, which now displays 4 icons based on the weapon's ammo type.
+$MWB_Change_1.8_3	Added an option to enable the bullet in the chamber only for TR patched weapons.
+$MWB_Change_1.8_4	Added tactical sprint and slide, both support new optional animations for your weapon mods and can be customized, OFF by default. And yes, you can slide cancel.
+$MWB_Change_1.8_5	Added fire last as a new optional animation for your weapon mods. Automatic weapons are not supported.
+$MWB_Change_1.8_6	Added an option to manage your personal exclusions on the fly through the MCM menu.
+$MWB_Change_1.8_7	Reorganized the MCM menu.
+$MWB_Change_1.8_8	Fixed an issue that could cause a crash when entering a loading screen, scaleform shenanigans as per usual.
+$MWB_Change_1.7_1	MWB's one-arm dynamic animations now work with melee weapons.
+$MWB_Change_1.7_2	MWB's TR JSON now finds the keywords by their names rather than their FormIDs, which somehow TR's author managed to mess up after their 1.3 release.
+$MWB_Change_1.7_3	Fixed an issue where sometimes after loading a save the aim button would not respond until the player performed any other action.
+$MWB_Change_1.6_1	Added manual reload to the list of features accepted by the exclusion list.
+$MWB_Change_1.6_2	Added the option to hide/show bones during the slide lock.
+$MWB_Change_1.6_3	Added the option to play sounds when the slide lock kicks in/out.
+$MWB_Change_1.6_4	Added the option to force the "first equip" instead of the fast one when switching weapons.
+$MWB_Change_1.6_5	Fixed an issue where the ammo HUD would show the reserve ammo incorrectly when removing the currently equipped ammo from the inventory.
+$MWB_Change_1.6_6	The ammo HUD now displays custom names for renamed weapons.
+$MWB_Change_1.6_7	The default exclusion list from MWB is now an optional file in the FOMOD installer.
+$MWB_Change_1.5_1	Added ADS transition animations.
+$MWB_Change_1.5_2	Added a new option in the MCM to toggle ADS firing jiggle animations.
+$MWB_Change_1.5_3	Fixed a conflict with Addictol which made the sprint speed way too high.
+$MWB_Change_1.5_4	Fixed an issue where the aim wobble was not behaving correctly on unscoped weapons.
+$MWB_Change_1.5_5	The hold to block now applies a 50% move speed penalty instead of 30%.
+$MWB_Change_1.5_6	MWB no longer relies on generated AnimTextData to find the animation files. This also applies to anything related to animations in the game.
+$MWB_Change_1.4_1	Fixed an issue where the 3rd person reserve reload would not play properly in the character's upper body.
+$MWB_Change_1.3_1	Added FormLists as a new way to enable features in the JSON.
+$MWB_Change_1.3_2	Restored the third person headtracking for both the player and NPCs (hkxpack was messing up stuff during the repacking process).
+$MWB_Change_1.3_3	Fixed an issue where a reload in third person with both legs crippled would use the previous reload type for TR.
+$MWB_Change_1.3_4	Fixed an issue where the ammo HUD would display the ammo name with sorting tags (if present).
+$MWB_Change_1.3_5	The ammo HUD now displays up to 4 digits for both the magazine and reserve ammo counts.
+$MWB_Change_1.2_1	Added manual reload.
+$MWB_Change_1.2_2	Added firing while sprinting.
+$MWB_Change_1.2_3	Added hold to block with melee weapons.
+$MWB_Change_1.2_4	Reworked and reimplemented many 3rd person behavior fixes from the community. Credits to jarari and CarbonWaffle.
+$MWB_Change_1.2_5	Fixed a crash that could occur when aiming down sights.
+$MWB_Change_1.2_6	Fixed a crash that could occur when loading a save with STS installed.
+$MWB_Change_1.2_7	Fixed the ammo HUD's grenade display counter that wasn't updating when loading a save without any explosives equipped.
+$MWB_Change_1.1_1	Added bullet in the chamber.
+$MWB_Change_1.1_2	Added the option to drop the loaded ammo when doing a partial reload.
+$MWB_Change_1.1_3	Added a new ammo HUD, which can be deactivated at any time to bring the original back (works with FallUI, DEF_UI untested).
+$MWB_Change_1.1_4	Added fire mode switch with a custom animation.
+$MWB_Change_1.1_5	Added the option to enable/disable the aim wobble for any kind of scope, even iron sights.
+$MWB_Change_1.1_6	Added the option to enable/disable the FOV effect from third person sprinting.
+$MWB_Change_1.1_7	Added an exclusion list for weapons/keywords. MWB already ships with some for the bullet in the chamber feature.
+$MWB_Change_1.1_8	Added the Reload -> Idle transition that the old BCR relies on.
+$MWB_Change_1.1_9	Fully implemented the ammo check into MWB's core features with a new custom HUD that displays during the animation.
+$MWB_Change_1.1_10	Changed how the SprintStart -> Sprint transition works so it blends seamlessly from one animation to another.
+$MWB_Change_1.1_11	Tweaked the lever action rifle's WPNReloadCropped.hkx, increasing the time it takes for the bullet to be unculled. The blending should be a lot better now.
+$MWB_Change_1.0_1	Added looped reloads for 1st and 3rd person.
+$MWB_Change_1.0_2	Added sprint start and stop animations for 1st person.
+$MWB_Change_1.0_3	Added animations for equipping a weapon while sprinting in 1st person.
+$MWB_Change_1.0_4	Added sighted reloads for 1st person.
+$MWB_Change_1.0_5	Added tactical reloads that are enabled through JSON instead of keywords.
+$MWB_Change_1.0_6	Added weapon inspection, ammo check and special attack animations that can be called from Papyrus.
+$MWB_Change_1.0_7	Merged the vanilla, Tactical Reload, Sprint Reload and See Through Scopes behaviors into a single set of files.
+$MWB_Change_1.0_8	Added an option in the FOMOD installer for the Lever Action Rifle animations from Far Harbor.
 $MWB_Page_Ballistics	Ballistics and reloading
 $MWB_Page_Ballistics_Summary	Extra effects for attachments, ammunition and arrow projectiles. Weapon and mod exclusions take priority.
 $MWB_Group_BallisticMods	Magazines and receivers
