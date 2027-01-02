@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "plugin": "Fallout4.esm",
+      "weapon": "0x00100AE9",
+      "weaponModeSwitch": {
+        "fireSelector": true,
+        "energyBarrel": true,
+        "animation": false,
+        "requiresAnyOMods": [
+          { "plugin": "Fallout4.esm", "formId": "0x00102B5C" },
+          { "plugin": "Fallout4.esm", "formId": "0x0019ECC3" }
+        ],
+        "modes": [
+          { "name": "Semi-automatic", "parts": [ "Modern Weapon Behavior.esp|0x00000802" ] },
+          { "name": "Automatic", "parts": [ "Modern Weapon Behavior.esp|0x00000801" ] }
+        ]
+      }
+    }
+  ]
+}

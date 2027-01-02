@@ -69,7 +69,8 @@
             "plugin": "MunitionsReloaded.esp",
             "formId": "0x000CD80C"
           },
-          "icon": "subsonic"
+          "icon": "subsonic",
+          "semiAutoOnly": true
         }
       ],
       "icon": "ballistic"

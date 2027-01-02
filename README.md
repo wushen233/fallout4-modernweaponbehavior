@@ -50,7 +50,7 @@ MWB also fixes a few vanilla issues, supports See Through Scopes and injects its
 
 ## Weapon mode switching
 
-The **Switch weapon mode** action keeps the existing `mwb.switch-fire-mode` binding in Fusion Settings and Dear Modding UI. The eight vanilla profiles use `weaponModeSwitch` with `fireSelector: true`, `animation: false` and the existing receiver filters. The first mode selects semi-automatic fire and the second selects automatic fire. Each takes one OMOD on the same attach point. The **Fire mode switch** setting applies to these selectors. Other 3.6 weapon modes follow the author's rules independently.
+The **Switch weapon mode** action keeps the existing `mwb.switch-fire-mode` binding in Fusion Settings and Dear Modding UI. The eleven vanilla profiles use `weaponModeSwitch` with `fireSelector: true`, `animation: false` and receiver or barrel filters. The three energy weapon profiles use automatic barrels. Switching the receiver or barrel restores its native fire mode if the selector is no longer supported. The first mode selects semi-automatic fire and the second selects automatic fire. Each takes one OMOD on the same attach point. The **Fire mode switch** setting applies to these selectors. Other 3.6 weapon modes follow the author's rules independently.
 
 Legacy `fireModeSwitch` entries are converted on load. An explicit `weaponModeSwitch` in the same entry takes priority. With no `hasSwitchAnimation` override the legacy adapter checks for `WPNSwitchWeaponMode.hkx` in first person. The following legacy example still works.
 

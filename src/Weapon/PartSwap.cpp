@@ -185,7 +185,8 @@ namespace
             }
 
             Mods->RemoveInvalidMods(&Weapon->attachParents);
-            Accepted = std::ranges::all_of(In, [Mods](const auto Part) { return Mods->HasMod(*Part); });
+            Accepted = std::ranges::all_of(In, [Mods](const auto Part) { return Mods->HasMod(*Part); }) &&
+                       std::ranges::none_of(Out, [Mods](const auto Part) { return Mods->HasMod(*Part); });
             Rebuild(*Extra, Base);
         }
 

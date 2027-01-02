@@ -654,3 +654,34 @@ $MWB_Change_3.6_6	Added a new option to the wall proximity feature that keeps yo
 $MWB_Change_3.6_7	Removed the fire mode switch feature since the weapon mode switch replaces it. Weapons that had their fire mode changed will go back to their original one.
 $MWB_Change_3.6_8	Removed the "MWB.NotifyWeaponGraph" Papyrus function since the vanilla "PlaySubGraphAnimation" does the same thing.
 $MWB_Change_3.6_9	Fixed an issue which caused the firing VFX events tied to the weaponFire annotation to play twice when shooting while sneaking and aiming in third person.
+$MWB_Mode_Ammo	This ammunition only supports semi-automatic fire.
+$MWB_Mode_Low	Low ammo. Reload to select automatic fire.
+$MWB_Mode_Part	The current receiver or barrel does not support mode switching.
+$MWB_Mode_Unavailable	No other weapon mode is available.
+$MWB_Mode_Busy	Weapon busy. Try switching again in a moment.
+$MWB_Mode_Failed	Could not apply the weapon parts.
+$MWB_Mode_Charged	Charged
+$MWB_Mode_Burst	Burst
+$MWB_Mode_Suppressed	Suppressed
+$MWB_Mode_Standard	Standard
+$MWB_Mode_Number	Mode {}
+$MWB_Option_EnergySelectors	Energy weapon fire selectors
+$MWB_Option_EnergySelectors_Info	Allows semi-automatic and automatic fire with compatible laser, Institute laser and plasma barrels.
+$MWB_Option_RecheckSelector	Restore fire mode after changing parts
+$MWB_Option_RecheckSelector_Info	Removes the selector when the equipped receiver or barrel no longer supports it. The new part determines the fire mode.
+$MWB_Option_AmmoSemiOnly	Restrict automatic fire by ammo type
+$MWB_Option_AmmoSemiOnly_Info	Switches to semi-automatic and blocks automatic fire with marked explosive, subsonic and slug rounds on supported weapons.
+$MWB_Option_LowAmmoSemi	Semi-automatic at low ammo
+$MWB_Option_LowAmmoSemi_Info	Either threshold switches a supported gun to semi-automatic. Reloading allows manual selection again.
+$MWB_Option_LowAmmoRounds	Rounds remaining
+$MWB_Option_LowAmmoRounds_Info	Triggers at or below this many loaded rounds. Zero disables this threshold.
+$MWB_Option_LowAmmoPercent	Magazine remaining (%)
+$MWB_Option_LowAmmoPercent_Info	Triggers at or below this percentage of magazine capacity. Zero disables this threshold.
+$MWB_Option_ProfileCrouch	Weapon-specific crouch distance
+$MWB_Option_ProfileCrouch_Info	Uses the weapon profile for crouched pullback when the manual value is zero. A positive manual value overrides the profile.
+$MWB_Option_ModCrouch	Barrel and suppressor adjustment
+$MWB_Option_ModCrouch_Info	Long barrels and suppressors increase the profile pullback. Short barrels reduce it.
+$MWB_Option_ProfileLean	Weapon-specific lean distance
+$MWB_Option_ProfileLean_Info	Scales manual and automatic lean distance by weapon type. Heavy weapons lean less.
+$MWB_Option_ModeHUD	Special modes and switch hints
+$MWB_Option_ModeHUD_Info	Adds special mode names to the weapon HUD and shows why a mode switch was refused.

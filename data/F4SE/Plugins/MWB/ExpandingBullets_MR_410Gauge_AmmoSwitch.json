@@ -25,7 +25,8 @@
             "formId": "0x00051A75"
           },
           "icon": "shotgun",
-          "ricochet": true
+          "ricochet": true,
+          "semiAutoOnly": true
         },
         {
           "ammo": {

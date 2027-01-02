@@ -13,6 +13,7 @@
 */
 
 #include "FusionBridge.h"
+#include "Weapon/WeaponMode.h"
 #include "WeaponHUD.h"
 #include "AmmoCheckDisplay.h"
 #include "HUDValues.h"
@@ -512,6 +513,9 @@ namespace
     [[nodiscard]] WeaponText ReadWeapon(const Core::EquippedWeapon& Weapon)
     {
         WeaponText Text{ .Name = WeaponName(Weapon) };
+        // Fusion uses the trigger field for the item-card label. Preserve it for custom modes.
+        if (const auto Mode = WeaponMode::SpecialLabel(Weapon); !Mode.empty())
+            Text.Name += " · " + Mode;
 
         const RE::TESAmmo* Ammo = Weapon.Data && Weapon.Data->ammo ? Weapon.Data->ammo : nullptr;
 

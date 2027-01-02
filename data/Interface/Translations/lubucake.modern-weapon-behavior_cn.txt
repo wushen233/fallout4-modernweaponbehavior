@@ -654,3 +654,34 @@ $MWB_Change_3.6_6	贴墙收枪新增蹲伏时保持武器后收的选项。
 $MWB_Change_3.6_7	官方版以武器模式切换取代旧射击模式切换，已切换射击模式的武器将恢复原状。此分支保留了旧配置的兼容支持。
 $MWB_Change_3.6_8	官方版移除了 Papyrus 函数 MWB.NotifyWeaponGraph，原版 PlaySubGraphAnimation 可实现相同功能。此分支保留了旧接口。
 $MWB_Change_3.6_9	修复第三人称下蹲伏瞄准射击时，weaponFire 动画标记关联的射击特效事件会触发两次的问题。
+$MWB_Mode_Ammo	当前弹种仅支持半自动射击。
+$MWB_Mode_Low	弹量过低，装填后可切换全自动。
+$MWB_Mode_Part	当前机匣或枪管不支持模式切换。
+$MWB_Mode_Unavailable	当前没有可切换的武器模式。
+$MWB_Mode_Busy	武器正在操作中，请稍后再切换。
+$MWB_Mode_Failed	武器配件切换失败。
+$MWB_Mode_Charged	蓄力
+$MWB_Mode_Burst	点射
+$MWB_Mode_Suppressed	消音
+$MWB_Mode_Standard	标准
+$MWB_Mode_Number	模式 {}
+$MWB_Option_EnergySelectors	能量武器射击模式切换
+$MWB_Option_EnergySelectors_Info	激光枪、学院激光枪和等离子枪装有适配的自动枪管时，可切换半自动和全自动。
+$MWB_Option_RecheckSelector	更换配件后校正射击模式
+$MWB_Option_RecheckSelector_Info	更换机匣或枪管后，若新配件不支持切换，移除射击模式配件，恢复新配件的射击方式。
+$MWB_Option_AmmoSemiOnly	按弹种限制全自动
+$MWB_Option_AmmoSemiOnly_Info	适配武器使用配置中标记的高爆弹、亚音速弹或独头弹时，自动切回半自动，并限制切换至全自动。
+$MWB_Option_LowAmmoSemi	低弹量自动切换半自动
+$MWB_Option_LowAmmoSemi_Info	适配武器满足任一阈值时切回半自动。装填后可手动切回全自动。
+$MWB_Option_LowAmmoRounds	剩余弹数阈值
+$MWB_Option_LowAmmoRounds_Info	已装填弹数不高于此值时触发。设为 0 可关闭此项判断。
+$MWB_Option_LowAmmoPercent	弹匣剩余比例（%）
+$MWB_Option_LowAmmoPercent_Info	弹匣剩余比例不高于此值时触发。设为 0 可关闭此项判断。
+$MWB_Option_ProfileCrouch	按武器调整蹲伏收枪
+$MWB_Option_ProfileCrouch_Info	蹲伏时收枪设为 0 时按武器配置调整后收比例。手动设为正值时优先使用手动值。
+$MWB_Option_ModCrouch	枪管和消音器修正
+$MWB_Option_ModCrouch_Info	使用武器配置时，长枪管和消音器增加后收幅度，短枪管减小后收幅度。
+$MWB_Option_ProfileLean	按武器调整侧倾距离
+$MWB_Option_ProfileLean_Info	按武器类型调整手动和自动侧倾距离。重型武器的探身距离更短。
+$MWB_Option_ModeHUD	特殊模式与切换提示
+$MWB_Option_ModeHUD_Info	在武器 HUD 显示特殊模式名称，切换失败时提示原因。

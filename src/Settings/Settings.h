@@ -119,6 +119,16 @@ namespace Settings
         LeanDistance,
         LeanAngle,
         LeanSmoothness,
+        EnergySelectors,
+        RecheckSelector,
+        AmmoSemiOnly,
+        LowAmmoSemi,
+        LowAmmoRounds,
+        LowAmmoPercent,
+        ProfileCrouch,
+        ModCrouch,
+        ProfileLean,
+        ModeHUD,
 
         Count
     };
@@ -130,6 +140,11 @@ namespace Settings
     };
 
     void Load();
+
+    [[nodiscard]] constexpr bool WholeNumber(Option Which)
+    {
+        return Which == Option::LowAmmoRounds || Which == Option::LowAmmoPercent;
+    }
 
     [[nodiscard]] bool IsToggle(Option Which);
 

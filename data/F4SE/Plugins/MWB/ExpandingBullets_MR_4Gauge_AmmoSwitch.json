@@ -25,7 +25,8 @@
             "formId": "0x001CDC31"
           },
           "icon": "shotgun",
-          "ricochet": true
+          "ricochet": true,
+          "semiAutoOnly": true
         },
         {
           "ammo": {
@@ -58,7 +59,8 @@
             "plugin": "MunitionsReloaded.esp",
             "formId": "0x001CDC33"
           },
-          "icon": "explosive"
+          "icon": "explosive",
+          "semiAutoOnly": true
         }
       ],
       "icon": "shotgun"

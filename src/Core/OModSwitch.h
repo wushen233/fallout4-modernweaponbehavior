@@ -50,6 +50,7 @@ namespace OModSwitch
     void ResetPendingSwitches();
     void ResetPendingAmmoReload();
     void TickPendingAmmoReload();
+    [[nodiscard]] bool AmmoReloadPending();
     [[nodiscard]] bool HasAvailableAmmoSwitchTarget(
         RE::PlayerCharacter* a_player,
         const RE::BGSObjectInstanceT<RE::TESObjectWEAP>& a_weapon);

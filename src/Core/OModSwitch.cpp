@@ -1847,6 +1847,12 @@ namespace OModSwitch
         pendingReload.reset();
     }
 
+    bool AmmoReloadPending()
+    {
+        const std::scoped_lock lock{ pendingReloadLock };
+        return pendingReload.has_value();
+    }
+
     void TickPendingAmmoReload()
     {
         std::uint64_t generation;

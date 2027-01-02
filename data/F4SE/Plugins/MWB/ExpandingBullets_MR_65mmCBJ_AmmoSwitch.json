@@ -36,7 +36,8 @@
             "plugin": "MunitionsReloaded.esp",
             "formId": "0x0011632E"
           },
-          "icon": "subsonic"
+          "icon": "subsonic",
+          "semiAutoOnly": true
         },
         {
           "ammo": {

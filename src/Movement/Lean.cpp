@@ -13,6 +13,7 @@
 */
 
 #include "Lean.h"
+#include "Config/WeaponConfig.h"
 #include "Core/CodeScan.h"
 #include "Core/EquippedWeapon.h"
 #include "Core/SolidRay.h"
@@ -201,9 +202,19 @@ namespace
         return SolidRay::FreeFraction(Seen.Cell, From, From + Seen.Forward * Distance) >= 1.0f;
     }
 
-    [[nodiscard]] int OpenSide(const Sight& Seen)
+    [[nodiscard]] float ReachDistance(RE::PlayerCharacter* Player)
     {
-        const float                Distance = Settings::LeanDistance();
+        const float Distance = Settings::LeanDistance();
+        if (!Settings::GetToggle(Settings::Option::ProfileLean) || !Player->GetWeaponMagicDrawn())
+            return Distance;
+        std::optional<Core::EquippedWeapon> Weapon;
+        if (Core::TryGetEquippedWeapon(Player, Weapon) && Weapon)
+            return Distance * WeaponConfig::LeanScale(Weapon->Base);
+        return Distance;
+    }
+
+    [[nodiscard]] int OpenSide(const Sight& Seen, float Distance)
+    {
         const std::array<int, 2>   Sides{ Automatic != 0 ? Automatic : 1, Automatic != 0 ? -Automatic : -1 };
         const std::array<float, 2> Rooms{ FreeLength(Seen, Sides[0], Distance) - Seen.Margin, FreeLength(Seen, Sides[1], Distance) - Seen.Margin };
 
@@ -234,7 +245,7 @@ namespace
         return SightedReload::AimButtonHeld() || ViewmodelSituation::Of(Player) == ViewmodelSituation::Situation::Aiming;
     }
 
-    void UpdateAutomatic(RE::PlayerCharacter* Player, const Sight& Seen, float Delta)
+    void UpdateAutomatic(RE::PlayerCharacter* Player, const Sight& Seen, float Delta, float Distance)
     {
         if (!Settings::LeanAutomatic() || !AimingGun(Player))
         {
@@ -262,7 +273,7 @@ namespace
 
         SinceBlocked = 0.0f;
 
-        if (const auto Side = OpenSide(Seen); Side != 0)
+        if (const auto Side = OpenSide(Seen, Distance); Side != 0)
             Automatic = Side;
     }
 
@@ -274,9 +285,9 @@ namespace
         REX::INFO("Lean: {}{}, {:.1f} units free", Side > 0 ? "right" : Side < 0 ? "left" : "upright", Side != 0 && Manual() == 0 ? " (automatic)" : "", Room);
     }
 
-    void Show(RE::PlayerCharacter* Player, const Sight& Seen)
+    void Show(RE::PlayerCharacter* Player, const Sight& Seen, float Distance)
     {
-        const float Side = Leaning.Position * Settings::LeanDistance();
+        const float Side = Leaning.Position * Distance;
 
         if (!Player->Is3rdPersonVisible())
         {
@@ -287,7 +298,7 @@ namespace
         }
 
         const float Pitch = Player->GetWeaponMagicDrawn() ? std::clamp(Player->data.angle.x, -GreatestBodyPitch, GreatestBodyPitch) : 0.0f;
-        const float Bend = (std::min)(Settings::LeanDistance() * BodyBendShare, GreatestBend) * Leaning.Position;
+        const float Bend = (std::min)(Distance * BodyBendShare, GreatestBend) * Leaning.Position;
 
         CameraSide = Side;
         ShownSide = 0.0f;
@@ -355,7 +366,7 @@ namespace
                 return false;
 
             const auto Seen = Look(Player);
-            const auto Side = Seen ? OpenSide(*Seen) : 0;
+            const auto Side = Seen ? OpenSide(*Seen, ReachDistance(Player)) : 0;
 
             if (Side == 0)
                 return false;
@@ -483,9 +494,9 @@ namespace Lean
             return;
         }
 
-        UpdateAutomatic(Player, *Seen, Delta);
+        const float Distance = ReachDistance(Player);
+        UpdateAutomatic(Player, *Seen, Delta, Distance);
 
-        const float Distance = Settings::LeanDistance();
         const int   Chosen = !Allowed ? 0 : Manual() != 0 ? Manual() : Automatic;
         const int   Facing = Chosen != 0 ? Chosen : Leaning.Position > StillLean ? 1 : Leaning.Position < -StillLean ? -1 : 0;
         const float Free = Facing != 0 ? FreeLength(*Seen, Facing, Distance) : 0.0f;
@@ -506,7 +517,7 @@ namespace Lean
             return;
         }
 
-        Show(Player, *Seen);
+        Show(Player, *Seen, Distance);
     }
 
     void Reset()

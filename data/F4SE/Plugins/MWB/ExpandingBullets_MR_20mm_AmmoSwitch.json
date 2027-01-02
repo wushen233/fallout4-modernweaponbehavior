@@ -46,7 +46,8 @@
             "plugin": "MunitionsReloaded.esp",
             "formId": "0x000B826E"
           },
-          "icon": "explosive"
+          "icon": "explosive",
+          "semiAutoOnly": true
         }
       ],
       "icon": "ballistic"

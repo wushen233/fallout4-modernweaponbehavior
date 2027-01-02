@@ -86,7 +86,7 @@ namespace Panel::Fusion
                 auto Value = Settings::GetNumber(Which);
                 const auto Limits = Settings::NumberRange(Which);
                 ImGui::TextUnformatted(Label.c_str());
-                if (W::SliderFloat("##value", Value, Limits.Minimum, Limits.Maximum, "%.2f"))
+                if (W::SliderFloat("##value", Value, Limits.Minimum, Limits.Maximum, Settings::WholeNumber(Which) ? "%.0f" : "%.2f"))
                     Settings::SetNumber(Which, std::round(Value * 20.0f) / 20.0f);
                 if (ImGui::IsItemDeactivatedAfterEdit()) Committed(Which);
             }

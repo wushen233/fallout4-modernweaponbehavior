@@ -44,6 +44,7 @@ namespace
     Spring Overlap;
     float  Amount{ 0.0f };
     float  Crouched{ 0.0f };
+    float  CrouchTarget{ 0.0f };
     bool   Running{ false };
     bool   WasNear{ false };
 
@@ -110,6 +111,7 @@ namespace
             Rule = WeaponConfig::MatchWallProximity(Base, Instance);
         }
 
+        CrouchTarget = WeaponConfig::CrouchFraction(Base, Instance);
         const auto  Measured = Weapon ? MeasureLength(Player, *Weapon) : std::nullopt;
         const float Before = Length;
         Length = Rule && Rule->Length ? *Rule->Length : Measured.value_or(UnknownLength);
@@ -211,7 +213,7 @@ namespace ViewmodelWalls
         const float WantedNow = WantedAmount(Player);
         Amount += (WantedNow - Amount) * (1.0f - std::exp(-Delta / AmountSeconds));
 
-        const float CrouchedNow = Player->IsSneaking() && !Slide::Active() ? Settings::WallProximityCrouched() : 0.0f;
+        const float CrouchedNow = Player->IsSneaking() && !Slide::Active() ? CrouchTarget : 0.0f;
         Crouched += (CrouchedNow - Crouched) * (1.0f - std::exp(-Delta / CrouchSeconds));
 
         const float Wanted = WantedNow > 0.0f ? MeasureOverlap(Player) : 0.0f;

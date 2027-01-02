@@ -20,6 +20,7 @@
 namespace WeaponMode
 {
     void Initialize();
+    [[nodiscard]] std::string SpecialLabel(const Core::EquippedWeapon& Weapon);
 
     [[nodiscard]] std::optional<std::size_t> Current(RE::PlayerCharacter* Player, const Core::EquippedWeapon& Weapon, const WeaponConfig::WeaponModeList& Modes);
 

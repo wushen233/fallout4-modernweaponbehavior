@@ -13,6 +13,9 @@
 */
 
 #include "WeaponMode.h"
+#include "ModePolicy.h"
+#include "Core/OModSwitch.h"
+#include "HUD/AmmoSwitchWheel.h"
 #include "Conditions/Conditions.h"
 #include "Config/WeaponConfig.h"
 #include "Core/EquippedWeapon.h"
@@ -153,9 +156,34 @@ namespace
         return Mode ? (*View.Modes)[*Mode].Name : "none"s;
     }
 
+    using ModePolicy::Restriction;
+    using ModePolicy::Action;
+    using Settings::Option;
+
+    [[nodiscard]] Restriction LimitOf(const ModeView& View)
+    {
+        if (!View.Selector || View.Selector->RequiresAnyOMods.empty())
+            return Restriction::None;
+
+        const auto& Weapon = View.Weapon;
+        bool Restricted = false;
+        if (Settings::GetToggle(Option::AmmoSemiOnly))
+        {
+            const auto Ammo = Weapon.Data && Weapon.Data->ammo ? Weapon.Data->ammo : Weapon.Instance->ammo;
+            const auto Match = WeaponConfig::MatchAmmoSwitch(Ammo, Weapon.Base->weaponData.ammo);
+            Restricted = Match && Match->Profile->Types[Match->CurrentType].SemiAutoOnly;
+        }
+        const bool Low = Weapon.Data && Settings::GetToggle(Option::LowAmmoSemi);
+        return ModePolicy::Check(Restricted, Weapon.Data ? Weapon.Data->ammoCount : 0, Weapon.Instance->ammoCapacity,
+            Low ? static_cast<std::uint32_t>(Settings::GetNumber(Option::LowAmmoRounds)) : 0,
+            Low ? static_cast<std::uint32_t>(Settings::GetNumber(Option::LowAmmoPercent)) : 0);
+    }
+
     [[nodiscard]] std::optional<std::size_t> NextMode(RE::PlayerCharacter* Player, const ModeView& View, bool FromTheFirst)
     {
         const auto Count = View.Modes->size();
+        if (View.Selector && View.Current == 0 && LimitOf(View) != Restriction::None)
+            return std::nullopt;
         const auto First = FromTheFirst || !View.Current ? 0 : *View.Current + 1;
 
         for (std::size_t i = 0; i < Count; ++i)
@@ -218,10 +246,34 @@ namespace
         return std::nullopt;
     }
 
+    void Hint(Panel::Text Text)
+    {
+        if (!Settings::GetToggle(Option::ModeHUD))
+            return;
+        F4SE::GetTaskInterface()->AddTask([Text] {
+            RE::SendHUDMessage::ShowHUDMessage(Panel::Tr(Text).c_str(), nullptr, false, false);
+        });
+    }
+
+    constexpr auto NotAvailable = Panel::Loc("Mode_Unavailable", "No other weapon mode is available.");
+    constexpr auto BusyHint = Panel::Loc("Mode_Busy", "Weapon busy. Try switching again in a moment.");
+    constexpr auto PartHint = Panel::Loc("Mode_Part", "The current receiver or barrel does not support mode switching.");
+    constexpr auto SwapFailed = Panel::Loc("Mode_Failed", "Could not apply the weapon parts.");
+
+    [[nodiscard]] Panel::Text LimitHint(Restriction Limit)
+    {
+        if (Limit == Restriction::Ammo)
+            return Panel::Loc("Mode_Ammo", "This ammunition only supports semi-automatic fire.");
+        if (Limit == Restriction::Low)
+            return Panel::Loc("Mode_Low", "Low ammo. Reload to select automatic fire.");
+        return NotAvailable;
+    }
+
     struct Refusal
     {
         std::string Reason;
         bool        NoMode{ false };
+        Panel::Text Message{ BusyHint };
     };
 
     [[nodiscard]] bool ReceiverMatches(RE::PlayerCharacter* Player, const ModeView& View)
@@ -229,6 +281,8 @@ namespace
         if (!View.Selector)
             return true;
 
+        if (View.Selector->EnergyBarrel && !Settings::GetToggle(Option::EnergySelectors))
+            return false;
         if (View.Weapon.Instance->flags.any(RE::WEAPON_FLAGS::kChargingAttack, RE::WEAPON_FLAGS::kHoldInputToPower))
             return false;
 
@@ -254,7 +308,7 @@ namespace
             return Refusal{ std::format("the weapon {:08X} has no instance of its own", View.Weapon.Base->GetFormID()) };
 
         if (!ReceiverMatches(Player, View))
-            return Refusal{ "the current receiver does not support this selector" };
+            return Refusal{ "the current receiver does not support this selector", false, PartHint };
 
         if (auto Busy = BusyForSwap(Player))
             return Refusal{ std::move(*Busy) };
@@ -267,7 +321,7 @@ namespace
             return Refusal{ "waiting for the weapon mode cooldown" };
 
         if (!NextMode(Player, View, false))
-            return Refusal{ WhyNoMode(Player, View), true };
+            return Refusal{ WhyNoMode(Player, View), true, LimitHint(LimitOf(View)) };
 
         return std::nullopt;
     }
@@ -279,6 +333,7 @@ namespace
         if (!Why)
             return false;
 
+        Hint(View ? Why->Message : NotAvailable);
         REX::INFO("Weapon mode: not switched, {}", Why->Reason);
 
         if (Why->NoMode)
@@ -293,6 +348,14 @@ namespace
             return Panel::Tr("Common_SemiAutomatic", "Semi-automatic");
         if (Name == "Automatic")
             return Panel::Tr("Common_Automatic", "Automatic");
+        if (Name == "Charged" || Name == "Charging")
+            return Panel::Tr("Mode_Charged", "Charged");
+        if (Name == "Burst")
+            return Panel::Tr("Mode_Burst", "Burst");
+        if (Name == "Suppressed")
+            return Panel::Tr("Mode_Suppressed", "Suppressed");
+        if (Name == "Standard")
+            return Panel::Tr("Mode_Standard", "Standard");
         if (Name == "none")
             return Panel::Tr("Common_None", "None.");
         return Name;
@@ -340,14 +403,18 @@ namespace
         }
 
         if (!PartSwap::Change(Player, Mode.Parts, Out))
+        {
+            if (!FromTheFirst)
+                Hint(SwapFailed);
             return;
+        }
 
         LastSwitch = Clock::now();
         MagazineMemory::Forget(Done.Weapon);
 
         REX::INFO("Weapon mode: weapon {:08X}, {} -> {}{}", Done.Weapon->GetFormID(), Done.From, Done.To, FromTheFirst ? " (by \"leaveWhen\")" : "");
 
-        if (Settings::VerboseLog())
+        if (Settings::VerboseLog() && Settings::GetToggle(Option::ModeHUD))
             RE::SendHUDMessage::ShowHUDMessage(std::format("MWB: {} -> {}", DisplayMode(Done.From), DisplayMode(Done.To)).c_str(), nullptr, false, false);
 
         WeaponModeEvent::SendSwitched(Done);
@@ -376,6 +443,66 @@ namespace
         return LeaveWhen && Conditions::Holds(*LeaveWhen, *Player, View.Weapon) && NextMode(Player, View, true);
     }
 
+    std::atomic<Clock::time_point> NextCheck{};
+    std::atomic_uint64_t CheckGeneration{};
+
+    void CheckSelector(const ModeView& View)
+    {
+        if (!View.Selector || View.Selector->RequiresAnyOMods.empty() || Pending || Requested ||
+            Clock::now() < NextCheck.load())
+            return;
+        const bool Recheck = Settings::GetToggle(Option::RecheckSelector);
+        if (!Recheck && (!View.Selector->EnergyBarrel || Settings::GetToggle(Option::EnergySelectors)) &&
+            !Settings::GetToggle(Option::AmmoSemiOnly) && !Settings::GetToggle(Option::LowAmmoSemi))
+            return;
+
+        // Inventory writes run on the game thread. Recheck the exact instance after a wheel or workbench change.
+        NextCheck = Clock::now() + std::chrono::milliseconds{ 250 };
+        const auto Generation = CheckGeneration.load();
+        F4SE::GetTaskInterface()->AddTask([Instance = InstancePointer{ View.Weapon.Instance }, Generation] {
+            if (Generation != CheckGeneration.load() || Swapping || Leaving || Pending || Requested ||
+                AmmoSwitchWheel::IsOpen() || OModSwitch::AmmoReloadPending())
+                return;
+            const auto UI = RE::UI::GetSingleton();
+            const auto Player = RE::PlayerCharacter::GetSingleton();
+            if (!UI || UI->GameIsPaused() || !Player || !Player->GetWeaponMagicDrawn() || BusyForSwap(Player))
+                return;
+
+            const auto Now = ViewModes(Player, Core::GetEquippedWeapon(Player));
+            if (!Now || Now->Weapon.Instance != Instance.get() || !Now->Selector || Now->Selector->RequiresAnyOMods.empty())
+                return;
+
+            const auto Limit = LimitOf(*Now);
+            const bool Enabled = !Now->Selector->EnergyBarrel || Settings::GetToggle(Option::EnergySelectors);
+            const bool Compatible = ReceiverMatches(Player, *Now);
+            const bool Restore = Settings::GetToggle(Option::RecheckSelector) || !Enabled;
+            const auto& Modes = *Now->Modes;
+            const bool Installed = !Compatible && Restore && std::ranges::any_of(Modes, [&](const auto& Mode) {
+                return PartSwap::HasAll(Player, Now->Weapon.Base, Mode.Parts);
+            });
+            const auto ActionNow = ModePolicy::Evaluate(Compatible, Restore, Installed, Now->Current == 1, Limit);
+            if (ActionNow == Action::None || Swapping.exchange(true))
+                return;
+
+            NextCheck = Clock::now() + std::chrono::seconds{ 2 };
+            if (ActionNow == Action::Restore)
+            {
+                const auto Base = Now->Weapon.Base;
+                if (PartSwap::Change(Player, {}, { Modes[0].Parts.front(), Modes[1].Parts.front() }))
+                {
+                    MagazineMemory::Forget(Base);
+                    REX::INFO("Weapon mode: restored receiver or barrel on {:08X}", Base->GetFormID());
+                }
+            }
+            else if (Conditions::Holds(Modes[0].When, *Player, Now->Weapon))
+            {
+                REX::INFO("Weapon mode: selecting semi-automatic due to {}", Limit == Restriction::Ammo ? "ammo type" : "low ammo");
+                SwapParts(true, false);
+            }
+            Swapping = false;
+        });
+    }
+
     void WatchLeave(RE::PlayerCharacter* Player)
     {
         if (Swapping)
@@ -387,6 +514,9 @@ namespace
             return;
 
         const auto View = ViewModes(Player, Weapon);
+
+        if (View)
+            CheckSelector(*View);
 
         if (!View || !MustLeave(Player, *View))
         {
@@ -419,6 +549,27 @@ namespace WeaponMode
     std::optional<std::size_t> Current(RE::PlayerCharacter* Player, const Core::EquippedWeapon& Weapon, const WeaponConfig::WeaponModeList& Modes)
     {
         return CurrentMode(Player, Weapon, Modes);
+    }
+
+    std::string SpecialLabel(const Core::EquippedWeapon& Weapon)
+    {
+        if (!Settings::GetToggle(Option::ModeHUD))
+            return {};
+        std::string Name;
+        std::size_t Index{};
+        {
+            const std::unique_lock Lock{ KnownLock, std::try_to_lock };
+            if (!Lock || !Known.Current || Known.Instance.get() != Weapon.Instance || !Known.Modes)
+                return {};
+            Index = *Known.Current;
+            Name = (*Known.Modes)[Index].Name;
+        }
+        if (Name == "Automatic" || Name == "Semi-automatic" || Name == "AUTO" || Name == "SEMI")
+            return {};
+        const auto Number = std::to_string(Index + 1);
+        if (Name == "mode " + Number)
+            return Panel::Fill(Panel::Tr("Mode_Number", "Mode {}"), { Number });
+        return std::string{ DisplayMode(Name) };
     }
 
     bool Refuse(const RE::BSFixedString& Event)
@@ -533,6 +684,8 @@ namespace WeaponMode
 
     void Reset()
     {
+        ++CheckGeneration;
+        NextCheck = Clock::time_point{};
         Pending = false;
         Requested = false;
         RefusedByGraph = false;

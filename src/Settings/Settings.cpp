@@ -135,6 +135,16 @@ namespace
         { "Lean", "fDistance", false, 30.0f, 5.0f, 50.0f },
         { "Lean", "fAngle", false, 12.0f, 0.0f, 30.0f },
         { "Lean", "fSmoothness", false, 0.5f, 0.0f, 1.0f },
+        { "FireModeSwitch", "bEnergySelectors", true, 1.0f, 0.0f, 1.0f },
+        { "FireModeSwitch", "bRecheckSelector", true, 1.0f, 0.0f, 1.0f },
+        { "FireModeSwitch", "bAmmoSemiOnly", true, 0.0f, 0.0f, 1.0f },
+        { "FireModeSwitch", "bLowAmmoSemi", true, 0.0f, 0.0f, 1.0f },
+        { "FireModeSwitch", "iLowAmmoRounds", false, 3.0f, 0.0f, 100.0f },
+        { "FireModeSwitch", "iLowAmmoPercent", false, 0.0f, 0.0f, 100.0f },
+        { "ViewmodelTuning", "bProfileCrouch", true, 1.0f, 0.0f, 1.0f },
+        { "ViewmodelTuning", "bModCrouch", true, 1.0f, 0.0f, 1.0f },
+        { "ViewmodelTuning", "bProfileLean", true, 0.0f, 0.0f, 1.0f },
+        { "WeaponMode", "bModeHUD", true, 1.0f, 0.0f, 1.0f },
     } };
 
     struct RetiredKey
@@ -184,6 +194,8 @@ namespace
         if (!std::isfinite(Value))
             return Known.Fallback;
 
+        if (Settings::WholeNumber(static_cast<Option>(Index)))
+            Value = std::round(Value);
         return std::clamp(Value, Known.Minimum, Known.Maximum);
     }
 

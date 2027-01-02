@@ -51,6 +51,7 @@ namespace WeaponConfig
         std::string Icon;
         bool Overpenetration{ false };
         bool Ricochet{ false };
+        bool SemiAutoOnly{ false };
     };
 
     struct AmmoSwitchProfile
@@ -206,6 +207,7 @@ namespace WeaponConfig
         std::vector<const RE::BGSMod::Attachment::Mod*> RequiresAnyOMods;
         RE::BGSKeyword* AttachPoint{ nullptr };
         bool LegacyAnimation{ false };
+        bool EnergyBarrel{ false };
     };
 
     struct WeaponModeRule
@@ -393,6 +395,8 @@ namespace WeaponConfig
     [[nodiscard]] std::optional<TacticalRule>  MatchTactical(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] std::optional<WeaponModeRule>  MatchWeaponMode(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] std::vector<OModSwitchGroup> MatchOModSwitchGroups(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
+    [[nodiscard]] float CrouchFraction(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
+    [[nodiscard]] float LeanScale(RE::TESObjectWEAP* Base);
     [[nodiscard]] std::optional<AmmoSwitchMatch> MatchAmmoSwitch(
         const RE::TESAmmo* Ammo,
         const RE::TESAmmo* WeaponBaseAmmo = nullptr);

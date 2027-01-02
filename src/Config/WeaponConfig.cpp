@@ -105,6 +105,9 @@ namespace
         float Weight{ 1.0f };
         float Strength{ 1.0f };
         std::string Slot;
+        float Crouch{ 0.0f };
+        float CrouchScale{ 1.0f };
+        float Lean{ 1.0f };
     };
 
     struct WallProximityOptions
@@ -159,6 +162,7 @@ namespace
         std::optional<std::string> Icon;
         bool Overpenetration{ false };
         bool Ricochet{ false };
+        bool SemiAutoOnly{ false };
     };
 
     struct AmmoSwitchProfileOptions
@@ -299,6 +303,7 @@ namespace
         std::optional<std::vector<WeaponModeSetOptions>>         Modes;
         std::optional<std::string>                              KeyID;
         bool                                                    FireSelector{ false };
+        bool                                                    EnergyBarrel{ false };
         std::optional<std::vector<OModReferenceOptions>>         RequiresAnyOMods;
         std::optional<std::variant<bool, WeaponModeClipOptions>> Animation;
         std::optional<float>                                     Blend;
@@ -417,7 +422,7 @@ struct glz::meta<AmmoSwitchTypeOptions>
 {
     using T = AmmoSwitchTypeOptions;
     static constexpr auto value = object("ammo", &T::Ammo, "omod", &T::OMod, "icon", &T::Icon,
-        "overpenetration", &T::Overpenetration, "ricochet", &T::Ricochet);
+        "overpenetration", &T::Overpenetration, "ricochet", &T::Ricochet, "semiAutoOnly", &T::SemiAutoOnly);
 };
 
 template <>
@@ -528,7 +533,7 @@ struct glz::meta<WeaponModeOptions>
 {
     using T = WeaponModeOptions;
     static constexpr auto value = object("modes", &T::Modes, "animation", &T::Animation, "blend", &T::Blend,
-        "keyID", &T::KeyID, "fireSelector", &T::FireSelector, "requiresAnyOMods", &T::RequiresAnyOMods);
+        "keyID", &T::KeyID, "fireSelector", &T::FireSelector, "energyBarrel", &T::EnergyBarrel, "requiresAnyOMods", &T::RequiresAnyOMods);
 };
 
 template <>
@@ -542,7 +547,8 @@ template <>
 struct glz::meta<ViewmodelTuning>
 {
     using T = ViewmodelTuning;
-    static constexpr auto value = object("weight", &T::Weight, "strength", &T::Strength, "slot", &T::Slot);
+    static constexpr auto value = object("weight", &T::Weight, "strength", &T::Strength, "slot", &T::Slot,
+        "crouch", &T::Crouch, "crouchScale", &T::CrouchScale, "lean", &T::Lean);
 };
 
 template <>
@@ -2370,6 +2376,7 @@ namespace
                 }
             }
             Selector->LegacyAnimation = !Options.Animation;
+            Selector->EnergyBarrel = Options.EnergyBarrel;
             Rule.Selector = std::move(Selector);
         }
 
@@ -2566,9 +2573,11 @@ namespace
     void AddTuning(const ViewmodelTuning& Rule, const T* Form, std::string_view Where)
     {
         if (!(Rule.Weight >= LightestWeight && Rule.Weight <= HeaviestWeight &&
-              Rule.Strength >= 0.0f && Rule.Strength <= StrongestReaction))
+              Rule.Strength >= 0.0f && Rule.Strength <= StrongestReaction &&
+              Rule.Crouch >= 0.0f && Rule.Crouch <= 1.0f && Rule.CrouchScale >= 0.0f && Rule.CrouchScale <= 2.0f &&
+              Rule.Lean >= 0.1f && Rule.Lean <= 1.0f))
         {
-            REX::WARN("  {}: invalid viewmodelTuning weight or strength", Where);
+            REX::WARN("  {}: invalid viewmodelTuning value", Where);
             return;
         }
 
@@ -2997,6 +3006,7 @@ namespace
 
             Profile.Types.back().Overpenetration = Type.Overpenetration;
             Profile.Types.back().Ricochet = Type.Ricochet;
+            Profile.Types.back().SemiAutoOnly = Type.SemiAutoOnly;
         }
         if (Profile.Types.size() < 2 || !Profile.AttachPoint)
         {
@@ -4095,6 +4105,32 @@ namespace WeaponConfig
 
             return std::nullopt;
         }
+    }
+
+    float CrouchFraction(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
+    {
+        const float Manual = Settings::WallProximityCrouched();
+        if (!Base || Manual > 0.0f || !Settings::GetToggle(Settings::Option::ProfileCrouch))
+            return Manual;
+
+        const auto Profile = WeaponTuning.MatchWeapon(Base);
+        if (!Profile)
+            return Manual;
+
+        float Value = Profile->Crouch;
+        if (Instance && Settings::GetToggle(Settings::Option::ModCrouch))
+            for (const auto& Slot : AttachmentTuning)
+                if (const auto Mod = Slot.Match(Base, Instance))
+                    Value *= Mod->CrouchScale;
+        return std::clamp(Value, 0.0f, 1.0f);
+    }
+
+    float LeanScale(RE::TESObjectWEAP* Base)
+    {
+        if (Base)
+            if (const auto Profile = WeaponTuning.MatchWeapon(Base))
+                return Profile->Lean;
+        return 1.0f;
     }
 
     bool MatchBlockReload(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)

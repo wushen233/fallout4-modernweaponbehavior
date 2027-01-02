@@ -191,6 +191,16 @@ def check_scripts(main, payload, tool, work):
     return functions
 
 
+SELECTOR_DEFAULTS = {
+    "EnergySelectors": 1, "RecheckSelector": 1, "AmmoSemiOnly": 0, "LowAmmoSemi": 0,
+    "LowAmmoRounds": 3, "LowAmmoPercent": 0
+}
+POSTURE_DEFAULTS = {"ProfileCrouch": 1, "ModCrouch": 1, "ProfileLean": 0}
+ENERGY_BARRELS = {
+    0x9983B: {0x997C9, 0x1877E8}, 0x1633CC: {0x1633D5, 0x1A75FE}, 0x100AE9: {0x102B5C, 0x19ECC3}
+}
+
+
 def check_settings(main, version):
     ini = configparser.ConfigParser(inline_comment_prefixes=(";",))
     ini.optionxform = str
@@ -210,6 +220,11 @@ def check_settings(main, version):
     covers(settings, {("Ballistics", "b" + k, v) for k, v in ballistics.items()}, "Ballistics defaults")
     covers(options, ballistics, "Ballistics panel controls")
     covers(options, TUNING, "Viewmodel panel controls")
+    covers(options, {*SELECTOR_DEFAULTS, *POSTURE_DEFAULTS, "ModeHUD"}, "Weapon mode and posture controls")
+    covers(settings, {("ViewmodelTuning", "b" + k, v) for k, v in POSTURE_DEFAULTS.items()}, "Posture defaults")
+    covers(settings, {("FireModeSwitch", ("i" if k in ("LowAmmoRounds", "LowAmmoPercent") else "b") + k, v)
+                      for k, v in SELECTOR_DEFAULTS.items()}, "Selector defaults")
+    covers(settings, {("WeaponMode", "bModeHUD", 1)}, "Weapon mode HUD")
     pattern = r'"mwb\.([a-z-]+)"'
     keys = set(re.findall(pattern, panel + source("Panel/OverlayPage.cpp")))
     fusion = source("Panel/FusionSettings.inl")
@@ -250,7 +265,7 @@ def check_ballistics(configs, ammo):
         covers({(e.get("plugin"), e.get("keyword") or e.get("weapon")) for e in entries if e.get(flag) is True},
                required, flag)
     for a in ammo:
-        require(all(isinstance(a.get(k, False), bool) for k in ("overpenetration", "ricochet")),
+        require(all(isinstance(a.get(k, False), bool) for k in ("overpenetration", "ricochet", "semiAutoOnly")),
                 f"Invalid ballistic flag on {a['ammo']}")
     def enabled(key):
         return {int(a["omod"]["formId"], 16) & 0xFFFFFF for a in ammo
@@ -261,7 +276,11 @@ def check_ballistics(configs, ammo):
                          0x26F0E, 0xCD80F, 0x21AA54, 0xE2DD4, 0x25AB64, 0x151E51, 0xD1C65, 0xD1C6D, 0xDE973},
            "AP ammo OMODs")
     covers(bouncing, {0x4C62, 0xB8265, 0x51A75, 0x1CDC31}, "Slug OMODs")
-    return {"overpenetration": len(penetrating), "ricochet": len(bouncing)}
+    restricted = [a for a in ammo if a.get("semiAutoOnly")]
+    require(len(restricted) >= 39 and all(a.get("semiAutoOnly", False) ==
+            (a["icon"] in ("explosive", "subsonic") or a.get("ricochet", False)) for a in ammo),
+            "Check semi-automatic ammo profile defaults")
+    return {"overpenetration": len(penetrating), "ricochet": len(bouncing), "semi_only": len(restricted)}
 
 
 def check_viewmodel(payload, configs):
@@ -274,8 +293,11 @@ def check_viewmodel(payload, configs):
         if "weapon" in entry:
             key = (entry["plugin"].lower(), int(entry["weapon"], 16) & 0xffffff)
             require(key not in weapons and "slot" not in rule and "keyword" not in entry, f"Invalid weapon: {entry}")
+            require(0 < rule["crouch"] <= 1 and 0.1 <= rule["lean"] <= 1, f"Invalid posture: {entry}")
             weapons.add(key)
         else:
+            if rule["slot"] in ("barrel", "muzzle"):
+                require(0 < rule["crouchScale"] <= 2, f"Invalid crouch modifier: {entry}")
             group = slots.setdefault(rule["slot"], [])
             require(entry["keyword"] not in group, f"Duplicate modifier: {entry}")
             group.append(entry["keyword"])
@@ -302,18 +324,29 @@ def check_assets(payload):
                if n.startswith("f4se/plugins/mwb/") and n.endswith(".json")]
     profiles = [p for c in configs for p in c.get("ammoSwitchProfiles", [])]
     ammo = [a for p in profiles for a in p["ammoTypes"]]
-    modes = [e["weaponModeSwitch"] for c in configs for e in c.get("entries", [])
+    modes = [e for c in configs for e in c.get("entries", [])
              if e.get("weaponModeSwitch", {}).get("fireSelector")]
-    require(len(profiles) == len({p["id"] for p in profiles}) >= 61 and len(ammo) >= 237 and len(modes) >= 8,
+    require(len(profiles) == len({p["id"] for p in profiles}) >= 61 and len(ammo) >= 237 and len(modes) >= 11,
             "Check missing or duplicate ammo profiles, ammo types and fire mode rules")
-    for rule in modes:
+    seen = set()
+    for entry in modes:
+        rule = entry["weaponModeSwitch"]
+        weapon = (entry["plugin"].lower(), int(entry["weapon"], 16))
+        require(weapon not in seen, f"Duplicate selector: {weapon}")
+        seen.add(weapon)
         parts = [mode["parts"] for mode in rule["modes"]]
         require(rule.get("animation") is False and parts == [
             ["Modern Weapon Behavior.esp|0x00000802"], ["Modern Weapon Behavior.esp|0x00000801"]
         ], f"Invalid vanilla selector: {rule}")
         receivers = rule["requiresAnyOMods"]
-        require(len({(r["plugin"].lower(), int(r["formId"], 16)) for r in receivers}) == len(receivers) >= 6,
-                f"Missing or duplicate receiver filters: {rule}")
+        refs = {(r["plugin"].lower(), int(r["formId"], 16)) for r in receivers}
+        require(len(refs) == len(receivers), f"Duplicate receiver filters: {rule}")
+        if rule.get("energyBarrel"):
+            require(weapon[0] == "fallout4.esm" and weapon[1] in ENERGY_BARRELS and
+                    refs == {("fallout4.esm", ref) for ref in ENERGY_BARRELS[weapon[1]]}, f"Wrong barrels: {entry}")
+        else:
+            require(len(refs) >= 6 and weapon[1] not in ENERGY_BARRELS, f"Missing receiver filters: {rule}")
+    covers(seen, {("fallout4.esm", w) for w in ENERGY_BARRELS}, "Missing energy selectors")
     profiles_by_id = [p["id"] for c in configs for p in c.get("omodSwitchProfiles", [])]
     groups = set(profiles_by_id)
     require(len(groups) == len(profiles_by_id) >= 2, "Missing or duplicate OMOD profiles")
@@ -386,5 +419,9 @@ def check_translations(main, payload, swf_keys):
     mode_keys = {"Hotkey_SwitchWeaponMode", "Hotkey_LeanLeft", "Hotkey_LeanRight",
                  "Feature_WeaponModeSwitch", "Feature_BlockReload", "Feature_WeaponGraphEvents"}
     covers(english[dmui], {"$MWB_" + k for k in mode_keys}, "DMUI weapon mode and lean text")
+    extra = {"Option_" + k + suffix for k in (*SELECTOR_DEFAULTS, *POSTURE_DEFAULTS, "ModeHUD") for suffix in ("", "_Info")}
+    extra.update(re.findall(r'(?:Loc|Tr)\("(Mode_\w+)"', source("Weapon/WeaponMode.cpp")))
+    for prefix, key in ((dmui, "$MWB_"), (settings, "$MWBSettings_")):
+        covers(english[prefix], {key + k for k in extra}, "Weapon mode and posture text")
     covers(english[fallback], swf_keys, "Scaleform text")
     return counts
