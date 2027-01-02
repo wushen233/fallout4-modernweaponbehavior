@@ -9,6 +9,7 @@
 */
 
 #include "OModSwitch.h"
+#include "Weapon/PartSwap.h"
 #include "Core/Core.h"
 #include "Core/EquippedWeapon.h"
 #include "Core/GunState.h"
@@ -79,7 +80,6 @@ namespace OModSwitch
         REL::Relocation<NativeStackWriter> nativeStackWriter;
         REL::Relocation<void(RE::PipboyInventoryData*, RE::ENUM_FORM_ID)> queueAmmoCardRefresh;
         thread_local RE::Actor* skipEquipGraphFor = nullptr;
-        REL::Relocation<void(RE::Actor*, bool)> originalEquipGraph;
         std::atomic<std::uint64_t> switchGeneration{ 0 };
 
         using ReloadClock = std::chrono::steady_clock;
@@ -356,16 +356,6 @@ namespace OModSwitch
             return result;
         }
 
-        void UpdateEquipGraph(RE::Actor* a_actor, bool a_updateWeaponState)
-        {
-            if (a_actor == skipEquipGraphFor && a_updateWeaponState)
-            {
-                skipEquipGraphFor = nullptr;
-                return;
-            }
-            originalEquipGraph(a_actor, a_updateWeaponState);
-        }
-
         void InitializeNativeOModRuntime()
         {
             const auto module = REX::FModule::GetExecutingModule();
@@ -392,9 +382,13 @@ namespace OModSwitch
                     runtime->graphCallRva);
                 return;
             }
-            originalEquipGraph = REL::GetTrampoline().write_call<5>(site, UpdateEquipGraph);
+            if (!PartSwap::UsesEquipCall(site))
+            {
+                REX::WARN("OMod switch: PartSwap did not find the validated equip call, native equipped refresh unavailable");
+                return;
+            }
             nativeStackWriter = writer;
-            REX::INFO("OMod switch: native stack writer RVA {:X}, scoped equip graph hook RVA {:X} enabled",
+            REX::INFO("OMod switch: native stack writer RVA {:X}, shared PartSwap equip graph RVA {:X} verified",
                 runtime->writerRva, runtime->graphCallRva);
 
             if (version == F4SE::RUNTIME_1_10_163)
@@ -1916,6 +1910,14 @@ namespace OModSwitch
         }
     }
 
+    bool ConsumeEquipGraph(RE::Actor* Actor, bool Equipping)
+    {
+        if (!Equipping || !Actor || Actor != skipEquipGraphFor)
+            return false;
+        skipEquipGraphFor = nullptr;
+        return true;
+    }
+
     void Initialize()
     {
         InitializeNativeOModRuntime();
@@ -1925,11 +1927,29 @@ namespace OModSwitch
 
         std::uint32_t added = 0;
         std::uint32_t ammoAdded = 0;
+        std::uint32_t selectorSlots = 0;
+        const auto slot = Settings::FireModeSwitch() ? WeaponConfig::LookupPluginForm("Modern Weapon Behavior.esp", 0x800) : nullptr;
+        auto* defaultSelector = slot ? slot->As<RE::BGSKeyword>() : nullptr;
         for (auto* weapon : dataHandler->GetFormArray<RE::TESObjectWEAP>())
         {
             if (!weapon)
                 continue;
-            // The engine validates stored attachments during load, before the hotkey can add the slot.
+            // Save loading validates attached parts before a switch can add missing slots.
+            const auto ensureSlot = [&](RE::BGSKeyword* point)
+            {
+                if (point && !weapon->attachParents.HasKeyword(point) && !Core::HasDefaultTemplateAttachPoint(weapon, point))
+                {
+                    AddAttachParent(weapon->attachParents, point);
+                    ++selectorSlots;
+                }
+            };
+            ensureSlot(defaultSelector);
+            if (const auto rule = WeaponConfig::MatchWeaponMode(weapon, nullptr); rule && rule->Selector)
+            {
+                ensureSlot(rule->Selector->AttachPoint);
+                for (const auto* part : rule->Selector->RequiresAnyOMods)
+                    ensureSlot(RE::detail::BGSKeywordGetTypedKeywordByIndex(RE::KeywordType::kAttachPoint, part->attachPoint.keywordIndex));
+            }
             if (const auto ammoMatch = WeaponConfig::MatchAmmoSwitch(weapon->weaponData.ammo, weapon->weaponData.ammo))
             {
                 auto* attachPoint = ammoMatch->Profile->AttachPoint;
@@ -1951,6 +1971,7 @@ namespace OModSwitch
                 }
             }
         }
+        REX::INFO("Weapon mode: registered {} selector and receiver slots before save load", selectorSlots);
         REX::INFO("OMod switch: registered {} ammo and {} attachment slot(s) before save load", ammoAdded, added);
     }
 

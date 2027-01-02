@@ -10,7 +10,7 @@ Behavior's GunBehavior active is recommended, not required.}
 ; WPNInspect.hkx. Only from the hip idle; anything the player does cuts it short.
 Bool Function Inspect() global native
 
-; WPNAmmoCheck.hkx. Same rules as Inspect. With "Ammo check on every gun" enabled in Fusion Settings or Dear Modding UI,
+; WPNAmmoCheck.hkx. Same rules as Inspect. With "Ammo check on every gun" on (MCM),
 ; a gun without "ammoCheck" shows only the ammo check display, without an animation.
 Bool Function AmmoCheck() global native
 
@@ -35,31 +35,44 @@ Bool Function SpecialAttack() global native
 ; StopArmAnimation blends a playing one back to the weapon right away.
 Bool Function StopArmAnimation() global native
 
-; WPNSwitchFireMode.hkx, then the weapon in the player's hands switches between
-; automatic and semi-automatic, and keeps the choice in the save (Modern Weapon
-; Behavior.esp). The switch comes on the clip's MWB_SwitchFireMode annotation
-; or, without one, at its end; cut short, it does not switch. Same rules as
-; Inspect, and only for weapons with "fireModeSwitch" in their Modern Weapon
-; Behavior .json entry.
-Bool Function SwitchFireMode() global native
+; Changes the weapon in the player's hands to the next mode of the
+; "weaponModeSwitch" in its Modern Weapon Behavior .json entry, in order, skipping
+; the ones whose "when" does not hold. Works in first and third person. Where the
+; entry's "animation" is on, it plays WPNSwitchWeaponMode.hkx and the switch comes on
+; its MWB_SwitchWeaponMode annotation or, without one, at its end; cut short, it does
+; not switch. Where it is off, the switch is instant, at most once per second. True
+; when the switch started. The mode is kept in the save.
+Bool Function SwitchWeaponMode() global native
 
-; Toggles the weapon down/up idle in first person.
+; When the weapon changes mode, with or without an animation, this event goes to
+; whoever asked for it:
+;   RegisterForExternalEvent("MWB_WeaponModeSwitched", "OnSwitched")
+;   Function OnSwitched(Weapon akWeapon, String asFrom, String asTo, Int aiRoundsBefore, Int aiCapacityBefore)
+; And this one when the player asks for another mode and no "when" holds:
+;   RegisterForExternalEvent("MWB_WeaponModeUnavailable", "OnUnavailable")
+;   Function OnUnavailable(Weapon akWeapon, String asMode)
+; asFrom, asTo and asMode (the mode the weapon stays in) are the names in the .json.
+
+; Lowers the weapon in the player's hands (the game's own lowered pose, the one
+; the weapon takes when not in use), or raises it back when it is already
+; lowered. Only from the hip idle, first person, with a gun drawn; firing,
+; aiming, reloading or sprinting raise it as usual.
 Bool Function ToggleLowerWeapon() global native
-
-; Cycles the active weapon's configured OMOD switch group for each category.
-Bool Function SwitchMuzzleOMod() global native
-Bool Function SwitchSightOMod() global native
-Bool Function SwitchAmmunitionOMod() global native
-Bool Function SwitchUnderbarrelOMod() global native
-
-; Runs the configured OMOD switch group, ammo profile or fire-mode rule assigned to this hotkey ID.
-Bool Function SwitchOModGroup(String keyID) global native
 
 ; Moves rounds from what the player carries into the magazine of the gun in the
 ; player's hands, even past its capacity. Never makes ammo: with nothing left to
 ; carry over, it does nothing.
 Function LoadRounds(int aiRounds) global native
 
-; Sends an animation event to the graphs that hang on the player's, such as the
-; behavior of the weapon in the player's hands (its sequences, its glow).
+; The magazine of the gun in the player's hands, with this many rounds: never
+; more than the player carries, and it may go past its capacity.
+Function SetLoadedRounds(int aiRounds) global native
+
+; Fork and legacy bindings
+Bool Function SwitchFireMode() global native
+Bool Function SwitchMuzzleOMod() global native
+Bool Function SwitchSightOMod() global native
+Bool Function SwitchAmmunitionOMod() global native
+Bool Function SwitchUnderbarrelOMod() global native
+Bool Function SwitchOModGroup(String keyID) global native
 Function NotifyWeaponGraph(string asEvent) global native

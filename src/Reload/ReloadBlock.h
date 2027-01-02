@@ -14,28 +14,7 @@
 
 #pragma once
 
-namespace FireMode
+namespace ReloadBlock
 {
-    using OModPair = std::pair<const RE::BGSMod::Attachment::Mod*, const RE::BGSMod::Attachment::Mod*>;
-    [[nodiscard]] OModPair DefaultOMods();
-
-    void Initialize();
-
-    [[nodiscard]] bool MatchesKeyID(
-        RE::TESObjectWEAP* Base,
-        const RE::TESObjectWEAP::InstanceData* Instance,
-        std::string_view KeyID);
-
     [[nodiscard]] bool Refuse(const RE::BSFixedString& Event);
-
-    [[nodiscard]] std::optional<bool> HandleWithoutAnimation(const RE::BSFixedString& Event);
-    [[nodiscard]] std::optional<bool> SwitchWithoutAnimation();
-
-    [[nodiscard]] bool OnEventSent(const RE::BSFixedString& Event, bool Accepted);
-
-    void OnAnimationEvent(const RE::BSFixedString& Tag);
-
-    void Tick(RE::PlayerCharacter* Player);
-
-    void Reset();
 }

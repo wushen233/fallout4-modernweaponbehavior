@@ -111,6 +111,14 @@ namespace Settings
         VanillaCrouching,
         VanillaJumping,
         VanillaGunDown,
+        WallProximityCrouched,
+        Lean,
+        LeanToggle,
+        LeanAutomatic,
+        LeanReplacesVanilla,
+        LeanDistance,
+        LeanAngle,
+        LeanSmoothness,
 
         Count
     };
@@ -307,4 +315,20 @@ namespace Settings
     [[nodiscard]] float VanillaJumping();
 
     [[nodiscard]] bool VanillaGunDown();
+
+    [[nodiscard]] float WallProximityCrouched();
+
+    [[nodiscard]] bool Lean();
+
+    [[nodiscard]] bool LeanToggle();
+
+    [[nodiscard]] bool LeanAutomatic();
+
+    [[nodiscard]] bool LeanReplacesVanilla();
+
+    [[nodiscard]] float LeanDistance();
+
+    [[nodiscard]] float LeanAngle();
+
+    [[nodiscard]] float LeanSmoothness();
 }

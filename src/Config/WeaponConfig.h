@@ -79,7 +79,7 @@ namespace WeaponConfig
         AmmoCheck,
         SpecialAttack,
         SlideLock,
-        FireModeSwitch,
+        WeaponModeSwitch,
         BulletInChamber,
         DropUnspentAmmo,
         AimDownSight,
@@ -93,6 +93,8 @@ namespace WeaponConfig
         ViewmodelInertia,
         WallProximity,
         HitReaction,
+        BlockReload,
+        WeaponGraphEvents,
 
         Count
     };
@@ -195,17 +197,33 @@ namespace WeaponConfig
         bool operator==(const HitReactionRule&) const = default;
     };
 
-    struct FireModeRule
+    struct WeaponModeSet;
+
+    using WeaponModeList = std::shared_ptr<const std::vector<WeaponModeSet>>;
+
+    struct FireSelector
     {
-        std::string KeyID;
-        const RE::BGSMod::Attachment::Mod* AutomaticOMod{ nullptr };
-        const RE::BGSMod::Attachment::Mod* SemiAutomaticOMod{ nullptr };
         std::vector<const RE::BGSMod::Attachment::Mod*> RequiresAnyOMods;
-        RE::BGSKeyword*         AttachPoint{ nullptr };
-        std::vector<BoneOffset> AutoBones;
-        std::vector<BoneOffset> SingleBones;
-        float                   Blend{ 0.0f };
-        std::optional<bool>     HasSwitchAnimation;
+        RE::BGSKeyword* AttachPoint{ nullptr };
+        bool LegacyAnimation{ false };
+    };
+
+    struct WeaponModeRule
+    {
+        WeaponModeList Modes;
+        std::string KeyID;
+        std::shared_ptr<const FireSelector> Selector;
+        float          Blend{ 0.0f };
+        std::uint8_t   AnimatedGraphs{ 0 };
+    };
+
+    struct WeaponGraphEventRule;
+
+    using WeaponGraphEventList = std::shared_ptr<const std::vector<WeaponGraphEventRule>>;
+
+    struct WeaponGraphEventsRule
+    {
+        WeaponGraphEventList Events;
     };
 
     namespace AnimationGraph
@@ -277,6 +295,12 @@ namespace WeaponConfig
         std::uint8_t       MinimumRank{ 1 };
     };
 
+    struct GlobalCheck
+    {
+        const RE::TESGlobal*    Global{ nullptr };
+        std::vector<Comparison> Checks;
+    };
+
     struct AnimationConditions
     {
         std::vector<const RE::BGSKeyword*>     WeaponKeywords;
@@ -301,10 +325,26 @@ namespace WeaponConfig
         std::vector<PerkCheck>                 Perks;
         std::vector<const RE::EffectSetting*>  MagicEffects;
         std::vector<ActorValueCheck>           ActorValues;
+        std::vector<GlobalCheck>               Globals;
         std::vector<GraphVariableCheck>        GraphVariables;
         std::vector<const RE::TESForm*>        ConditionForms;
         std::vector<AnimationConditions>       AnyOf;
         std::vector<AnimationConditions>       NoneOf;
+    };
+
+    struct WeaponModeSet
+    {
+        std::string                               Name;
+        std::vector<RE::BGSMod::Attachment::Mod*> Parts;
+        AnimationConditions                       When;
+        std::optional<AnimationConditions>        LeaveWhen;
+        std::vector<BoneOffset>                   Bones;
+    };
+
+    struct WeaponGraphEventRule
+    {
+        RE::BSFixedString   Event;
+        AnimationConditions When;
     };
 
     struct AnimationRule
@@ -327,6 +367,10 @@ namespace WeaponConfig
 
     [[nodiscard]] const std::vector<AnimationRule>& AnimationRules();
 
+    [[nodiscard]] const std::vector<WeaponModeList>& WeaponModeLists();
+
+    [[nodiscard]] const std::vector<WeaponGraphEventList>& WeaponGraphEventLists();
+
     [[nodiscard]] const std::vector<std::string>& SkippedAnimationRules();
 
     [[nodiscard]] std::string AnimationRuleTarget(std::size_t Rule);
@@ -347,7 +391,7 @@ namespace WeaponConfig
     [[nodiscard]] std::optional<SlideRule>     MatchSlide(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] std::optional<FireLastRule>  MatchFireLast(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] std::optional<TacticalRule>  MatchTactical(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
-    [[nodiscard]] std::optional<FireModeRule>  MatchFireMode(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
+    [[nodiscard]] std::optional<WeaponModeRule>  MatchWeaponMode(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] std::vector<OModSwitchGroup> MatchOModSwitchGroups(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] std::optional<AmmoSwitchMatch> MatchAmmoSwitch(
         const RE::TESAmmo* Ammo,
@@ -358,6 +402,9 @@ namespace WeaponConfig
     [[nodiscard]] bool                         MatchRicochet(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] bool                         MatchInstantHit(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
     [[nodiscard]] bool                         MatchQuickReload(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
+    [[nodiscard]] bool                         MatchBlockReload(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
+
+    [[nodiscard]] std::optional<WeaponGraphEventsRule> MatchWeaponGraphEvents(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
 
     [[nodiscard]] std::optional<ViewmodelInertiaRule> MatchViewmodelInertia(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance);
 

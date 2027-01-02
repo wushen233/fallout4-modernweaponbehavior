@@ -11,14 +11,14 @@ $MWB_Option_DropUnspentAmmo_Info	换弹时将弹匣内剩余的弹药丢在地�
 $MWB_Option_ManualReload	手动装填
 $MWB_Option_ManualReload_Info	只有按下装填键才会装填。弹匣打空后扣动扳机会播放空击音效。
 $MWB_Page_Weapons	武器
-$MWB_Page_Weapons_Summary	空仓挂机、射击模式切换、武器惯性、靠墙收枪、受击反馈、原版武器动作、瞄准与战斗。
+$MWB_Page_Weapons_Summary	空仓挂机、武器惯性、贴墙收枪、受击反应、原版武器动作、瞄准和战斗。
 $MWB_Group_Weapon	武器
 $MWB_Option_SlideLock	空仓挂机
 $MWB_Option_SlideLock_Info	弹匣打空后，套筒或枪机会保持在后方。仅对已配置此功能的武器生效。
 $MWB_Option_FireModeSwitch	切换射击模式
-$MWB_Option_FireModeSwitch_Info	在全自动与半自动之间切换，选择随存档保存。关闭后读档会将所有武器恢复到原有射击模式。更改将在下次启动游戏时生效。
+$MWB_Option_FireModeSwitch_Info	允许在半自动与全自动之间切换，适用于已适配的原版武器和其他射击模式配置。下次启动游戏时生效。其他武器模式仍可使用。
 $MWB_Option_FireModeEveryGun	所有枪械均可切换射击模式（实验性）
-$MWB_Option_FireModeEveryGun_Info	允许未适配的枪械即时切换射击模式，不播放动画，每半秒最多切换一次。此功能尚处于实验阶段。
+$MWB_Option_FireModeEveryGun_Info	允许没有武器模式配置的枪械即时切换射击模式。已配置的武器仍受机匣限制。实验性功能，默认关闭。
 $MWB_Option_FullEquipOnSwitch	切换武器时播放完整装备动画
 $MWB_Option_FullEquipOnSwitch_Info	切换武器时播放完整装备动画，替代快速装备动画。
 $MWB_Group_ViewmodelInertia	武器惯性
@@ -154,7 +154,7 @@ $MWB_Option_FusionCharge_Info	按住扳机蓄力的武器会在蓄满后自动�
 $MWB_Option_SemiAutoHold	按住扳机连续射击（半自动）
 $MWB_Option_SemiAutoHold_Info	使用半自动枪械时，按住扳机即可连续射击，无需反复按键。
 $MWB_Page_Movement	移动
-$MWB_Page_Movement_Summary	战术冲刺、滑铲、潜行碰撞与冲刺视角。
+$MWB_Page_Movement_Summary	战术冲刺、滑铲、侧倾、蹲伏碰撞和冲刺镜头。
 $MWB_Group_TacticalSprint	战术冲刺
 $MWB_Option_TacticalSprint	战术冲刺
 $MWB_Option_TacticalSprint_Info	冲刺时再次按下冲刺键可进入战术冲刺，速度更快，消耗更多行动点数。
@@ -464,7 +464,7 @@ $MWB_Option_PipboyAmmoReloadAnimation_Info	在 Pip-Boy 中选择其他弹种时�
 $MWB_Option_AutoSwitchAmmoWhenEmpty	当前弹种耗尽后自动切换
 $MWB_Option_AutoSwitchAmmoWhenEmpty_Info	当前弹种库存为零时，自动切换到同一配置组中仍有库存的下一种弹药。
 $MWB_Option_FireModeAnimationOptional	允许无动画切换射击模式
-$MWB_Option_FireModeAnimationOptional_Info	武器没有射击模式切换动画时，仍允许按已配置规则切换。
+$MWB_Option_FireModeAnimationOptional_Info	旧版 fireModeSwitch 配置找不到武器模式切换动画时，允许即时切换。配置中明确指定的动画设置优先。
 $MWB_Option_AmmoSwitchWheelToggleMode	保持弹药轮盘打开
 $MWB_Option_AmmoSwitchWheelToggleMode_Info	松开快捷键后轮盘仍保持打开；再次按快捷键或选择弹种即可关闭。
 $MWB_Hotkey_SwitchMuzzleOMod	切换枪口配件
@@ -618,3 +618,39 @@ $MWB_Option_AmmoRicochet_Info	普通霰弹枪独头弹等指定弹种击中物�
 $MWB_Option_ArrowInstantHit	铁钉与鱼叉即时命中
 $MWB_Option_ArrowInstantHit_Info	铁路步枪的铁钉和鱼叉枪的鱼叉立即命中并留在落点。仅限箭矢类投射物，在 V.A.T.S. 中正常飞行。
 $MWB_Source_AmmoProfile	弹药配置 {}
+$MWB_Option_WallProximityCrouched	蹲伏时收枪
+$MWB_Option_WallProximityCrouched_Info	蹲伏时武器保持后收的距离，占「后收距离」的比例。设为 0.30 时，武器保持后收 30%，靠墙后需要更多空间时再继续后收。设为 0 可关闭。
+$MWB_Group_Lean	侧倾
+$MWB_Option_Lean	侧倾
+$MWB_Option_Lean_Info	使用「向左侧倾」和「向右侧倾」快捷键探身，支持第一人称、第三人称和动力装甲。冲刺时自动回正，墙壁会限制侧倾距离。
+$MWB_Option_LeanToggle	按键切换
+$MWB_Option_LeanToggle_Info	按一次快捷键侧倾，再按一次回正，无需一直按住。
+$MWB_Option_LeanAutomatic	瞄准时自动侧倾
+$MWB_Option_LeanAutomatic_Info	持枪瞄准时，如果正前方有遮挡，角色会像原版一样向视野开阔的一侧探身。手动侧倾优先。
+$MWB_Option_LeanReplacesVanilla	关闭原版侧倾
+$MWB_Option_LeanReplacesVanilla_Info	关闭原版靠近墙角瞄准时的自动侧倾。蹲伏时仍可起身越过低矮掩体瞄准。
+$MWB_Option_LeanDistance	侧倾距离
+$MWB_Option_LeanDistance_Info	角色向侧面探身的距离。
+$MWB_Option_LeanAngle	镜头倾角
+$MWB_Option_LeanAngle_Info	第一人称镜头侧倾的角度。设为 0 时镜头保持水平。
+$MWB_Option_LeanSmoothness	平滑度
+$MWB_Option_LeanSmoothness_Info	设为 0 时侧倾最快，设为 1 时动作缓慢平滑。
+$MWB_Hotkey_SwitchWeaponMode	切换武器模式
+$MWB_Hotkey_LeanLeft	向左侧倾
+$MWB_Hotkey_LeanRight	向右侧倾
+$MWB_Features_Lean	侧倾
+$MWB_Features_Lean_Info	使用快捷键向左或向右探身，支持第一人称、第三人称和动力装甲。
+$MWB_Features_WeaponModeSwitch	武器模式切换
+$MWB_Features_WeaponModeSwitch_Info	支持此功能的武器可按键切换工作模式，无需重新拔出武器。
+$MWB_Feature_WeaponModeSwitch	武器模式切换
+$MWB_Feature_BlockReload	禁止装填
+$MWB_Feature_WeaponGraphEvents	武器行为图事件
+$MWB_Change_3.6_1	新增武器模式切换。按键即可改变武器的工作方式，例如将突击步枪切换为蓄力武器，无需重新拔枪。支持第一人称、第三人称和动力装甲，需要武器模组适配。
+$MWB_Change_3.6_2	新增供武器作者使用的「blockReload」和「weaponGraphEvents」选项。前者禁止装填，后者按条件向武器自身的行为图发送事件。
+$MWB_Change_3.6_3	动画替换器新增「globals」条件，可检查全局变量的值。
+$MWB_Change_3.6_4	新增 Papyrus 函数 MWB.SwitchWeaponMode 和 MWB.SetLoadedRounds。
+$MWB_Change_3.6_5	新增侧倾功能，默认关闭。在第一人称、第三人称和动力装甲下均可按键左右探身，也可启用瞄准时自动侧倾。启用后默认替代原版侧倾。
+$MWB_Change_3.6_6	贴墙收枪新增蹲伏时保持武器后收的选项。
+$MWB_Change_3.6_7	官方版以武器模式切换取代旧射击模式切换，已切换射击模式的武器将恢复原状。此分支保留了旧配置的兼容支持。
+$MWB_Change_3.6_8	官方版移除了 Papyrus 函数 MWB.NotifyWeaponGraph，原版 PlaySubGraphAnimation 可实现相同功能。此分支保留了旧接口。
+$MWB_Change_3.6_9	修复第三人称下蹲伏瞄准射击时，weaponFire 动画标记关联的射击特效事件会触发两次的问题。

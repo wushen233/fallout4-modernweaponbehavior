@@ -8,6 +8,8 @@ namespace Panel::Fusion
         constexpr auto AmmoAction = "mwb.switch-ammunition-omod"sv;
         int AmmoKey{};
         int ToggleKey{};
+        int LeanLeftKey{};
+        int LeanRightKey{};
         constexpr auto Provider = "MWB";
 
         struct Action
@@ -15,12 +17,16 @@ namespace Panel::Fusion
             const char* ID;
             Text Label;
             void (*Run)();
+            void (*HeldAction)(bool){ nullptr };
+            int* HeldCode{ nullptr };
         };
 
         constexpr Action Actions[]{
             { "mwb.inspect", Loc("Hotkey_Inspect", "Inspect weapon"), [] { (void)Papyrus::Inspect(); } },
             { "mwb.ammo-check", Loc("Hotkey_AmmoCheck", "Check ammo"), [] { (void)Papyrus::AmmoCheck(); } },
-            { "mwb.switch-fire-mode", Loc("Hotkey_SwitchFireMode", "Switch fire mode"), [] { (void)Papyrus::SwitchFireMode(); } },
+            { "mwb.switch-fire-mode", Loc("Hotkey_SwitchWeaponMode", "Switch weapon mode"), [] { (void)Papyrus::SwitchWeaponMode(); } },
+            { "mwb.lean-left", Loc("Hotkey_LeanLeft", "Lean left"), nullptr, &Lean::LeftButton, &LeanLeftKey },
+            { "mwb.lean-right", Loc("Hotkey_LeanRight", "Lean right"), nullptr, &Lean::RightButton, &LeanRightKey },
             { "mwb.lower-weapon", Loc("Hotkey_LowerWeapon", "Lower / raise weapon"), [] { (void)Papyrus::ToggleLowerWeapon(); } },
             { "mwb.switch-muzzle-omod", Loc("Hotkey_SwitchMuzzleOMod", "Switch muzzle attachment"), [] { Hooks::DispatchOModHotkey(Category::Muzzle, true); } },
             { "mwb.switch-sight-omod", Loc("Hotkey_SwitchSightOMod", "Switch sight"), [] { Hooks::DispatchOModHotkey(Category::Sight, true); } },
@@ -254,11 +260,29 @@ namespace Panel::Fusion
         if (AmmoSwitchWheel::IsOpen() && Settings::AmmoSwitchWheelToggleMode()) ToggleKey = Key;
     }
 
+    void ReleaseLean(int Code)
+    {
+        for (const auto& Key : Actions)
+        {
+            if (Key.HeldCode && *Key.HeldCode && (Code == 0 || Code == *Key.HeldCode))
+            {
+                *Key.HeldCode = 0;
+                Key.HeldAction(false);
+            }
+        }
+    }
+
     void Update()
     {
         if (!Active) return;
         if (RefreshLanguage()) SettingsMenu.Index();
         // A modal Fusion wheel consumes the release before PlayerControls can see it.
+        if (LeanLeftKey || LeanRightKey)
+        {
+            const auto* UI = RE::UI::GetSingleton();
+            if (!UI || UI->GameIsPaused() || AmmoSwitchWheel::IsOpen() || UI->GetMenuOpen("LoadingMenu") || UI->GetMenuOpen("MainMenu"))
+                ReleaseLean(0);
+        }
         if (AmmoKey && !Held(AmmoKey)) ReleaseAmmo();
         if (!ToggleKey) return;
         if (!AmmoSwitchWheel::IsOpen()) ToggleKey = 0;
@@ -283,6 +307,7 @@ namespace Panel::Fusion
         if (Code <= 0) return;
         if (Event.QReleased())
         {
+            ReleaseLean(Code);
             if (Code == AmmoKey) ReleaseAmmo();
             return;
         }
@@ -303,7 +328,13 @@ namespace Panel::Fusion
             }
             else if (Required != (Mods & 7)) continue;
             if (Key.ID == AmmoAction) AmmoKey = Code;
-            Key.Run();
+            if (Key.HeldCode)
+            {
+                *Key.HeldCode = Code;
+                Key.HeldAction(true);
+            }
+            else
+                Key.Run();
         }
     }
 
@@ -311,7 +342,7 @@ namespace Panel::Fusion
     {
         if (!Compatible()) return false;
         if (!fusionui::Register(SettingsMenu, { .name = "MWB.Settings", .settings = true, .settingsLabel = ClientName,
-            .settingsCategory = "Fusion", .settingsVersion = "3.5", .settingsReset = ResetAll })) return false;
+            .settingsCategory = "Fusion", .settingsVersion = "3.6", .settingsReset = ResetAll })) return false;
         Active = true;
         if (!fusionui::Register(Trace, { .name = "MWB.Trace", .modal = false }))
             REX::WARN("Fusion settings: cannot register debug overlay");

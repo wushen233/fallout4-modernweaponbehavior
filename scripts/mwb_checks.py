@@ -213,7 +213,8 @@ def check_settings(main, version):
     pattern = r'"mwb\.([a-z-]+)"'
     keys = set(re.findall(pattern, panel + source("Panel/OverlayPage.cpp")))
     fusion = source("Panel/FusionSettings.inl")
-    require(keys == set(re.findall(pattern, fusion)) and len(keys) >= 9, "Hotkey providers differ")
+    require(keys == set(re.findall(pattern, fusion)) and len(keys) >= 11, "Hotkey providers differ")
+    covers(keys, {"lean-left", "lean-right", "switch-fire-mode"}, "Weapon mode and lean hotkeys")
     require("W::NavigationItem(" in fusion, "Fusion sidebar navigation missing")
     require(f'.settingsVersion = "{version}"' in fusion, "Update Fusion settingsVersion for this release")
     return {"official": len(defaults), "options": len(options), "hotkeys": sorted(keys)}
@@ -222,20 +223,21 @@ def check_settings(main, version):
 def check_fire_modes(payload):
     # Compare the local form IDs with the shipped ESP before accepting the built-in rules.
     esp = payload["modern weapon behavior.esp"]
-    fire = source("Weapon/FireMode.cpp")
-    records = {"AttachPointID": (b"KYWD", b"ap_MWB_FireMode"),
-               "AutoModID": (b"OMOD", b"MWB_FireModeAuto"),
-               "SingleModID": (b"OMOD", b"MWB_FireModeSingle")}
+    records = {0x800: (b"KYWD", b"ap_MWB_FireMode"),
+               0x801: (b"OMOD", b"MWB_FireModeAuto"),
+               0x802: (b"OMOD", b"MWB_FireModeSingle")}
     for key, (tag, editor_id) in records.items():
-        match = re.search(rf"\b{key}\s*=\s*(0x[\da-fA-F]+)", fire)
         # Uncompressed FO4 record header followed by the EDID subrecord.
         offset = esp.find(editor_id + b"\0") - 30
-        require(match and offset >= 0 and esp[offset:offset+4] == tag and
+        require(offset >= 0 and esp[offset:offset+4] == tag and
                 esp[offset+24:offset+28] == b"EDID", f"Review official ESP record {editor_id}")
         local_id = int.from_bytes(esp[offset+12:offset+16], "little") & 0xffffff
-        require(int(match[1], 16) == local_id, f"Official ESP form changed: {key}")
-    require("FireMode::DefaultOMods()" in source("Config/WeaponConfig.cpp"),
-            "Review support for official fireModeSwitch rules without explicit OMODs")
+        require(key == local_id, f"Official ESP form changed: {editor_id}")
+    config = source("Config/WeaponConfig.cpp")
+    require("ConvertSelector(" in config and '"fireModeSwitch", &T::FireModeSwitch' in config,
+            "Check legacy fire mode conversion")
+    for key in (0x801, 0x802):
+        require(f"Modern Weapon Behavior.esp|0x{key:08X}" in config, "Check legacy selector OMODs")
 
 
 def check_ballistics(configs, ammo):
@@ -278,7 +280,7 @@ def check_viewmodel(payload, configs):
             require(entry["keyword"] not in group, f"Duplicate modifier: {entry}")
             group.append(entry["keyword"])
     modes = {(e["plugin"].lower(), int(e["weapon"], 16) & 0xffffff)
-             for c in configs for e in c.get("entries", []) if e.get("fireModeSwitch") and "weapon" in e}
+             for c in configs for e in c.get("entries", []) if e.get("weaponModeSwitch", {}).get("fireSelector") and "weapon" in e}
     covers(weapons, modes, "Missing fire mode weapon profiles")
     require(len(weapons) >= 34 and set(slots) == {"barrel", "muzzle", "magazine", "grip"}, "Incomplete tuning")
     for slot, special, generic in (("grip", "dn_HasGrip_StockMarksmans", "dn_HasGrip_Rifle"),
@@ -300,13 +302,18 @@ def check_assets(payload):
                if n.startswith("f4se/plugins/mwb/") and n.endswith(".json")]
     profiles = [p for c in configs for p in c.get("ammoSwitchProfiles", [])]
     ammo = [a for p in profiles for a in p["ammoTypes"]]
-    modes = [e["fireModeSwitch"] for c in configs for e in c.get("entries", []) if e.get("fireModeSwitch")]
+    modes = [e["weaponModeSwitch"] for c in configs for e in c.get("entries", [])
+             if e.get("weaponModeSwitch", {}).get("fireSelector")]
     require(len(profiles) == len({p["id"] for p in profiles}) >= 61 and len(ammo) >= 237 and len(modes) >= 8,
             "Check missing or duplicate ammo profiles, ammo types and fire mode rules")
     for rule in modes:
-        if rule is not True:
-            require(("automaticOMod" in rule) == ("semiAutomaticOMod" in rule),
-                    f"Incomplete fire mode OMOD pair: {rule}")
+        parts = [mode["parts"] for mode in rule["modes"]]
+        require(rule.get("animation") is False and parts == [
+            ["Modern Weapon Behavior.esp|0x00000802"], ["Modern Weapon Behavior.esp|0x00000801"]
+        ], f"Invalid vanilla selector: {rule}")
+        receivers = rule["requiresAnyOMods"]
+        require(len({(r["plugin"].lower(), int(r["formId"], 16)) for r in receivers}) == len(receivers) >= 6,
+                f"Missing or duplicate receiver filters: {rule}")
     profiles_by_id = [p["id"] for c in configs for p in c.get("omodSwitchProfiles", [])]
     groups = set(profiles_by_id)
     require(len(groups) == len(profiles_by_id) >= 2, "Missing or duplicate OMOD profiles")
@@ -376,5 +383,8 @@ def check_translations(main, payload, swf_keys):
            "Option_AmmoRicochet", "Option_ArrowInstantHit", "Source_AmmoProfile"))}, "DMUI ballistics text")
     tuning = {"Group_ViewmodelTuning"} | {"Option_" + k + suffix for k in TUNING for suffix in ("", "_Info")}
     covers(english[dmui], {"$MWB_" + k for k in tuning}, "DMUI viewmodel text")
+    mode_keys = {"Hotkey_SwitchWeaponMode", "Hotkey_LeanLeft", "Hotkey_LeanRight",
+                 "Feature_WeaponModeSwitch", "Feature_BlockReload", "Feature_WeaponGraphEvents"}
+    covers(english[dmui], {"$MWB_" + k for k in mode_keys}, "DMUI weapon mode and lean text")
     covers(english[fallback], swf_keys, "Scaleform text")
     return counts

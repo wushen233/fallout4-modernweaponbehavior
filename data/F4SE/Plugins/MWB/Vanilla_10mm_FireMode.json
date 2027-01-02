@@ -3,7 +3,9 @@
     {
       "plugin": "Fallout4.esm",
       "weapon": "0x00004822",
-      "fireModeSwitch": {
+      "weaponModeSwitch": {
+        "fireSelector": true,
+        "animation": false,
         "requiresAnyOMods": [
           { "plugin": "Fallout4.esm", "formId": "0x00100E2E" },
           { "plugin": "Fallout4.esm", "formId": "0x0014833B" },
@@ -12,14 +14,10 @@
           { "plugin": "Fallout4.esm", "formId": "0x0015FA2F" },
           { "plugin": "Fallout4.esm", "formId": "0x00161D0F" }
         ],
-        "automaticOMod": {
-          "plugin": "Modern Weapon Behavior.esp",
-          "formId": "0x00000801"
-        },
-        "semiAutomaticOMod": {
-          "plugin": "Modern Weapon Behavior.esp",
-          "formId": "0x00000802"
-        }
+        "modes": [
+          { "name": "Semi-automatic", "parts": [ "Modern Weapon Behavior.esp|0x00000802" ] },
+          { "name": "Automatic", "parts": [ "Modern Weapon Behavior.esp|0x00000801" ] }
+        ]
       }
     }
   ]

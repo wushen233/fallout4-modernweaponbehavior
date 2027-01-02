@@ -11,14 +11,14 @@ $MWB_Option_DropUnspentAmmo_Info	Reloading with rounds left in the magazine drop
 $MWB_Option_ManualReload	Manual reload
 $MWB_Option_ManualReload_Info	Your weapon only reloads when you press the reload button. Pulling the trigger on an empty magazine plays the dry fire sound instead.
 $MWB_Page_Weapons	Weapons
-$MWB_Page_Weapons_Summary	Slide lock, fire mode switch, weapon inertia, wall proximity, hit reaction, vanilla weapon movement, aiming and combat.
+$MWB_Page_Weapons_Summary	Slide lock, weapon inertia, wall proximity, hit reaction, vanilla weapon movement, aiming and combat.
 $MWB_Group_Weapon	Weapon
 $MWB_Option_SlideLock	Slide lock
 $MWB_Option_SlideLock_Info	The slide or bolt stays back when the magazine is empty. It only works with weapons whose mods set it up.
 $MWB_Option_FireModeSwitch	Fire mode switch
-$MWB_Option_FireModeSwitch_Info	Lets you switch the equipped weapon between automatic and semi-automatic. Your choice is kept in the save. If you turn this off, loading a save restores the original mode of every weapon. Takes effect the next time you start the game.
+$MWB_Option_FireModeSwitch_Info	Enables semi-automatic and automatic selectors, including compatible vanilla weapons. Takes effect on the next game launch. Other weapon modes remain available.
 $MWB_Option_FireModeEveryGun	Fire mode switch on every gun (experimental)
-$MWB_Option_FireModeEveryGun_Info	Lets you switch the fire mode of guns that don't support it. The switch is instant and has no animation, with a limit of one every half second. This is experimental, so use it at your own risk.
+$MWB_Option_FireModeEveryGun_Info	Allows instant fire mode switching on guns without a weapon mode rule. Configured weapons keep their receiver restrictions. Experimental, off by default.
 $MWB_Option_FullEquipOnSwitch	Full equip on weapon switch
 $MWB_Option_FullEquipOnSwitch_Info	Switching from one weapon to another plays the full equip animation instead of the quick one.
 $MWB_Group_ViewmodelInertia	Weapon inertia
@@ -154,7 +154,7 @@ $MWB_Option_FusionCharge_Info	Weapons that charge while you hold the trigger fir
 $MWB_Option_SemiAutoHold	Hold to fire semi-automatic
 $MWB_Option_SemiAutoHold_Info	Semi-automatic guns keep firing while you hold the trigger, so you don't have to press it for every shot.
 $MWB_Page_Movement	Movement
-$MWB_Page_Movement_Summary	Tactical sprint, slide, crouch collision and the sprint camera.
+$MWB_Page_Movement_Summary	Tactical sprint, slide, lean, crouch collision and the sprint camera.
 $MWB_Group_TacticalSprint	Tactical sprint
 $MWB_Option_TacticalSprint	Tactical sprint
 $MWB_Option_TacticalSprint_Info	Press the sprint button again while sprinting to run even faster, just like in Call of Duty. It drains more action points.
@@ -464,7 +464,7 @@ $MWB_Option_PipboyAmmoReloadAnimation_Info	Selecting another ammo type in the Pi
 $MWB_Option_AutoSwitchAmmoWhenEmpty	Auto-switch ammo when empty
 $MWB_Option_AutoSwitchAmmoWhenEmpty_Info	When the current ammo type has no rounds in inventory, switch to the next available type in the same configured profile.
 $MWB_Option_FireModeAnimationOptional	Allow fire mode switch without an animation
-$MWB_Option_FireModeAnimationOptional_Info	Lets a configured fire mode switch work when the weapon has no switch animation.
+$MWB_Option_FireModeAnimationOptional_Info	Allows older fireModeSwitch rules to switch instantly if no weapon mode animation is found. Explicit animation settings take precedence.
 $MWB_Option_AmmoSwitchWheelToggleMode	Keep the ammo wheel open
 $MWB_Option_AmmoSwitchWheelToggleMode_Info	The wheel stays open after the hotkey is released. Close it with the hotkey again or by selecting an ammo type.
 $MWB_Hotkey_SwitchMuzzleOMod	Switch muzzle attachment
@@ -618,3 +618,39 @@ $MWB_Option_AmmoRicochet_Info	Configured rounds such as standard shotgun slugs b
 $MWB_Option_ArrowInstantHit	Instant hits with spikes and harpoons
 $MWB_Option_ArrowInstantHit_Info	Railway spikes and harpoons hit immediately and stay embedded. Only arrow-type projectiles qualify. Normal flight in V.A.T.S.
 $MWB_Source_AmmoProfile	ammo profile {}
+$MWB_Option_WallProximityCrouched	Pull back while crouched
+$MWB_Option_WallProximityCrouched_Info	How far back your weapon stays while crouched, as a part of Pull back. At 0.30, it stays at 30% of it and only goes further back when a wall would push it past that. 0 turns this part off.
+$MWB_Group_Lean	Lean
+$MWB_Option_Lean	Lean
+$MWB_Option_Lean_Info	Lets you lean to the left and to the right with the Lean left and Lean right hotkeys, in first person, third person and Power Armor. Sprinting ends the lean, and walls limit how far you can go.
+$MWB_Option_LeanToggle	Press to toggle
+$MWB_Option_LeanToggle_Info	Press the hotkey once to lean and again to go back, instead of holding it.
+$MWB_Option_LeanAutomatic	Lean automatically while aiming
+$MWB_Option_LeanAutomatic_Info	Aiming a gun when something is right in front of you leans to the side that has a clear view, similar to vanilla. The hotkeys still work and come first.
+$MWB_Option_LeanReplacesVanilla	Turn off the vanilla lean
+$MWB_Option_LeanReplacesVanilla_Info	Stops the vanilla lean, which moves your character to the side when you aim next to a corner. Your character can still rise to aim over low cover while crouched.
+$MWB_Option_LeanDistance	Distance
+$MWB_Option_LeanDistance_Info	How far to the side you can lean.
+$MWB_Option_LeanAngle	Camera tilt
+$MWB_Option_LeanAngle_Info	How many degrees the camera tilts in first person. 0 keeps it straight.
+$MWB_Option_LeanSmoothness	Smoothness
+$MWB_Option_LeanSmoothness_Info	0 makes the lean quick, and 1 makes it slow and smooth.
+$MWB_Hotkey_SwitchWeaponMode	Switch weapon mode
+$MWB_Hotkey_LeanLeft	Lean left
+$MWB_Hotkey_LeanRight	Lean right
+$MWB_Features_Lean	Lean
+$MWB_Features_Lean_Info	Lean to the left and to the right with hotkeys, in first person, third person and Power Armor.
+$MWB_Features_WeaponModeSwitch	Weapon mode switch
+$MWB_Features_WeaponModeSwitch_Info	Lets weapons that support it change how they work with the press of a key, without having to draw them again.
+$MWB_Feature_WeaponModeSwitch	Weapon mode switch
+$MWB_Feature_BlockReload	No reload
+$MWB_Feature_WeaponGraphEvents	Weapon graph events
+$MWB_Change_3.6_1	Added a new weapon mode switch feature. Your weapon can now change how it works with the press of a key, like going from an assault rifle to a charged weapon, without being drawn again. It works in first person, third person and Power Armor, and it's up to each weapon mod to support it.
+$MWB_Change_3.6_2	Added the "blockReload" and "weaponGraphEvents" options for weapon authors. The first one stops a weapon from being reloaded, and the second one sends events to the weapon's own behavior based on a set of conditions.
+$MWB_Change_3.6_3	Added a new "globals" condition to the Animation Replacer, which checks the value of global variables.
+$MWB_Change_3.6_4	Added the "MWB.SwitchWeaponMode" and "MWB.SetLoadedRounds" Papyrus functions.
+$MWB_Change_3.6_5	Added a new lean feature, OFF by default. You can lean to the left and to the right with hotkeys in first person, third person and Power Armor, and there is an option to lean automatically while aiming. It replaces the vanilla lean while it's on.
+$MWB_Change_3.6_6	Added a new option to the wall proximity feature that keeps your weapon further back while crouched.
+$MWB_Change_3.6_7	Removed the fire mode switch feature since the weapon mode switch replaces it. Weapons that had their fire mode changed will go back to their original one.
+$MWB_Change_3.6_8	Removed the "MWB.NotifyWeaponGraph" Papyrus function since the vanilla "PlaySubGraphAnimation" does the same thing.
+$MWB_Change_3.6_9	Fixed an issue which caused the firing VFX events tied to the weaponFire annotation to play twice when shooting while sneaking and aiming in third person.

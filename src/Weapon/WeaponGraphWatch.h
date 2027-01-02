@@ -14,9 +14,9 @@
 
 #pragma once
 
-namespace FireModePose
+namespace WeaponGraphWatch
 {
-    void Tick(RE::PlayerCharacter* Player, float Delta);
+    void Tick(RE::PlayerCharacter* Player);
 
     void Reset();
 }

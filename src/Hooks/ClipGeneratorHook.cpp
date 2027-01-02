@@ -270,7 +270,7 @@ namespace
         else
             ResourcePath = "Meshes\\Actors\\Character\\Animations\\" + Directory;
 
-        ResourcePath += "\\WPNSwitchFireMode.hkx";
+        ResourcePath += "\\WPNSwitchWeaponMode.hkx";
         return ResourceExists(ResourcePath);
     }
 
@@ -576,7 +576,7 @@ namespace
 
 namespace Hooks
 {
-    bool HasFireModeSwitchAnimation(RE::Actor* Actor)
+    bool HasWeaponModeSwitchAnimation(RE::Actor* Actor)
     {
         RE::BSTSmartPointer<RE::BSAnimationGraphManager> Manager;
 

@@ -15,17 +15,19 @@
 #include "UpdateAnimationHook.h"
 #include "Core/OModSwitch.h"
 #include "Debug/DebugTrace.h"
-#include "Animation/AnimationReplacer.h"
+#include "Conditions/Conditions.h"
 #include "Magic/MagicAnnotations.h"
 #include "Arm/ArmSpace.h"
 #include "HUD/AmmoCheckDisplay.h"
 #include "HUD/WeaponHUD.h"
 #include "Melee/HoldBlock.h"
 #include "Movement/CrouchCollision.h"
+#include "Movement/Lean.h"
 #include "ClipGeneratorHook.h"
 #include "Reload/BoltChargeResync.h"
 #include "Reload/DropUnspentAmmo.h"
 #include "Reload/LoopReload.h"
+#include "Reload/MagazineMemory.h"
 #include "Reload/SightedBoltCharge.h"
 #include "Reload/SightedReload.h"
 #include "Settings/Settings.h"
@@ -38,10 +40,11 @@
 #include "Viewmodel/ViewmodelInertia.h"
 #include "Viewmodel/ViewmodelMotion.h"
 #include "Viewmodel/ViewmodelWalls.h"
-#include "Weapon/FireMode.h"
+#include "Weapon/WeaponGraphWatch.h"
+#include "Weapon/WeaponMode.h"
 #include "Weapon/AimAfterLoad.h"
 #include "Weapon/AimDownSight.h"
-#include "Weapon/FireModePose.h"
+#include "Weapon/WeaponModePose.h"
 #include "Weapon/ScopeSway.h"
 #include "Weapon/SightedFireJiggle.h"
 #include "Weapon/SlideLock.h"
@@ -59,11 +62,12 @@ namespace
         {
             ArmSpace::Diagnose(This);
             MagicAnnotations::OnUpdateAnimation(This);
-            AnimationReplacer::Tick(This);
+            Conditions::Tick(This);
             ViewmodelInertia::Tick(This, Delta);
             ViewmodelWalls::Tick(This, Delta);
             ViewmodelHits::Tick(This, Delta);
             ViewmodelMotion::Publish(This);
+            Lean::Tick(This, Delta);
             VanillaMovement::Tick(This);
             Original(This, Delta);
             Hooks::RefreshPlayerCharacters(This);
@@ -78,10 +82,12 @@ namespace
             AimDownSight::Tick(This);
             SightedFireJiggle::Tick(This);
             DropUnspentAmmo::Tick(This);
-            FireMode::Tick(This);
+            MagazineMemory::Tick(This);
+            WeaponMode::Tick(This);
+            WeaponGraphWatch::Tick(This);
             WeaponBones::BeginFrame(This);
             SlideLock::Tick(This, Delta);
-            FireModePose::Tick(This, Delta);
+            WeaponModePose::Tick(This, Delta);
             WeaponBones::EndFrame();
             AmmoCheckDisplay::Tick(This);
             WeaponHUD::Tick(This, Delta);

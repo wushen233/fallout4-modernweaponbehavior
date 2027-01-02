@@ -44,6 +44,8 @@ namespace OModSwitch
     bool SwitchEquippedAmmoFromPipboy(RE::TESAmmo* a_targetAmmo);
     void InstallPipboyAmmoMarkerSync();
     void Initialize();
+
+    bool ConsumeEquipGraph(RE::Actor* Actor, bool Equipping);
     void TraceAmmoAfterLoad();
     void ResetPendingSwitches();
     void ResetPendingAmmoReload();

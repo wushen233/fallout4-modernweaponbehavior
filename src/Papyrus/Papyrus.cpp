@@ -17,9 +17,10 @@
 #include "Core/OModSwitch.h"
 #include "HUD/AmmoCheckDisplay.h"
 #include "Reload/ExtraRounds.h"
-#include "Weapon/FireMode.h"
-#include "Weapon/LowerWeapon.h"
+#include "Weapon/WeaponMode.h"
 #include "Weapon/WeaponGraphEvent.h"
+#include "Config/WeaponConfig.h"
+#include "Weapon/LowerWeapon.h"
 #include "Settings/Settings.h"
 
 #include <variant>
@@ -61,9 +62,9 @@ namespace
         return Send("MWB_ArmStop");
     }
 
-    bool SwitchFireModeNative(GlobalFunctionSelf)
+    bool SwitchWeaponModeNative(GlobalFunctionSelf)
     {
-        return Papyrus::SwitchFireMode();
+        return Papyrus::SwitchWeaponMode();
     }
 
     bool SwitchMuzzleOMod(GlobalFunctionSelf)
@@ -92,11 +93,12 @@ namespace
         if (Settings::VerboseLog())
             REX::INFO("Papyrus: SwitchOModGroup received keyID '{}'", a_keyID.c_str());
         const auto weapon = Core::GetEquippedWeapon(RE::PlayerCharacter::GetSingleton());
-        if (weapon && FireMode::MatchesKeyID(weapon->Base, weapon->Instance, a_keyID.c_str()))
+        const auto Mode = weapon ? WeaponConfig::MatchWeaponMode(weapon->Base, weapon->Instance) : std::nullopt;
+        if (Mode && !a_keyID.empty() && Mode->KeyID == a_keyID.c_str())
         {
             if (Settings::VerboseLog())
                 REX::INFO("Papyrus: keyID '{}' routed to the fire-mode rule", a_keyID.c_str());
-            return Send("MWB_SwitchFireModeStart");
+            return Papyrus::SwitchWeaponMode();
         }
         return OModSwitch::CycleEquippedOMod(a_keyID.c_str());
     }
@@ -116,6 +118,12 @@ namespace
     {
         if (!Event.empty())
             WeaponGraphEvent::Send(Event);
+    }
+
+    void SetLoadedRounds(GlobalFunctionSelf, std::int32_t Rounds)
+    {
+        if (Rounds >= 0)
+            ExtraRounds::Set(static_cast<std::uint32_t>(Rounds));
     }
 }
 
@@ -140,7 +148,9 @@ namespace Papyrus
             VM->BindNativeMethod(ScriptName, "AmmoCheck", AmmoCheckNative);
             VM->BindNativeMethod(ScriptName, "SpecialAttack", SpecialAttack);
             VM->BindNativeMethod(ScriptName, "StopArmAnimation", StopArmAnimation);
-            VM->BindNativeMethod(ScriptName, "SwitchFireMode", SwitchFireModeNative);
+            VM->BindNativeMethod(ScriptName, "SwitchWeaponMode", SwitchWeaponModeNative);
+            VM->BindNativeMethod(ScriptName, "SwitchFireMode", SwitchWeaponModeNative);
+            VM->BindNativeMethod(ScriptName, "NotifyWeaponGraph", NotifyWeaponGraph, true);
             VM->BindNativeMethod(ScriptName, "SwitchMuzzleOMod", SwitchMuzzleOMod);
             VM->BindNativeMethod(ScriptName, "SwitchSightOMod", SwitchSightOMod);
             VM->BindNativeMethod(ScriptName, "SwitchAmmunitionOMod", SwitchAmmunitionOMod);
@@ -150,7 +160,7 @@ namespace Papyrus
                 return false;
             VM->BindNativeMethod(ScriptName, "ToggleLowerWeapon", ToggleLowerWeaponNative);
             VM->BindNativeMethod(ScriptName, "LoadRounds", LoadRounds, true);
-            VM->BindNativeMethod(ScriptName, "NotifyWeaponGraph", NotifyWeaponGraph, true);
+            VM->BindNativeMethod(ScriptName, "SetLoadedRounds", SetLoadedRounds, true);
             REX::INFO("Papyrus functions registered on \"{}\"", ScriptName);
 
             return true;
@@ -170,12 +180,12 @@ namespace Papyrus
         return Send("MWB_AmmoCheck");
     }
 
-    bool SwitchFireMode()
+    bool SwitchWeaponMode()
     {
-        if (const auto Switched = FireMode::SwitchWithoutAnimation())
+        if (const auto Switched = WeaponMode::SwitchWithoutAnimation())
             return *Switched;
 
-        return Send("MWB_SwitchFireModeStart");
+        return Send("MWB_SwitchWeaponModeStart") || WeaponMode::SwitchWithoutTheState();
     }
 
     bool ToggleLowerWeapon()

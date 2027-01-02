@@ -3,7 +3,9 @@
     {
       "plugin": "DLCCoast.esm",
       "weapon": "0x03025FC4",
-      "fireModeSwitch": {
+      "weaponModeSwitch": {
+        "fireSelector": true,
+        "animation": false,
         "requiresAnyOMods": [
           { "plugin": "DLCCoast.esm", "formId": "0x0303EC37" },
           { "plugin": "DLCCoast.esm", "formId": "0x0303EC38" },
@@ -12,14 +14,10 @@
           { "plugin": "DLCCoast.esm", "formId": "0x0303EC3B" },
           { "plugin": "DLCCoast.esm", "formId": "0x0303EC3C" }
         ],
-        "automaticOMod": {
-          "plugin": "Modern Weapon Behavior.esp",
-          "formId": "0x00000801"
-        },
-        "semiAutomaticOMod": {
-          "plugin": "Modern Weapon Behavior.esp",
-          "formId": "0x00000802"
-        }
+        "modes": [
+          { "name": "Semi-automatic", "parts": [ "Modern Weapon Behavior.esp|0x00000802" ] },
+          { "name": "Automatic", "parts": [ "Modern Weapon Behavior.esp|0x00000801" ] }
+        ]
       }
     }
   ]

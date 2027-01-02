@@ -15,7 +15,6 @@
 #include "WeaponConfig.h"
 #include "Fire/AmmoFire.h"
 #include "Settings/Settings.h"
-#include "Weapon/FireMode.h"
 
 #include <glaze/json.hpp>
 
@@ -200,6 +199,16 @@ namespace
         std::optional<double> GreaterThan;
     };
 
+    struct GlobalOptions
+    {
+        std::string           Global;
+        std::optional<double> LessThan;
+        std::optional<double> LessOrEqual;
+        std::optional<double> EqualTo;
+        std::optional<double> GreaterOrEqual;
+        std::optional<double> GreaterThan;
+    };
+
     struct GraphVariableOptions
     {
         std::string           Name;
@@ -254,12 +263,45 @@ namespace
         std::optional<std::vector<PerkValue>>            HasPerks;
         std::optional<std::vector<std::string>>          HasMagicEffects;
         std::optional<std::vector<ActorValueOptions>>    ActorValues;
+        std::optional<std::vector<GlobalOptions>>        Globals;
         std::optional<std::vector<GraphVariableOptions>> GraphVariables;
         std::optional<std::vector<std::string>>          MatchesConditionsOf;
         std::optional<double>                            Chance;
         std::optional<std::vector<AnimationWhenOptions>> AnyOf;
         std::optional<std::vector<AnimationWhenOptions>> NoneOf;
         std::optional<ActorGraphOptions>                 ActorGraph;
+    };
+
+    struct WeaponModeSetOptions
+    {
+        std::optional<std::string>              Name;
+        std::optional<std::vector<std::string>> Parts;
+        std::optional<AnimationWhenOptions>     When;
+        std::optional<AnimationWhenOptions>     LeaveWhen;
+        std::optional<std::vector<BoneOptions>> Bones;
+    };
+
+    struct WeaponGraphEventOptions
+    {
+        std::string                         Event;
+        std::optional<AnimationWhenOptions> When;
+    };
+
+    struct WeaponModeClipOptions
+    {
+        std::optional<bool> FirstPerson;
+        std::optional<bool> ThirdPerson;
+        std::optional<bool> PowerArmor;
+    };
+
+    struct WeaponModeOptions
+    {
+        std::optional<std::vector<WeaponModeSetOptions>>         Modes;
+        std::optional<std::string>                              KeyID;
+        bool                                                    FireSelector{ false };
+        std::optional<std::vector<OModReferenceOptions>>         RequiresAnyOMods;
+        std::optional<std::variant<bool, WeaponModeClipOptions>> Animation;
+        std::optional<float>                                     Blend;
     };
 
     struct AnimationVariantOptions
@@ -300,7 +342,7 @@ namespace
         FeatureValue<AmmoCheckOptions> AmmoCheck;
         std::optional<bool>            SpecialAttack;
         FeatureValue<SlideLockOptions> SlideLock;
-        FeatureValue<FireModeOptions>  FireModeSwitch;
+        std::optional<WeaponModeOptions> WeaponModeSwitch;
         std::optional<bool>            AimDownSight;
         FeatureValue<SlideOptions>     Slide;
         FeatureValue<FireLastOptions>  FireLast;
@@ -312,6 +354,9 @@ namespace
         bool                           PiercingReceiver{ false };
         bool                           OptionalInstantHit{ false };
         std::optional<std::vector<std::string>> OModSwitchProfiles;
+        std::optional<bool>            BlockReload;
+
+        std::optional<std::vector<WeaponGraphEventOptions>> WeaponGraphEvents;
 
         std::optional<ViewmodelTuning>         Tuning;
         FeatureValue<ViewmodelInertiaOptions> ViewmodelInertia;
@@ -319,6 +364,8 @@ namespace
         FeatureValue<HitReactionOptions>      HitReaction;
 
         std::optional<std::vector<AnimationOptions>> AnimationReplacements;
+
+        FeatureValue<FireModeOptions> FireModeSwitch;
     };
 
     struct ConfigFile
@@ -456,6 +503,35 @@ struct glz::meta<FireModeOptions>
 };
 
 template <>
+struct glz::meta<WeaponModeSetOptions>
+{
+    using T = WeaponModeSetOptions;
+    static constexpr auto value = object("name", &T::Name, "parts", &T::Parts, "when", &T::When, "leaveWhen", &T::LeaveWhen, "bones", &T::Bones);
+};
+
+template <>
+struct glz::meta<WeaponGraphEventOptions>
+{
+    using T = WeaponGraphEventOptions;
+    static constexpr auto value = object("event", &T::Event, "when", &T::When);
+};
+
+template <>
+struct glz::meta<WeaponModeClipOptions>
+{
+    using T = WeaponModeClipOptions;
+    static constexpr auto value = object("firstPerson", &T::FirstPerson, "thirdPerson", &T::ThirdPerson, "powerArmor", &T::PowerArmor);
+};
+
+template <>
+struct glz::meta<WeaponModeOptions>
+{
+    using T = WeaponModeOptions;
+    static constexpr auto value = object("modes", &T::Modes, "animation", &T::Animation, "blend", &T::Blend,
+        "keyID", &T::KeyID, "fireSelector", &T::FireSelector, "requiresAnyOMods", &T::RequiresAnyOMods);
+};
+
+template <>
 struct glz::meta<ViewmodelInertiaOptions>
 {
     using T = ViewmodelInertiaOptions;
@@ -491,9 +567,9 @@ struct glz::meta<WeaponEntry>
         "loopedReload", &T::LoopedReload,
         "sprintTransitions", &T::SprintTransitions, "sightedReload", &T::SightedReload, "tacticalReload", &T::TacticalReload,
         "inspect", &T::Inspect, "ammoCheck", &T::AmmoCheck, "specialAttack", &T::SpecialAttack, "slideLock", &T::SlideLock,
-        "fireModeSwitch", &T::FireModeSwitch, "aimDownSight", &T::AimDownSight, "slide", &T::Slide,
+        "weaponModeSwitch", &T::WeaponModeSwitch, "fireModeSwitch", &T::FireModeSwitch, "aimDownSight", &T::AimDownSight, "slide", &T::Slide,
         "fireLast", &T::FireLast, "overpenetration", &T::Overpenetration, "ricochet", &T::Ricochet, "instantHit", &T::InstantHit,
-        "quickReload", &T::QuickReload, "viewmodelInertia", &T::ViewmodelInertia, "wallProximity", &T::WallProximity, "hitReaction", &T::HitReaction,
+        "quickReload", &T::QuickReload, "blockReload", &T::BlockReload, "weaponGraphEvents", &T::WeaponGraphEvents, "viewmodelInertia", &T::ViewmodelInertia, "wallProximity", &T::WallProximity, "hitReaction", &T::HitReaction,
         "viewmodelTuning", &T::Tuning,
         "quickMagazine", &T::QuickMagazine, "piercingReceiver", &T::PiercingReceiver,
         "optionalInstantHit", &T::OptionalInstantHit, "omodSwitchProfiles", &T::OModSwitchProfiles,
@@ -524,6 +600,14 @@ struct glz::meta<ActorValueOptions>
 };
 
 template <>
+struct glz::meta<GlobalOptions>
+{
+    using T = GlobalOptions;
+    static constexpr auto value = object("global", &T::Global, "lessThan", &T::LessThan, "lessOrEqual", &T::LessOrEqual, "equalTo", &T::EqualTo,
+        "greaterOrEqual", &T::GreaterOrEqual, "greaterThan", &T::GreaterThan);
+};
+
+template <>
 struct glz::meta<GraphVariableOptions>
 {
     using T = GraphVariableOptions;
@@ -547,7 +631,7 @@ struct glz::meta<AnimationWhenOptions>
         &T::FireMode, "isAiming", &T::IsAiming, "isSprinting", &T::IsSprinting, "isTacticalSprinting", &T::IsTacticalSprinting, "isSliding", &T::IsSliding,
         "isSneaking", &T::IsSneaking, "isMoving", &T::IsMoving, "isJumping", &T::IsJumping, "isSwimming", &T::IsSwimming, "isInCombat", &T::IsInCombat,
         "movementDirection", &T::MovementDirection, "hasPerks", &T::HasPerks, "hasMagicEffects", &T::HasMagicEffects, "actorValues",
-        &T::ActorValues, "graphVariables", &T::GraphVariables, "matchesConditionsOf", &T::MatchesConditionsOf, "chance", &T::Chance, "anyOf",
+        &T::ActorValues, "globals", &T::Globals, "graphVariables", &T::GraphVariables, "matchesConditionsOf", &T::MatchesConditionsOf, "chance", &T::Chance, "anyOf",
         &T::AnyOf, "noneOf", &T::NoneOf, "actorGraph", &T::ActorGraph);
 };
 
@@ -610,7 +694,7 @@ namespace
 
     using WeaponConfig::Feature;
 
-    constexpr std::array<std::pair<std::string_view, Feature>, 22> FeatureNames{ {
+    constexpr std::array<std::pair<std::string_view, Feature>, 24> FeatureNames{ {
         { "loopedReload"sv, Feature::LoopedReload },
         { "sprintTransitions"sv, Feature::SprintTransitions },
         { "sightedReload"sv, Feature::SightedReload },
@@ -619,7 +703,7 @@ namespace
         { "ammoCheck"sv, Feature::AmmoCheck },
         { "specialAttack"sv, Feature::SpecialAttack },
         { "slideLock"sv, Feature::SlideLock },
-        { "fireModeSwitch"sv, Feature::FireModeSwitch },
+        { "weaponModeSwitch"sv, Feature::WeaponModeSwitch },
         { "bulletInChamber"sv, Feature::BulletInChamber },
         { "dropUnspentAmmo"sv, Feature::DropUnspentAmmo },
         { "aimDownSight"sv, Feature::AimDownSight },
@@ -633,6 +717,8 @@ namespace
         { "viewmodelInertia"sv, Feature::ViewmodelInertia },
         { "wallProximity"sv, Feature::WallProximity },
         { "hitReaction"sv, Feature::HitReaction },
+        { "blockReload"sv, Feature::BlockReload },
+        { "weaponGraphEvents"sv, Feature::WeaponGraphEvents },
     } };
 
     constexpr glz::opts ReadOptions{ .comments = true };
@@ -642,7 +728,8 @@ namespace
     using WeaponConfig::ActionRule;
     using WeaponConfig::BoneOffset;
     using WeaponConfig::FireLastRule;
-    using WeaponConfig::FireModeRule;
+    using WeaponConfig::WeaponGraphEventsRule;
+    using WeaponConfig::WeaponModeRule;
     using WeaponConfig::LoopRule;
     using WeaponConfig::OModCategory;
     using WeaponConfig::OModFilter;
@@ -823,7 +910,15 @@ namespace
     RuleList<ActionRule>    AmmoCheckRules;
     RuleList<SightedRule>   SpecialAttackRules;
     RuleList<SlideLockRule> SlideLockRules;
-    RuleList<FireModeRule>  FireModeRules;
+    RuleList<WeaponModeRule>  WeaponModeRules;
+    std::optional<WeaponModeRule> GenericSelector;
+
+    std::vector<WeaponConfig::WeaponModeList> WeaponModeListsRead;
+
+    RuleList<WeaponGraphEventsRule> WeaponGraphEventRules;
+
+    std::vector<WeaponConfig::WeaponGraphEventList> WeaponGraphEventListsRead;
+
     RuleList<std::vector<OModSwitchGroup>> OModSwitchRules;
     RuleList<SightedRule>   AimDownSightRules;
     RuleList<SlideRule>     SlideRules;
@@ -839,6 +934,7 @@ namespace
     constexpr std::array TuningSlots{ "barrel"sv, "muzzle"sv, "magazine"sv, "grip"sv };
     RuleList<ViewmodelTuning> WeaponTuning;
     std::array<RuleList<ViewmodelTuning>, TuningSlots.size()> AttachmentTuning;
+    RuleList<SightedRule>   BlockReloadRules;
 
     RuleList<ViewmodelInertiaRule> ViewmodelInertiaRules;
     RuleList<WallProximityRule>    WallProximityRules;
@@ -1305,116 +1401,6 @@ namespace
         return Rule;
     }
 
-    [[nodiscard]] std::optional<FireModeRule> MakeRule(const FireModeOptions& Options, std::string_view Where)
-    {
-        if (Options.KeyID && Options.KeyID->empty())
-        {
-            REX::WARN("  {}: fireModeSwitch keyID cannot be empty", Where);
-            return std::nullopt;
-        }
-
-        if (Options.Blend && *Options.Blend < 0.0f)
-        {
-            REX::WARN("  {}: blend {} is not a number of seconds >= 0", Where, *Options.Blend);
-            return std::nullopt;
-        }
-
-        if (Options.AutomaticOMod.has_value() != Options.SemiAutomaticOMod.has_value())
-        {
-            REX::WARN("  {}: fireModeSwitch expects both automaticOMod and semiAutomaticOMod or neither", Where);
-            return std::nullopt;
-        }
-
-        const auto ResolveOMod = [Where](const OModReferenceOptions& Reference, std::string_view Name) -> const RE::BGSMod::Attachment::Mod*
-        {
-            if (!Reference.FormID)
-            {
-                REX::WARN("  {}: {} needs a hexadecimal \"formId\"", Where, Name);
-                return nullptr;
-            }
-
-            if (!IsFormID(*Reference.FormID))
-            {
-                REX::WARN("  {}: {} formId '{}' must start with 0x", Where, Name, *Reference.FormID);
-                return nullptr;
-            }
-
-            return LookupFormID<RE::BGSMod::Attachment::Mod>(Reference.Plugin, *Reference.FormID, "OMOD", std::format("{} {}", Where, Name));
-        };
-
-        const auto [AutomaticOMod, SemiAutomaticOMod] = Options.AutomaticOMod ?
-            FireMode::OModPair{ ResolveOMod(*Options.AutomaticOMod, "automaticOMod"sv),
-                ResolveOMod(*Options.SemiAutomaticOMod, "semiAutomaticOMod"sv) } :
-            FireMode::DefaultOMods();
-        if (!AutomaticOMod || !SemiAutomaticOMod)
-        {
-            if (!Options.AutomaticOMod)
-                REX::WARN("  {}: default fire-mode OMODs missing from Modern Weapon Behavior.esp", Where);
-            return std::nullopt;
-        }
-
-        if (AutomaticOMod->attachPoint.keywordIndex != SemiAutomaticOMod->attachPoint.keywordIndex)
-        {
-            REX::WARN("  {}: automaticOMod and semiAutomaticOMod must use the same attach point", Where);
-            return std::nullopt;
-        }
-
-        auto* AttachPoint = RE::detail::BGSKeywordGetTypedKeywordByIndex(
-            RE::KeywordType::kAttachPoint, AutomaticOMod->attachPoint.keywordIndex);
-        if (!AttachPoint)
-        {
-            REX::WARN("  {}: the configured fire-mode OMOD attach point could not be resolved", Where);
-            return std::nullopt;
-        }
-
-        FireModeRule Rule{
-            .KeyID = Options.KeyID.value_or(std::string{}),
-            .AutomaticOMod = AutomaticOMod,
-            .SemiAutomaticOMod = SemiAutomaticOMod,
-            .AttachPoint = AttachPoint,
-            .Blend = Options.Blend.value_or(0.0f),
-            .HasSwitchAnimation = Options.HasSwitchAnimation
-        };
-
-        if (Options.RequiresAnyOMods)
-        {
-            if (Options.RequiresAnyOMods->empty())
-            {
-                REX::WARN("  {}: requiresAnyOMods must contain at least one OMOD reference", Where);
-                return std::nullopt;
-            }
-
-            for (const auto& Reference : *Options.RequiresAnyOMods)
-            {
-                auto* OMod = ResolveOMod(Reference, "requiresAnyOMods[]"sv);
-                if (!OMod || OMod->targetFormType != RE::ENUM_FORM_ID::kWEAP ||
-                    !RE::detail::BGSKeywordGetTypedKeywordByIndex(RE::KeywordType::kAttachPoint, OMod->attachPoint.keywordIndex))
-                {
-                    REX::WARN("  {}: every requiresAnyOMods entry must resolve to a weapon attachment OMOD", Where);
-                    return std::nullopt;
-                }
-                if (std::ranges::find(Rule.RequiresAnyOMods, OMod) == Rule.RequiresAnyOMods.end())
-                    Rule.RequiresAnyOMods.push_back(OMod);
-            }
-        }
-
-        for (const auto& [Key, Source, Target] : { std::tuple{ "autoBones"sv, &Options.AutoBones, &Rule.AutoBones },
-                 std::tuple{ "singleBones"sv, &Options.SingleBones, &Rule.SingleBones } })
-        {
-            if (!*Source)
-                continue;
-
-            auto Made = MakeBones(**Source, Key, Where);
-
-            if (!Made)
-                return std::nullopt;
-
-            *Target = std::move(*Made);
-        }
-
-        return Rule;
-    }
-
     [[nodiscard]] std::string Describe(const LoopRule& Rule)
     {
         return Rule.Delay ? std::format(", delay {:.3f}s", *Rule.Delay) : std::string{};
@@ -1579,12 +1565,14 @@ namespace
         return std::format(", strength {:.2f}", Rule.Strength);
     }
 
-    [[nodiscard]] std::string Describe(const FireModeRule& Rule)
+    [[nodiscard]] std::string Describe(const WeaponModeRule& Rule)
     {
-        return std::format(", switch animation={}, automatic OMOD={:08X}, semi-automatic OMOD={:08X}, {}{}, blend {:.3f}s",
-            !Rule.HasSwitchAnimation ? "auto-detected" : (*Rule.HasSwitchAnimation ? "forced on" : "forced off"),
-            Rule.AutomaticOMod->GetFormID(), Rule.SemiAutomaticOMod->GetFormID(),
-            DescribeBones(Rule.AutoBones, "autoBones"sv), DescribeBones(Rule.SingleBones, "singleBones"sv), Rule.Blend);
+        return std::format(", {} modes{}", Rule.Modes->size(), Rule.AnimatedGraphs == 0 ? ", no animation" : "");
+    }
+
+    [[nodiscard]] std::string Describe(const WeaponGraphEventsRule& Rule)
+    {
+        return std::format(", {} events", Rule.Events->size());
     }
 
     [[nodiscard]] std::string Describe(const std::vector<OModSwitchGroup>& Groups)
@@ -2054,6 +2042,22 @@ namespace
         return true;
     }
 
+    [[nodiscard]] bool ReadGlobals(const std::vector<GlobalOptions>& Globals, const std::optional<std::string>& Plugin, std::string_view Where,
+        std::vector<WeaponConfig::GlobalCheck>& Out)
+    {
+        for (const auto& Options : Globals)
+        {
+            WeaponConfig::GlobalCheck Check{ .Global = FindFormReference<RE::TESGlobal>(Plugin, Options.Global, "global", Where) };
+
+            if (!Check.Global || !ReadComparisons(ComparisonsOf(Options), "globals", Where, std::nullopt, Check.Checks))
+                return false;
+
+            Out.push_back(std::move(Check));
+        }
+
+        return true;
+    }
+
     [[nodiscard]] bool ReadConditions(const AnimationWhenOptions& When, const std::optional<std::string>& Plugin, std::string_view Where,
         std::size_t Depth, WeaponConfig::AnimationConditions& Out, std::optional<float>& Chance)
     {
@@ -2135,6 +2139,9 @@ namespace
         if (When.ActorValues && !ReadActorValues(*When.ActorValues, Where, Out.ActorValues))
             return false;
 
+        if (When.Globals && !ReadGlobals(*When.Globals, Plugin, Where, Out.Globals))
+            return false;
+
         if (When.GraphVariables && !ReadGraphVariables(*When.GraphVariables, Where, Out.GraphVariables))
             return false;
 
@@ -2166,6 +2173,242 @@ namespace
 
         return ReadConditionGroup(When.AnyOf, "anyOf", Plugin, Where, Depth, Out.AnyOf) &&
                ReadConditionGroup(When.NoneOf, "noneOf", Plugin, Where, Depth, Out.NoneOf);
+    }
+
+    [[nodiscard]] bool ReadModeConditions(const AnimationWhenOptions& When, const std::optional<std::string>& Plugin, std::string_view Where,
+        WeaponConfig::AnimationConditions& Out)
+    {
+        if (When.Chance || When.ActorGraph)
+        {
+            REX::WARN("  {}: \"chance\" and \"actorGraph\" are only for \"animationReplacements\"", Where);
+            return false;
+        }
+
+        std::optional<float> Unused;
+
+        return ReadConditions(When, Plugin, Where, 0, Out, Unused);
+    }
+
+    [[nodiscard]] std::optional<WeaponConfig::WeaponModeSet> ReadMode(const WeaponModeSetOptions& Options, std::size_t Index, const std::optional<std::string>& Plugin,
+        std::string_view Where)
+    {
+        WeaponConfig::WeaponModeSet Mode{ .Name = Options.Name.value_or(std::format("mode {}", Index + 1)) };
+
+        if (!Options.Parts)
+        {
+            REX::WARN("  {}: needs \"parts\", the weapon mods of this mode ([] for none)", Where);
+            return std::nullopt;
+        }
+
+        for (const auto& Reference : *Options.Parts)
+        {
+            const auto Part = const_cast<RE::BGSMod::Attachment::Mod*>(FindFormReference<RE::BGSMod::Attachment::Mod>(Plugin, Reference, "weapon mod", Where));
+
+            if (!Part)
+                return std::nullopt;
+
+            if (std::ranges::any_of(Mode.Parts, [&](const auto Other) { return Other->attachPoint.keywordIndex == Part->attachPoint.keywordIndex; }))
+            {
+                REX::WARN("  {}: '{}' goes in the same attach point as another part of the mode", Where, Reference);
+                return std::nullopt;
+            }
+
+            Mode.Parts.push_back(Part);
+        }
+
+        if (Options.When && !ReadModeConditions(*Options.When, Plugin, std::format("{} when", Where), Mode.When))
+            return std::nullopt;
+
+        if (Options.LeaveWhen && !ReadModeConditions(*Options.LeaveWhen, Plugin, std::format("{} leaveWhen", Where), Mode.LeaveWhen.emplace()))
+            return std::nullopt;
+
+        if (Options.Bones)
+        {
+            auto Bones = MakeBones(*Options.Bones, "bones"sv, Where);
+
+            if (!Bones)
+                return std::nullopt;
+
+            Mode.Bones = std::move(*Bones);
+        }
+
+        return Mode;
+    }
+
+    [[nodiscard]] std::uint8_t AnimatedGraphs(const WeaponModeOptions& Options)
+    {
+        namespace Graph = WeaponConfig::AnimationGraph;
+
+        WeaponModeClipOptions Clips;
+
+        if (Options.Animation)
+        {
+            if (const auto Simple = std::get_if<bool>(&*Options.Animation))
+                Clips.FirstPerson = *Simple;
+            else
+                Clips = std::get<WeaponModeClipOptions>(*Options.Animation);
+        }
+
+        return static_cast<std::uint8_t>((Clips.FirstPerson.value_or(true) ? Graph::PlayerFirstPerson | Graph::PowerArmorFirstPerson : 0) |
+                                         (Clips.ThirdPerson.value_or(false) ? Graph::PlayerThirdPerson : 0) |
+                                         (Clips.PowerArmor.value_or(false) ? Graph::PowerArmorThirdPerson : 0));
+    }
+
+    [[nodiscard]] std::optional<WeaponModeOptions> ConvertSelector(const FireModeOptions& Old, std::string_view Where)
+    {
+        WeaponModeOptions Options;
+        Options.FireSelector = true;
+        Options.KeyID = Old.KeyID;
+        Options.Blend = Old.Blend;
+        Options.RequiresAnyOMods = Old.RequiresAnyOMods;
+        if (Old.HasSwitchAnimation)
+            Options.Animation = *Old.HasSwitchAnimation;
+
+        const auto Reference = [](const OModReferenceOptions& Part) { return *Part.Plugin + "|" + *Part.FormID; };
+        const auto Valid = [](const auto& Part) { return Part && Part->Plugin && Part->FormID && IsFormID(*Part->FormID); };
+        if ((Old.SemiAutomaticOMod || Old.AutomaticOMod) && (!Valid(Old.SemiAutomaticOMod) || !Valid(Old.AutomaticOMod)))
+        {
+            REX::WARN("  {}: expected two valid fire mode parts", Where);
+            return std::nullopt;
+        }
+        const auto Single = Old.SemiAutomaticOMod ? Reference(*Old.SemiAutomaticOMod) : "Modern Weapon Behavior.esp|0x00000802"s;
+        const auto Auto = Old.AutomaticOMod ? Reference(*Old.AutomaticOMod) : "Modern Weapon Behavior.esp|0x00000801"s;
+        Options.Modes = std::vector<WeaponModeSetOptions>{
+            { .Name = "Semi-automatic", .Parts = std::vector{ Single }, .Bones = Old.SingleBones },
+            { .Name = "Automatic", .Parts = std::vector{ Auto }, .Bones = Old.AutoBones }
+        };
+        return Options;
+    }
+
+    [[nodiscard]] std::optional<WeaponModeRule> ReadModes(const WeaponModeOptions& Options, const std::optional<std::string>& Plugin, std::string_view Where)
+    {
+        if (!Options.Modes || Options.Modes->size() < 2)
+        {
+            REX::WARN("  {}: \"modes\" needs two or more", Where);
+            return std::nullopt;
+        }
+
+        if (Options.Blend && *Options.Blend < 0.0f)
+        {
+            REX::WARN("  {}: blend {} is not a number of seconds >= 0", Where, *Options.Blend);
+            return std::nullopt;
+        }
+
+        std::vector<WeaponConfig::WeaponModeSet> Modes;
+
+        for (std::size_t i = 0; i < Options.Modes->size(); ++i)
+        {
+            const auto ModeWhere = std::format("{} modes[{}]", Where, i);
+            auto       Mode = ReadMode((*Options.Modes)[i], i, Plugin, ModeWhere);
+
+            if (!Mode)
+                return std::nullopt;
+
+            for (const auto& Other : Modes)
+            {
+                if (Other.Name == Mode->Name || std::ranges::is_permutation(Other.Parts, Mode->Parts))
+                {
+                    REX::WARN("  {}: same name or same parts as the mode '{}'", ModeWhere, Other.Name);
+                    return std::nullopt;
+                }
+            }
+
+            Modes.push_back(std::move(*Mode));
+        }
+
+        WeaponModeRule Rule{ .Modes = std::make_shared<const std::vector<WeaponConfig::WeaponModeSet>>(std::move(Modes)), .Blend = Options.Blend.value_or(0.0f),
+            .AnimatedGraphs = AnimatedGraphs(Options) };
+
+        if (Options.KeyID && Options.KeyID->empty())
+        {
+            REX::WARN("  {}: keyID cannot be empty", Where);
+            return std::nullopt;
+        }
+        Rule.KeyID = Options.KeyID.value_or("");
+        if (Options.RequiresAnyOMods && !Options.FireSelector)
+        {
+            REX::WARN("  {}: requiresAnyOMods needs fireSelector", Where);
+            return std::nullopt;
+        }
+        if (Options.FireSelector)
+        {
+            const auto& Sets = *Rule.Modes;
+            if (Sets.size() != 2 || Sets[0].Parts.size() != 1 || Sets[1].Parts.size() != 1 ||
+                Sets[0].Parts.front()->targetFormType != RE::ENUM_FORM_ID::kWEAP ||
+                Sets[1].Parts.front()->targetFormType != RE::ENUM_FORM_ID::kWEAP ||
+                Sets[0].Parts.front()->attachPoint.keywordIndex != Sets[1].Parts.front()->attachPoint.keywordIndex)
+            {
+                REX::WARN("  {}: fireSelector expects semi-automatic and automatic parts on the same slot", Where);
+                return std::nullopt;
+            }
+
+            auto Selector = std::make_shared<WeaponConfig::FireSelector>();
+            Selector->AttachPoint = RE::detail::BGSKeywordGetTypedKeywordByIndex(
+                RE::KeywordType::kAttachPoint, Sets[0].Parts.front()->attachPoint.keywordIndex);
+            if (!Selector->AttachPoint)
+            {
+                REX::WARN("  {}: missing fireSelector slot", Where);
+                return std::nullopt;
+            }
+            if (Options.RequiresAnyOMods)
+            {
+                if (Options.RequiresAnyOMods->empty())
+                {
+                    REX::WARN("  {}: empty receiver filter", Where);
+                    return std::nullopt;
+                }
+                for (const auto& Ref : *Options.RequiresAnyOMods)
+                {
+                    const auto Part = Ref.FormID ? LookupFormID<RE::BGSMod::Attachment::Mod>(Ref.Plugin, *Ref.FormID, "OMOD", Where) : nullptr;
+                    if (!Part || Part->targetFormType != RE::ENUM_FORM_ID::kWEAP ||
+                        !RE::detail::BGSKeywordGetTypedKeywordByIndex(RE::KeywordType::kAttachPoint, Part->attachPoint.keywordIndex))
+                    {
+                        REX::WARN("  {}: invalid receiver filter", Where);
+                        return std::nullopt;
+                    }
+                    Selector->RequiresAnyOMods.push_back(Part);
+                }
+            }
+            Selector->LegacyAnimation = !Options.Animation;
+            Rule.Selector = std::move(Selector);
+        }
+
+        WeaponModeListsRead.push_back(Rule.Modes);
+
+        return Rule;
+    }
+
+    [[nodiscard]] std::optional<WeaponGraphEventsRule> ReadGraphEvents(const std::vector<WeaponGraphEventOptions>& Options, const std::optional<std::string>& Plugin,
+        std::string_view Where)
+    {
+        std::vector<WeaponConfig::WeaponGraphEventRule> Events;
+
+        for (std::size_t i = 0; i < Options.size(); ++i)
+        {
+            const auto EventWhere = std::format("{}[{}]", Where, i);
+
+            if (Options[i].Event.empty())
+            {
+                REX::WARN("  {}: \"event\" is empty, skipped", EventWhere);
+                continue;
+            }
+
+            WeaponConfig::WeaponGraphEventRule Event{ .Event = Options[i].Event };
+
+            if (Options[i].When && !ReadModeConditions(*Options[i].When, Plugin, std::format("{} when", EventWhere), Event.When))
+                continue;
+
+            Events.push_back(std::move(Event));
+        }
+
+        if (Events.empty())
+            return std::nullopt;
+
+        WeaponGraphEventsRule Rule{ .Events = std::make_shared<const std::vector<WeaponConfig::WeaponGraphEventRule>>(std::move(Events)) };
+
+        WeaponGraphEventListsRead.push_back(Rule.Events);
+
+        return Rule;
     }
 
     [[nodiscard]] std::uint8_t PersonGraphs(const std::optional<PersonValue>& Value, std::uint8_t First, std::uint8_t Third)
@@ -2408,12 +2651,26 @@ namespace
                 AddRule(SlideLockRules, Form, *Rule, FeatureWhere);
         }
 
-        if (const auto Options = Resolve(Entry.FireModeSwitch))
+        if (Entry.WeaponModeSwitch)
         {
-            const auto FeatureWhere = std::format("{} fireModeSwitch", Where);
+            const auto FeatureWhere = std::format("{} weaponModeSwitch", Where);
 
-            if (const auto Rule = MakeRule(*Options, FeatureWhere))
-                AddRule(FireModeRules, Form, *Rule, FeatureWhere);
+            if (const auto Rule = ReadModes(*Entry.WeaponModeSwitch, Entry.Plugin, FeatureWhere))
+                AddRule(WeaponModeRules, Form, *Rule, FeatureWhere);
+        }
+        else if (const auto Legacy = Resolve(Entry.FireModeSwitch))
+        {
+            if (const auto Converted = ConvertSelector(*Legacy, Where))
+                if (const auto Rule = ReadModes(*Converted, Entry.Plugin, Where))
+                    AddRule(WeaponModeRules, Form, *Rule, Where);
+        }
+
+        if (Entry.WeaponGraphEvents)
+        {
+            const auto FeatureWhere = std::format("{} weaponGraphEvents", Where);
+
+            if (const auto Rule = ReadGraphEvents(*Entry.WeaponGraphEvents, Entry.Plugin, FeatureWhere))
+                AddRule(WeaponGraphEventRules, Form, *Rule, FeatureWhere);
         }
 
         if (Entry.OModSwitchProfiles && !Entry.OModSwitchProfiles->empty())
@@ -2562,6 +2819,8 @@ namespace
 
         if (Entry.Tuning)
             AddTuning(*Entry.Tuning, Form, Where);
+        if (Entry.BlockReload.value_or(false))
+            AddRule(BlockReloadRules, Form, SightedRule{}, std::format("{} blockReload", Where));
 
         if (const auto Options = Resolve(Entry.ViewmodelInertia))
         {
@@ -2592,12 +2851,13 @@ namespace
     {
         const bool TurnsWeaponFeatureOn = Resolve(Entry.LoopedReload) || Resolve(Entry.SprintTransitions) || Entry.SightedReload.value_or(false) ||
                                           Resolve(Entry.TacticalReload) || Resolve(Entry.Inspect) || Resolve(Entry.AmmoCheck) ||
-                                          Entry.SpecialAttack.value_or(false) || Resolve(Entry.SlideLock) || Resolve(Entry.FireModeSwitch) ||
+                                          Entry.SpecialAttack.value_or(false) || Resolve(Entry.SlideLock) || Entry.WeaponModeSwitch || Resolve(Entry.FireModeSwitch) ||
                                           Entry.AimDownSight.value_or(false) || Resolve(Entry.Slide) || Resolve(Entry.FireLast) ||
                                           Entry.Overpenetration.value_or(false) || Entry.Ricochet.value_or(false) || Entry.InstantHit.value_or(false) ||
                                           Entry.QuickReload.value_or(false) || Entry.QuickMagazine || Entry.PiercingReceiver || Entry.OptionalInstantHit ||
-                                          Entry.Tuning || Resolve(Entry.ViewmodelInertia) || Resolve(Entry.WallProximity) ||
+                                          Entry.BlockReload.value_or(false) || Entry.WeaponGraphEvents || Entry.Tuning || Resolve(Entry.ViewmodelInertia) || Resolve(Entry.WallProximity) ||
                                           Resolve(Entry.HitReaction);
+
         const bool ReplacesAnimations = Entry.AnimationReplacements && !Entry.AnimationReplacements->empty();
         const bool Global = !Entry.Keyword && !Entry.Weapon && !Entry.FormList;
 
@@ -2792,7 +3052,7 @@ namespace
 
         for (const auto& Name : Entry.Exclude)
         {
-            const auto Known = std::ranges::find(FeatureNames, std::string_view{ Name }, &std::pair<std::string_view, Feature>::first);
+            const auto Known = std::ranges::find(FeatureNames, Name == "fireModeSwitch" ? "weaponModeSwitch"sv : std::string_view{ Name }, &std::pair<std::string_view, Feature>::first);
 
             if (Known == FeatureNames.end())
             {
@@ -2979,8 +3239,8 @@ namespace
             case Feature::SlideLock:
                 Visit(SlideLockRules);
                 break;
-            case Feature::FireModeSwitch:
-                Visit(FireModeRules);
+            case Feature::WeaponModeSwitch:
+                Visit(WeaponModeRules);
                 break;
             case Feature::AimDownSight:
                 Visit(AimDownSightRules);
@@ -3002,6 +3262,12 @@ namespace
                 break;
             case Feature::QuickReload:
                 Visit(QuickReloadRules);
+                break;
+            case Feature::BlockReload:
+                Visit(BlockReloadRules);
+                break;
+            case Feature::WeaponGraphEvents:
+                Visit(WeaponGraphEventRules);
                 break;
             case Feature::ViewmodelInertia:
                 Visit(ViewmodelInertiaRules);
@@ -3289,7 +3555,7 @@ namespace WeaponConfig
         AmmoCheckRules.clear();
         SpecialAttackRules.clear();
         SlideLockRules.clear();
-        FireModeRules.clear();
+        WeaponModeRules.clear();
         OModSwitchRules.clear();
         AmmoSwitchProfiles.clear();
         AmmoSwitchLookups.clear();
@@ -3307,6 +3573,10 @@ namespace WeaponConfig
         WeaponTuning.clear();
         for (auto& Slot : AttachmentTuning)
             Slot.clear();
+        BlockReloadRules.clear();
+        WeaponModeListsRead.clear();
+        WeaponGraphEventRules.clear();
+        WeaponGraphEventListsRead.clear();
         ViewmodelInertiaRules.clear();
         WallProximityRules.clear();
         HitReactionRules.clear();
@@ -3327,6 +3597,13 @@ namespace WeaponConfig
             return;
         }
 
+        GenericSelector.reset();
+        if (Settings::FireModeSwitch())
+        {
+            auto Options = ConvertSelector(FireModeOptions{}, "generic fire selector");
+            Options->Animation = false;
+            GenericSelector = ReadModes(*Options, std::nullopt, "generic fire selector");
+        }
         const auto Files = JsonFiles(ConfigFolder);
 
         ParseConfigFiles(Files);
@@ -3355,23 +3632,23 @@ namespace WeaponConfig
 
         const std::size_t FormListCount = LoopRules.FormLists.size() + SprintRules.FormLists.size() + SightedRules.FormLists.size() +
                                           TacticalRules.FormLists.size() + InspectRules.FormLists.size() + AmmoCheckRules.FormLists.size() +
-                                          SpecialAttackRules.FormLists.size() + SlideLockRules.FormLists.size() + FireModeRules.FormLists.size() +
+                                          SpecialAttackRules.FormLists.size() + SlideLockRules.FormLists.size() + WeaponModeRules.FormLists.size() +
                                           AimDownSightRules.FormLists.size() + SlideRules.FormLists.size() + FireLastRules.FormLists.size() +
                                           OverpenetrationRules.FormLists.size() + RicochetRules.FormLists.size() + InstantHitRules.FormLists.size() +
-                                          QuickReloadRules.FormLists.size() + ViewmodelInertiaRules.FormLists.size() +
+                                          QuickReloadRules.FormLists.size() + BlockReloadRules.FormLists.size() + WeaponGraphEventRules.FormLists.size() + ViewmodelInertiaRules.FormLists.size() +
                                           WallProximityRules.FormLists.size() + HitReactionRules.FormLists.size();
 
         REX::INFO("Form lists: {} feature(s) turned on by a form list", FormListCount);
 
         REX::INFO("Looped reload: {} keyword(s) and {} weapon(s); sprint transitions: {} keyword(s) and {} weapon(s); "
                   "sighted reload: {} keyword(s) and {} weapon(s); tactical reload: {} keyword(s) and {} weapon(s); inspect / ammo check "
-                  "/ special attack: {} / {} / {} entries; slide lock: {} keyword(s) and {} weapon(s); fire mode switch: {} keyword(s) and {} "
+                  "/ special attack: {} / {} / {} entries; slide lock: {} keyword(s) and {} weapon(s); weapon mode switch: {} keyword(s) and {} "
                   "weapon(s); aim down sight clips: {} keyword(s) and {} weapon(s); slide clip: {} keyword(s) and {} weapon(s); last shot clips: {} keyword(s) and {} "
                   "weapon(s); from {} file(s)",
             LoopRules.Keywords.size(), LoopRules.Weapons.size(), SprintRules.Keywords.size(), SprintRules.Weapons.size(),
             SightedRules.Keywords.size(), SightedRules.Weapons.size(), TacticalRules.Keywords.size(), TacticalRules.Weapons.size(),
             InspectRules.size(), AmmoCheckRules.size(), SpecialAttackRules.size(), SlideLockRules.Keywords.size(), SlideLockRules.Weapons.size(),
-            FireModeRules.Keywords.size(), FireModeRules.Weapons.size(), AimDownSightRules.Keywords.size(), AimDownSightRules.Weapons.size(),
+            WeaponModeRules.Keywords.size(), WeaponModeRules.Weapons.size(), AimDownSightRules.Keywords.size(), AimDownSightRules.Weapons.size(),
             SlideRules.Keywords.size(), SlideRules.Weapons.size(), FireLastRules.Keywords.size(), FireLastRules.Weapons.size(), Files.size());
 
         REX::INFO("Overpenetration / ricochet / instant hit / quick reload: {} / {} / {} / {} entries", OverpenetrationRules.size(), RicochetRules.size(),
@@ -3382,6 +3659,9 @@ namespace WeaponConfig
         REX::INFO("Viewmodel inertia weights: {} entries", ViewmodelInertiaRules.size());
         REX::INFO("Wall proximity lengths: {} entries", WallProximityRules.size());
         REX::INFO("Hit reaction strengths: {} entries", HitReactionRules.size());
+
+        REX::INFO("Block reload: {} entries, weapon mode switch: {} entries, weapon graph events: {} entries", BlockReloadRules.size(), WeaponModeListsRead.size(),
+            WeaponGraphEventListsRead.size());
 
         REX::INFO("Animation replacements: {} rule(s)", AnimationRuleList.size());
 
@@ -3454,6 +3734,16 @@ namespace WeaponConfig
     const std::vector<AnimationRule>& AnimationRules()
     {
         return AnimationRuleList;
+    }
+
+    const std::vector<WeaponModeList>& WeaponModeLists()
+    {
+        return WeaponModeListsRead;
+    }
+
+    const std::vector<WeaponGraphEventList>& WeaponGraphEventLists()
+    {
+        return WeaponGraphEventListsRead;
     }
 
     const std::vector<std::string>& SkippedAnimationRules()
@@ -3586,9 +3876,22 @@ namespace WeaponConfig
         return MatchUnlessExcluded(SlideLockRules, Feature::SlideLock, Base, Instance);
     }
 
-    std::optional<FireModeRule> MatchFireMode(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
+    std::optional<WeaponModeRule> MatchWeaponMode(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
     {
-        return MatchUnlessExcluded(FireModeRules, Feature::FireModeSwitch, Base, Instance);
+        if (!Base || IsExcluded(Feature::WeaponModeSwitch, Base, Instance))
+            return std::nullopt;
+
+        auto Rule = WeaponModeRules.Match(Base, Instance);
+        if (!Settings::FireModeSwitch())
+            return Rule && Rule->Selector ? std::nullopt : Rule;
+        if (!Rule && Settings::FireModeEveryGun() && Instance && Instance->ammo)
+            return GenericSelector;
+        return Rule;
+    }
+
+    std::optional<WeaponGraphEventsRule> MatchWeaponGraphEvents(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
+    {
+        return MatchUnlessExcluded(WeaponGraphEventRules, Feature::WeaponGraphEvents, Base, Instance);
     }
 
     std::vector<OModSwitchGroup> MatchOModSwitchGroups(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
@@ -3794,6 +4097,11 @@ namespace WeaponConfig
         }
     }
 
+    bool MatchBlockReload(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
+    {
+        return MatchUnlessExcluded(BlockReloadRules, Feature::BlockReload, Base, Instance).has_value();
+    }
+
     std::optional<ViewmodelInertiaRule> MatchViewmodelInertia(RE::TESObjectWEAP* Base, const RE::TESObjectWEAP::InstanceData* Instance)
     {
         if (!Base)
@@ -3857,6 +4165,8 @@ namespace WeaponConfig
 
     std::optional<Feature> FeatureFromKey(std::string_view Key)
     {
+        if (Key == "fireModeSwitch")
+            return Feature::WeaponModeSwitch;
         const auto Known = std::ranges::find(FeatureNames, Key, &std::pair<std::string_view, Feature>::first);
 
         return Known != FeatureNames.end() ? std::optional{ Known->second } : std::nullopt;
